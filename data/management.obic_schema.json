@@ -1,0 +1,28 @@
+{
+  "columns": [
+    {
+      "name": "measure",
+      "dtype": "str"
+    },
+    {
+      "name": "description",
+      "dtype": "str"
+    },
+    {
+      "name": "I_M_SOILFERTILITY",
+      "dtype": "int32"
+    },
+    {
+      "name": "I_M_CLIMATE",
+      "dtype": "int32"
+    },
+    {
+      "name": "I_M_WATERQUALITY",
+      "dtype": "int32"
+    },
+    {
+      "name": "I_M_BIODIVERSITY",
+      "dtype": "int32"
+    }
+  ]
+}

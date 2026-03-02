@@ -1,0 +1,10 @@
+soiltype,soiltype.ph,soiltype.n,soiltype.m
+duinzand,1,zand,zand
+dekzand,1,zand,zand
+zeeklei,2,klei,klei
+rivierklei,2,klei,klei
+maasklei,2,klei,klei
+dalgrond,1,zand,zand
+moerige_klei,2,veen,veen
+veen,1,veen,veen
+loess,2,zand,loess

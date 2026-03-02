@@ -1,0 +1,20 @@
+{
+  "columns": [
+    {
+      "name": "month",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_TEMP_MEAN",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_PREC_MEAN",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_ET_MEAN",
+      "dtype": "float64"
+    }
+  ]
+}

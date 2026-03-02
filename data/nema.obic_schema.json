@@ -1,0 +1,32 @@
+{
+  "columns": [
+    {
+      "name": "element",
+      "dtype": "str"
+    },
+    {
+      "name": "species",
+      "dtype": "str"
+    },
+    {
+      "name": "geel",
+      "dtype": "object"
+    },
+    {
+      "name": "rood",
+      "dtype": "object"
+    },
+    {
+      "name": "b",
+      "dtype": "float64"
+    },
+    {
+      "name": "v",
+      "dtype": "float64"
+    },
+    {
+      "name": "standaard",
+      "dtype": "object"
+    }
+  ]
+}

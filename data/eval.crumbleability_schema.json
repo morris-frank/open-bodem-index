@@ -1,0 +1,20 @@
+{
+  "columns": [
+    {
+      "name": "group_desc",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_group",
+      "dtype": "int32"
+    },
+    {
+      "name": "lower",
+      "dtype": "float64"
+    },
+    {
+      "name": "upper",
+      "dtype": "float64"
+    }
+  ]
+}

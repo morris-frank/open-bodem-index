@@ -1,0 +1,28 @@
+{
+  "columns": [
+    {
+      "name": "cropname",
+      "dtype": "str"
+    },
+    {
+      "name": "soilunit",
+      "dtype": "str"
+    },
+    {
+      "name": "B_GWL_CLASS",
+      "dtype": "str"
+    },
+    {
+      "name": "droughtstress",
+      "dtype": "float64"
+    },
+    {
+      "name": "wetnessstress",
+      "dtype": "float64"
+    },
+    {
+      "name": "waterstress",
+      "dtype": "float64"
+    }
+  ]
+}

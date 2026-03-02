@@ -1,0 +1,44 @@
+{
+  "columns": [
+    {
+      "name": "table",
+      "dtype": "str"
+    },
+    {
+      "name": "lutum.low",
+      "dtype": "object"
+    },
+    {
+      "name": "lutum.high",
+      "dtype": "object"
+    },
+    {
+      "name": "om.low",
+      "dtype": "float64"
+    },
+    {
+      "name": "om.high",
+      "dtype": "float64"
+    },
+    {
+      "name": "potato.low",
+      "dtype": "float64"
+    },
+    {
+      "name": "potato.high",
+      "dtype": "float64"
+    },
+    {
+      "name": "sugarbeet.low",
+      "dtype": "float64"
+    },
+    {
+      "name": "sugarbeet.high",
+      "dtype": "float64"
+    },
+    {
+      "name": "ph.optimum",
+      "dtype": "float64"
+    }
+  ]
+}

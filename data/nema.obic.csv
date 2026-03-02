@@ -1,0 +1,79 @@
+element,species,geel,rood,b,v,standaard
+A_DSN_HEL_TOT,Helicotylenchus spp.,200,500,0.00765,0.43,True
+A_DSN_HEM_TOT,Hemicycliophora spp.,100,500,0.0057385,0.43,False
+A_DSN_LOI_TOT,Longidorus spp.,1,10,0.25505,0.43,True
+A_DSN_PA_ANE,Paratrichodorus anemones,5,5,1.75,2.75,False
+A_DSN_PA_NAN,Paratrichodorus nanus,5,5,1.75,2.75,False
+A_DSN_PA_PAC,Paratrichodorus pachydermus,5,5,1.75,2.75,False
+A_DSN_PA_TER,Paratrichodorus teres,5,5,1.75,2.75,True
+A_DSN_RO_TOT,Rotylenchus spp.,30,100,0.03276,0.43,True
+A_DSN_RO_UNI,,,,,,
+A_DSN_TR_CYL,Trichodorus cylindricus,5,5,1.75,2.75,False
+A_DSN_TR_HOO,Trichodorus hooperi,5,5,1.75,2.75,False
+A_DSN_TR_PRI,Trichodorus primitivus,5,5,1.75,2.75,True
+A_DSN_TR_SIM,Trichodorus similis,5,5,1.75,2.75,True
+A_DSN_TR_SPA,Trichodorus sparsus,5,5,1.75,2.75,False
+A_DSN_TR_TOT,(Para)Trichodoridae spp.,5,5,1.75,2.75,False
+A_DSN_TR_VIR,Trichodorus viruliferus,5,5,1.75,2.75,False
+A_DSN_TY_TOT,Tylenchorhynchus spp.,200,500,0.00765,0.43,False
+A_DSN_XI_TOT,Xiphinema spp.,1,10,0.25505,0.43,True
+A_OPN_AP_FRA,Aphelenchoides fragariae,5,10,0.574,0.43,False
+A_OPN_AP_RIT,Aphelenchoides ritzemabosi,5,10,0.574,0.43,False
+A_OPN_AP_SUB,Aphelenchoides subtenuis,5,10,0.574,0.43,False
+A_OPN_AP_TOT,Aphelenchoides spp.,5,10,0.574,0.43,False
+A_OPN_CR_TOT,Criconematidae spp.,10,50,0.0573,0.43,False
+A_OPN_CYA_CYS,Aardappelcysteaaltjes,,,,,
+A_OPN_CYA_LLE,Aardappelcysteaaltjes,,,,,
+A_OPN_CYO_LLE,Overige cysteaaltjes,,,,,
+A_OPN_CY_TOT,Cysteaaltjes,100,300,0.011477,0.43,True
+A_OPN_HA_CYS,Havercystenaaltje,,,,,
+A_OPN_HA_LLE,Havercystenaaltje,,,,,
+A_OPN_HBE_CYS,Geel bietencystenaaltje,,,,,
+A_OPN_HBE_LLE,Geel bietencystenaaltje,,,,,
+A_OPN_HBI_CYS,Ovaal grascystenaaltje,,,,,
+A_OPN_HBI_LLE,Ovaal grascystenaaltje,,,,,
+A_OPN_HCA_CYS,Peencystenaaltje,,,,,
+A_OPN_HCA_LLE,Peencystenaaltje,,,,,
+A_OPN_HCR_CYS,Koolcystenaaltje,,,,,
+A_OPN_HCR_LLE,Koolcystenaaltje,,,,,
+A_OPN_HG_CYS,Erwtencystenaaltje,,,,,
+A_OPN_HG_LLE,Erwtencystenaaltje,,,,,
+A_OPN_HM_CYS,Raaigrascystenaaltje,,,,,
+A_OPN_HM_LLE,Raaigrascystenaaltje,,,,,
+A_OPN_HS_CYS,Wit bietencystenaaltje,,,,,
+A_OPN_HS_LLE,Wit bietencystenaaltje,,,,,
+A_OPN_HT_CYS,Klavercystenaaltje,,,,,
+A_OPN_HT_LLE,Klavercystenaaltje,,,,,
+A_OPN_PA_BUK,Paratylenchus bukowinensis,50,100,0.0459,0.43,False
+A_OPN_PA_TOT,Paratylenchus spp.,50,100,0.0459,0.43,True
+A_OPN_PP_CYS,Struisgrascystenaaltje,,,,,
+A_OPN_PP_LLE,Struisgrascystenaaltje,,,,,
+A_OPN_SU_TOT,Subanguina spp.,10,50,0.0573,0.43,False
+A_RKN_ME_ARD,Meloidogyne ardenensis,50,200,0.0153,0.43,False
+A_RKN_ME_ARE,Meloidogyne arenaria,50,200,0.0153,0.43,False
+A_RKN_ME_ART,Meloidogyne artiellia,50,200,0.0153,0.43,False
+A_RKN_ME_CHI,Meloidogyne chitwoodi,50,200,0.0153,0.43,True
+A_RKN_ME_CHIFAL,Meloidogyne chitwoodi/fallax,50,200,0.0153,0.43,True
+A_RKN_ME_FAL,Meloidogyne fallax,50,200,0.0153,0.43,True
+A_RKN_ME_HAP,Meloidogyne hapla,100,300,0.011477,0.43,True
+A_RKN_ME_INC,Meloidogyne incognita,50,200,0.0153,0.43,False
+A_RKN_ME_JAV,Meloidogyne javanica,50,200,0.0153,0.43,False
+A_RKN_ME_MIN,Meloidogyne minor,50,200,0.0153,0.43,True
+A_RKN_ME_NAA,Meloidogyne naasi,50,500,0.0051,0.43,True
+A_RKN_ME_TOT,Meloidogyne spp.,50,200,0.0153,0.43,False
+A_RLN_PR_CREN,Pratylenchus crenatus,200,500,0.00765,0.43,True
+A_RLN_PR_DUN,Pratylenchus dunensis,500,1000,0.004591,0.43,False
+A_RLN_PR_FAL,Pratylenchus fallax,500,1000,0.004591,0.43,False
+A_RLN_PR_FLA,Pratylenchus flakkensis,500,1000,0.004591,0.43,False
+A_RLN_PR_NEG,Pratylenchus neglectus,500,1000,0.004591,0.43,True
+A_RLN_PR_PEN,Pratylenchus penetrans,150,300,0.0153,0.43,True
+A_RLN_PR_PIN,Pratylenchus pinguicaudatus,500,1000,0.004591,0.43,False
+A_RLN_PR_PRA,Pratylenchus pratensis,500,1000,0.004591,0.43,False
+A_RLN_PR_PSE,Pratylenchus pseudopratensis,500,1000,0.004591,0.43,False
+A_RLN_PR_THO,Pratylenchus thornei,500,1000,0.004591,0.43,False
+A_RLN_PR_TOT,Pratylenchus spp.,150,300,0.0153,0.43,False
+A_RLN_PR_VUL,Pratylenchus vulnus,500,1000,0.004591,0.43,False
+A_RLN_PR_ZEA,Pratylenchus zeae,500,1000,0.004591,0.43,False
+A_SN_DI_DES,Ditylenchus destructor,1,5,0.57388,0.43,False
+A_SN_DI_DIP,Ditylenchus dipsaci,1,5,0.57388,0.43,True
+A_SN_DI_TOT,Ditylenchus spp.,1,5,0.57388,0.43,True

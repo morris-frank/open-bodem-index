@@ -1,0 +1,32 @@
+{
+  "columns": [
+    {
+      "name": "gewas",
+      "dtype": "str"
+    },
+    {
+      "name": "bodem",
+      "dtype": "str"
+    },
+    {
+      "name": "ghg",
+      "dtype": "float64"
+    },
+    {
+      "name": "glg",
+      "dtype": "float64"
+    },
+    {
+      "name": "B_GWL_CLASS",
+      "dtype": "str"
+    },
+    {
+      "name": "nf",
+      "dtype": "float64"
+    },
+    {
+      "name": "leaching_to_set",
+      "dtype": "str"
+    }
+  ]
+}

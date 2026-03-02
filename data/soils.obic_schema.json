@@ -1,0 +1,20 @@
+{
+  "columns": [
+    {
+      "name": "soiltype",
+      "dtype": "str"
+    },
+    {
+      "name": "soiltype.ph",
+      "dtype": "int32"
+    },
+    {
+      "name": "soiltype.n",
+      "dtype": "str"
+    },
+    {
+      "name": "soiltype.m",
+      "dtype": "str"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "columns": [
+    {
+      "name": "crop_code",
+      "dtype": "int32"
+    },
+    {
+      "name": "crop_name",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_waterstress",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_intensity",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_eos",
+      "dtype": "float64"
+    },
+    {
+      "name": "crop_eos_residue",
+      "dtype": "int32"
+    },
+    {
+      "name": "crop_category",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_rotation",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_crumbleability",
+      "dtype": "int32"
+    },
+    {
+      "name": "crop_phosphate",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_sealing",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_n",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_k",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_measure",
+      "dtype": "str"
+    },
+    {
+      "name": "nf_clay",
+      "dtype": "int32"
+    },
+    {
+      "name": "nf_sand.other",
+      "dtype": "int32"
+    },
+    {
+      "name": "nf_sand.south",
+      "dtype": "int32"
+    },
+    {
+      "name": "nf_loess",
+      "dtype": "int32"
+    },
+    {
+      "name": "nf_peat",
+      "dtype": "int32"
+    },
+    {
+      "name": "crop_name_scientific",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_season",
+      "dtype": "str"
+    },
+    {
+      "name": "crop_makkink",
+      "dtype": "str"
+    }
+  ]
+}

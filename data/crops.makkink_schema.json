@@ -1,0 +1,56 @@
+{
+  "columns": [
+    {
+      "name": "crop_makkink",
+      "dtype": "str"
+    },
+    {
+      "name": "1",
+      "dtype": "float64"
+    },
+    {
+      "name": "2",
+      "dtype": "float64"
+    },
+    {
+      "name": "3",
+      "dtype": "float64"
+    },
+    {
+      "name": "4",
+      "dtype": "float64"
+    },
+    {
+      "name": "5",
+      "dtype": "float64"
+    },
+    {
+      "name": "6",
+      "dtype": "float64"
+    },
+    {
+      "name": "7",
+      "dtype": "float64"
+    },
+    {
+      "name": "8",
+      "dtype": "float64"
+    },
+    {
+      "name": "9",
+      "dtype": "float64"
+    },
+    {
+      "name": "10",
+      "dtype": "float64"
+    },
+    {
+      "name": "11",
+      "dtype": "float64"
+    },
+    {
+      "name": "12",
+      "dtype": "float64"
+    }
+  ]
+}

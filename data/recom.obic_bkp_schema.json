@@ -1,0 +1,48 @@
+{
+  "columns": [
+    {
+      "name": "m_description",
+      "dtype": "str"
+    },
+    {
+      "name": "m_nr",
+      "dtype": "int32"
+    },
+    {
+      "name": "m_prio",
+      "dtype": "int32"
+    },
+    {
+      "name": "m_threshold",
+      "dtype": "float64"
+    },
+    {
+      "name": "m_order",
+      "dtype": "int32"
+    },
+    {
+      "name": "m_soilfunction",
+      "dtype": "str"
+    },
+    {
+      "name": "indicator",
+      "dtype": "str"
+    },
+    {
+      "name": "m_effect",
+      "dtype": "float64"
+    },
+    {
+      "name": "m_sector",
+      "dtype": "str"
+    },
+    {
+      "name": "m_soiltype",
+      "dtype": "str"
+    },
+    {
+      "name": "m_applicability",
+      "dtype": "float64"
+    }
+  ]
+}

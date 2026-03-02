@@ -1,0 +1,88 @@
+{
+  "columns": [
+    {
+      "name": "crop",
+      "dtype": "str"
+    },
+    {
+      "name": "name_scientific",
+      "dtype": "str"
+    },
+    {
+      "name": "propagation",
+      "dtype": "str"
+    },
+    {
+      "name": "damage",
+      "dtype": "str"
+    },
+    {
+      "name": "cultivar_dependent",
+      "dtype": "bool"
+    },
+    {
+      "name": "serotype_dependent",
+      "dtype": "bool"
+    },
+    {
+      "name": "dalgrond",
+      "dtype": "bool"
+    },
+    {
+      "name": "klei",
+      "dtype": "bool"
+    },
+    {
+      "name": "loess",
+      "dtype": "bool"
+    },
+    {
+      "name": "zand",
+      "dtype": "bool"
+    },
+    {
+      "name": "zavel",
+      "dtype": "bool"
+    },
+    {
+      "name": "info",
+      "dtype": "str"
+    },
+    {
+      "name": "name_common",
+      "dtype": "str"
+    },
+    {
+      "name": "nema_name",
+      "dtype": "str"
+    },
+    {
+      "name": "grondsoort",
+      "dtype": "str"
+    },
+    {
+      "name": "groen_br",
+      "dtype": "bool"
+    },
+    {
+      "name": "groen_vs",
+      "dtype": "bool"
+    },
+    {
+      "name": "groen_od",
+      "dtype": "bool"
+    },
+    {
+      "name": "groen_ls",
+      "dtype": "bool"
+    },
+    {
+      "name": "groen_st",
+      "dtype": "bool"
+    },
+    {
+      "name": "crop_name_scientific",
+      "dtype": "str"
+    }
+  ]
+}

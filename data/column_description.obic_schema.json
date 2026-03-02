@@ -1,0 +1,28 @@
+{
+  "columns": [
+    {
+      "name": "column",
+      "dtype": "str"
+    },
+    {
+      "name": "type",
+      "dtype": "str"
+    },
+    {
+      "name": "description_nl",
+      "dtype": "str"
+    },
+    {
+      "name": "description_en",
+      "dtype": "str"
+    },
+    {
+      "name": "unit",
+      "dtype": "str"
+    },
+    {
+      "name": "method",
+      "dtype": "str"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "columns": [
+    {
+      "name": "bouwsteen",
+      "dtype": "str"
+    },
+    {
+      "name": "omschrijving",
+      "dtype": "str"
+    },
+    {
+      "name": "thres",
+      "dtype": "float64"
+    },
+    {
+      "name": "thsat",
+      "dtype": "float64"
+    },
+    {
+      "name": "Ks",
+      "dtype": "float64"
+    },
+    {
+      "name": "alpha",
+      "dtype": "float64"
+    },
+    {
+      "name": "l",
+      "dtype": "float64"
+    },
+    {
+      "name": "n",
+      "dtype": "float64"
+    },
+    {
+      "name": "sand%",
+      "dtype": "float64"
+    },
+    {
+      "name": "silt%",
+      "dtype": "float64"
+    },
+    {
+      "name": "clay%",
+      "dtype": "float64"
+    },
+    {
+      "name": "OM%",
+      "dtype": "float64"
+    },
+    {
+      "name": "bulkdensity",
+      "dtype": "float64"
+    },
+    {
+      "name": "M50",
+      "dtype": "object"
+    }
+  ]
+}

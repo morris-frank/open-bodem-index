@@ -1,0 +1,117 @@
+landuse,req_days_pre_glg,req_days_post_glg,total_days,derving,soiltype.m
+naaldbos,170,75,245,boomteelt,zand
+loofbos,170,75,245,boomteelt,zand
+groot fruit,170,75,245,boomteelt,zand
+klein fruit,170,75,245,boomteelt,zand
+aardappelen,155,35,190,plant groenten,zand
+pootaardappelen,150,0,150,plant groenten,zand
+fabrieksaardappelen,155,65,220,plant groenten,zand
+suikerbieten,155,75,230,zaai groenten,zand
+wintertarwe,165,10,175,wintergranen,zand
+zomergerst,165,0,170,zomergranen,zand
+snijmais,130,47,177,zomergranen,zand
+laanbomen_onderstammen,170,75,245,boomteelt,zand
+overige boomteelt,170,55,225,boomteelt,zand
+graszaad,170,15,185,zomergranen,zand
+asperge,170,75,245,boomteelt,zand
+schorseneren,170,75,245,zaai groenten,zand
+"prei, spruiten, koolsoorten",100,125,225,plant groenten,zand
+"erwten, bonen",135,0,135,zaai groenten,zand
+"witlof, selderij, uien",75,65,140,plant groenten,zand
+was bospeen,100,25,125,zaai groenten,zand
+"tulpen, narcis, hyacint",180,140,320,zaai groenten,zand
+dahlia,100,140,320,boomteelt,zand
+bladgroenten,100,75,175,plant groenten,zand
+beweid bemaaid gras,180,75,255,grasland,zand
+plantsoenen,180,75,255,overig,zand
+gazons,100,75,210,overig,zand
+"kampeerterreinen, ligweiden",100,45,145,overig,zand
+sportvelden,100,75,255,overig,zand
+overig,1,1,2,overig,zand
+naaldbos,170,75,245,boomteelt,klei
+loofbos,170,75,245,boomteelt,klei
+groot fruit,170,75,245,boomteelt,klei
+klein fruit,170,75,245,boomteelt,klei
+aardappelen,155,35,190,plant groenten,klei
+pootaardappelen,150,0,150,plant groenten,klei
+fabrieksaardappelen,155,65,220,plant groenten,klei
+suikerbieten,155,75,230,zaai groenten,klei
+wintertarwe,165,10,175,wintergranen,klei
+zomergerst,165,0,170,zomergranen,klei
+snijmais,130,66,196,zomergranen,klei
+laanbomen_onderstammen,170,75,245,boomteelt,klei
+overige boomteelt,170,55,225,boomteelt,klei
+graszaad,170,15,185,zomergranen,klei
+asperge,170,75,245,boomteelt,klei
+schorseneren,170,75,245,zaai groenten,klei
+"prei, spruiten, koolsoorten",100,125,225,plant groenten,klei
+"erwten, bonen",135,0,135,zaai groenten,klei
+"witlof, selderij, uien",75,65,140,plant groenten,klei
+was bospeen,100,25,125,zaai groenten,klei
+"tulpen, narcis, hyacint",180,140,320,zaai groenten,klei
+dahlia,100,140,320,boomteelt,klei
+bladgroenten,100,75,175,plant groenten,klei
+beweid bemaaid gras,180,75,255,grasland,klei
+plantsoenen,180,75,255,overig,klei
+gazons,100,75,210,overig,klei
+"kampeerterreinen, ligweiden",100,45,145,overig,klei
+sportvelden,100,75,255,overig,klei
+overig,1,1,2,overig,klei
+naaldbos,170,75,245,boomteelt,veen
+loofbos,170,75,245,boomteelt,veen
+groot fruit,170,75,245,boomteelt,veen
+klein fruit,170,75,245,boomteelt,veen
+aardappelen,155,35,190,plant groenten,veen
+pootaardappelen,150,0,150,plant groenten,veen
+fabrieksaardappelen,155,65,220,plant groenten,veen
+suikerbieten,155,75,230,zaai groenten,veen
+wintertarwe,165,10,175,wintergranen,veen
+zomergerst,165,0,170,zomergranen,veen
+snijmais,130,66,196,zomergranen,veen
+laanbomen_onderstammen,170,75,245,boomteelt,veen
+overige boomteelt,170,55,225,boomteelt,veen
+graszaad,170,15,185,zomergranen,veen
+asperge,170,75,245,boomteelt,veen
+schorseneren,170,75,245,zaai groenten,veen
+"prei, spruiten, koolsoorten",100,125,225,plant groenten,veen
+"erwten, bonen",135,0,135,zaai groenten,veen
+"witlof, selderij, uien",75,65,140,plant groenten,veen
+was bospeen,100,25,125,zaai groenten,veen
+"tulpen, narcis, hyacint",180,140,320,zaai groenten,veen
+dahlia,100,140,320,boomteelt,veen
+bladgroenten,100,75,175,plant groenten,veen
+beweid bemaaid gras,180,75,255,grasland,veen
+plantsoenen,180,75,255,overig,veen
+gazons,100,75,210,overig,veen
+"kampeerterreinen, ligweiden",100,45,145,overig,veen
+sportvelden,100,75,255,overig,veen
+overig,1,1,2,overig,veen
+naaldbos,170,75,245,boomteelt,loess
+loofbos,170,75,245,boomteelt,loess
+groot fruit,170,75,245,boomteelt,loess
+klein fruit,170,75,245,boomteelt,loess
+aardappelen,155,35,190,plant groenten,loess
+pootaardappelen,150,0,150,plant groenten,loess
+fabrieksaardappelen,155,65,220,plant groenten,loess
+suikerbieten,155,75,230,zaai groenten,loess
+wintertarwe,165,10,175,wintergranen,loess
+zomergerst,165,0,170,zomergranen,loess
+snijmais,130,47,177,zomergranen,loess
+laanbomen_onderstammen,170,75,245,boomteelt,loess
+overige boomteelt,170,55,225,boomteelt,loess
+graszaad,170,15,185,zomergranen,loess
+asperge,170,75,245,boomteelt,loess
+schorseneren,170,75,245,zaai groenten,loess
+"prei, spruiten, koolsoorten",100,125,225,plant groenten,loess
+"erwten, bonen",135,0,135,zaai groenten,loess
+"witlof, selderij, uien",75,65,140,plant groenten,loess
+was bospeen,100,25,125,zaai groenten,loess
+"tulpen, narcis, hyacint",180,140,320,zaai groenten,loess
+dahlia,100,140,320,boomteelt,loess
+bladgroenten,100,75,175,plant groenten,loess
+beweid bemaaid gras,180,75,255,grasland,loess
+plantsoenen,180,75,255,overig,loess
+gazons,100,75,210,overig,loess
+"kampeerterreinen, ligweiden",100,45,145,overig,loess
+sportvelden,100,75,255,overig,loess
+overig,1,1,2,overig,loess

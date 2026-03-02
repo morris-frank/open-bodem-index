@@ -1,0 +1,28 @@
+{
+  "columns": [
+    {
+      "name": "landuse",
+      "dtype": "str"
+    },
+    {
+      "name": "req_days_pre_glg",
+      "dtype": "int32"
+    },
+    {
+      "name": "req_days_post_glg",
+      "dtype": "int32"
+    },
+    {
+      "name": "total_days",
+      "dtype": "int32"
+    },
+    {
+      "name": "derving",
+      "dtype": "str"
+    },
+    {
+      "name": "soiltype.m",
+      "dtype": "category"
+    }
+  ]
+}

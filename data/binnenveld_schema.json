@@ -1,0 +1,228 @@
+{
+  "columns": [
+    {
+      "name": "A_CLAY_MI",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_N_PMN",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_N_RT",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_SOM_LOI",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_P_CC",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_P_AL",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_P_WA",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_PH_CC",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_CEC_CO",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_K_CC",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_SAND_MI",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_SILT_MI",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_S_RT",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_MG_CC",
+      "dtype": "float64"
+    },
+    {
+      "name": "B_SOILTYPE_AGR",
+      "dtype": "str"
+    },
+    {
+      "name": "A_CU_CC",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_MN_CC",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_ZN_CC",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_CN_FR",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_CA_CO_PO",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_MG_CO_PO",
+      "dtype": "float64"
+    },
+    {
+      "name": "A_K_CO_PO",
+      "dtype": "float64"
+    },
+    {
+      "name": "B_AER_CBS",
+      "dtype": "str"
+    },
+    {
+      "name": "B_HELP_WENR",
+      "dtype": "str"
+    },
+    {
+      "name": "B_GWL_CLASS",
+      "dtype": "str"
+    },
+    {
+      "name": "B_SC_WENR",
+      "dtype": "int32"
+    },
+    {
+      "name": "B_LU_BRP",
+      "dtype": "int32"
+    },
+    {
+      "name": "ID",
+      "dtype": "int32"
+    },
+    {
+      "name": "B_GWL_GLG",
+      "dtype": "float64"
+    },
+    {
+      "name": "B_GWL_GHG",
+      "dtype": "float64"
+    },
+    {
+      "name": "B_GWL_ZCRIT",
+      "dtype": "float64"
+    },
+    {
+      "name": "M_GREEN",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_NONBARE",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_EARLYCROP",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_SLEEPHOSE",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_DRAIN",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_DITCH",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_UNDERSEED",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_LIME",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_NONINVTILL",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_SSPM",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_SOLIDMANURE",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_STRAWRESIDUE",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_MECHWEEDS",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_PESTICIDES_DST",
+      "dtype": "bool"
+    },
+    {
+      "name": "M_COMPOST",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_EW_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_SC_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_GS_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_P_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_C_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_RT_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_RD_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_SS_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "A_CC_BCS",
+      "dtype": "int32"
+    },
+    {
+      "name": "B_FERT_NORM_FR",
+      "dtype": "float64"
+    }
+  ]
+}
