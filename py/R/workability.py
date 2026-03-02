@@ -38,15 +38,15 @@ def calc_workability(
     crop = crop_record(crop_code)
     soil = soil_record(soil_code)
     season = load_season_obic()[(crop.season, soil.soiltype_m)]
-    if soil.soiltype_m is WorkabilitySoilGroupCode.ZAND and silt_pct < 10.0:
+    if soil.soiltype_m is WorkabilitySoilGroupCode.SAND and silt_pct < 10.0:
         gws_sub_workingdepth, spring_depth = 45.0, 35.0
-    elif soil.soiltype_m is WorkabilitySoilGroupCode.ZAND and silt_pct < 20.0:
+    elif soil.soiltype_m is WorkabilitySoilGroupCode.SAND and silt_pct < 20.0:
         gws_sub_workingdepth, spring_depth = 55.0, 30.0
-    elif soil.soiltype_m is WorkabilitySoilGroupCode.ZAND:
+    elif soil.soiltype_m is WorkabilitySoilGroupCode.SAND:
         gws_sub_workingdepth, spring_depth = 60.0, 30.0
     elif soil.soiltype_m is WorkabilitySoilGroupCode.LOESS:
         gws_sub_workingdepth, spring_depth = 65.0, 12.0
-    elif soil.soiltype_m is WorkabilitySoilGroupCode.VEEN:
+    elif soil.soiltype_m is WorkabilitySoilGroupCode.PEAT:
         gws_sub_workingdepth, spring_depth = 55.0, 22.0
     elif clay_pct < 17.0:
         gws_sub_workingdepth, spring_depth = 85.0, 12.0
@@ -57,11 +57,11 @@ def calc_workability(
     else:
         gws_sub_workingdepth, spring_depth = 45.0, 15.0
     if crop.waterstress in {
-        CropWaterStressCode.BOOMTEELT,
-        CropWaterStressCode.OVERIG_BOOMTEELT,
-        CropWaterStressCode.GROOT_FRUIT,
-        CropWaterStressCode.GRASLAND_ZONDER_HERINZAAI,
-        CropWaterStressCode.GRASLAND_MET_HERINZAAI,
+        CropWaterStressCode.TREE_NURSERY,
+        CropWaterStressCode.OTHER_TREE_NURSERY,
+        CropWaterStressCode.LARGE_FRUIT,
+        CropWaterStressCode.GRASSLAND_WITHOUT_RESEEDING,
+        CropWaterStressCode.GRASSLAND_WITH_RESEEDING,
     }:
         spring_depth = 0.0
     rdh_spring = gws_sub_workingdepth + spring_depth
@@ -83,26 +83,26 @@ def calc_workability(
     rsl = (season.total_days - late_deficit - early_deficit) / season.total_days
     if not calcyieldloss:
         return max(0.0, rsl)
-    if season.derving is SeasonYieldLossCode.ZAAI_GROENTEN:
+    if season.derving is SeasonYieldLossCode.SOWN_VEGETABLES:
         yl = 538.0 * rsl**2 - 1144.0 * rsl + 606.0
-    elif season.derving is SeasonYieldLossCode.ZOMERGRANEN:
+    elif season.derving is SeasonYieldLossCode.SUMMER_CEREALS:
         yl = 232.0 * rsl**2 - 475.0 * rsl + 243.0
-    elif season.derving is SeasonYieldLossCode.PLANT_GROENTEN:
+    elif season.derving is SeasonYieldLossCode.PLANTED_VEGETABLES:
         yl = 392.0 * rsl**2 - 785.0 * rsl + 393.0
-    elif season.derving is SeasonYieldLossCode.WINTERGRANEN:
+    elif season.derving is SeasonYieldLossCode.WINTER_CEREALS:
         yl = (232.0 * rsl**2 - 475.0 * rsl + 243.0) * 0.85 / 2.0
-    elif season.derving is SeasonYieldLossCode.BOOMTEELT:
+    elif season.derving is SeasonYieldLossCode.TREE_NURSERY:
         yl = (538.0 * rsl**2 - 1144.0 * rsl + 606.0) / 2.0
-    elif season.derving is SeasonYieldLossCode.GRASLAND:
+    elif season.derving is SeasonYieldLossCode.GRASSLAND:
         x = (0.0, 0.08, 0.22, 0.43, 0.55, 0.6, 0.8, 0.9, 1.0)
         y = (
             100.0,
-            72.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.VEEN else 59.0,
-            68.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.VEEN else 54.0,
-            51.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.VEEN else 41.0,
-            43.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.VEEN else 38.0,
-            41.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.VEEN else 36.0,
-            29.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.VEEN else 28.0,
+            72.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.PEAT else 59.0,
+            68.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.PEAT else 54.0,
+            51.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.PEAT else 41.0,
+            43.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.PEAT else 38.0,
+            41.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.PEAT else 36.0,
+            29.0 if soil.soiltype_m is not WorkabilitySoilGroupCode.PEAT else 28.0,
             25.0,
             23.0,
         )
@@ -110,7 +110,7 @@ def calc_workability(
     else:
         yl = 100.0 * rsl**2 - 200.0 * rsl + 100.0
     yield_fraction = max(0.0, 1.0 - 0.01 * yl)
-    if season.derving is SeasonYieldLossCode.GRASLAND:
+    if season.derving is SeasonYieldLossCode.GRASSLAND:
         return evaluate_logistic(yield_fraction, 16.0, 0.5, 0.5)
     return yield_fraction
 

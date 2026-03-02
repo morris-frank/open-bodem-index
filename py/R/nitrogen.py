@@ -34,8 +34,8 @@ def calc_nlv(
     assert 0.0 <= grass_age_years <= 99.0
     crop_n = crop_record(crop_code).crop_n
     soiltype_n = soil_record(soil_code).soiltype_n
-    if crop_n is CropNitrogenGroupCode.GRAS:
-        if soiltype_n is NutrientSoilGroupCode.ZAND:
+    if crop_n is CropNitrogenGroupCode.GRASS:
+        if soiltype_n is NutrientSoilGroupCode.SAND:
             if grass_age_years < 4:
                 a = 30.79
             elif grass_age_years < 7:
@@ -46,7 +46,7 @@ def calc_nlv(
                 a = 26.57
             value = 78.0 + a * (organic_n_mg_per_kg / 1000.0) ** 1.0046
             return min(value, 200.0)
-        if soiltype_n is NutrientSoilGroupCode.KLEI:
+        if soiltype_n is NutrientSoilGroupCode.CLAY:
             if grass_age_years < 4:
                 a = 34.25
             elif grass_age_years < 7:
@@ -57,7 +57,7 @@ def calc_nlv(
                 a = 29.56
             value = 31.7 + a * (organic_n_mg_per_kg / 1000.0) ** 1.0046
             return min(value, 250.0)
-        if soiltype_n is NutrientSoilGroupCode.VEEN:
+        if soiltype_n is NutrientSoilGroupCode.PEAT:
             return 250.0
     param_a = 20.0
     param_b = 2 ** ((14.1 - 9.0) / 9.0)
@@ -73,7 +73,7 @@ def calc_nlv(
 def ind_nitrogen(nitrogen_supply_index: float, crop_code: BrpCropCode) -> GenericScore:
     assert -30.0 <= nitrogen_supply_index <= 250.0
     crop_n = crop_record(crop_code).crop_n
-    if crop_n is CropNitrogenGroupCode.GRAS:
+    if crop_n is CropNitrogenGroupCode.GRASS:
         return GenericScore(evaluate_parabolic(nitrogen_supply_index, 140.0))
     return GenericScore(evaluate_parabolic(nitrogen_supply_index, 100.0))
 

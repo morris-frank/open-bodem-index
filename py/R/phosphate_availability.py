@@ -15,7 +15,7 @@ def calc_phosphate_availability(
 ) -> PhosphateIndex:
     crop_group = crop_record(crop_code).phosphate_group
     assert isinstance(crop_group, CropPhosphorusCode)
-    if crop_group in {CropPhosphorusCode.GRAS, CropPhosphorusCode.MAIS}:
+    if crop_group in {CropPhosphorusCode.GRASS, CropPhosphorusCode.MAIZE}:
         assert p_al_mg_p2o5_per_100g is not None
         assert p_cacl2_mg_p_per_l is not None
         assert 1.0 <= p_al_mg_p2o5_per_100g <= 250.0
@@ -23,10 +23,10 @@ def calc_phosphate_availability(
     if crop_group is CropPhosphorusCode.ARABLE:
         assert p_water_mg_p2o5_per_l is not None
         assert 1.0 <= p_water_mg_p2o5_per_l <= 250.0
-    if crop_group is CropPhosphorusCode.GRAS:
+    if crop_group is CropPhosphorusCode.GRASS:
         value = log(p_cacl2_mg_p_per_l) * (-0.0114 * p_al_mg_p2o5_per_100g + 2.5) + 0.0251 * p_cacl2_mg_p_per_l + 2.0
         return PhosphateIndex(max(0.0, value))
-    if crop_group is CropPhosphorusCode.MAIS:
+    if crop_group is CropPhosphorusCode.MAIZE:
         return PhosphateIndex(p_cacl2_mg_p_per_l + 0.05 * (p_al_mg_p2o5_per_100g / p_cacl2_mg_p_per_l))
     if crop_group is CropPhosphorusCode.ARABLE:
         return PhosphateIndex(p_water_mg_p2o5_per_l * 0.1)

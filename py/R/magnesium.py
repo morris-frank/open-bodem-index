@@ -37,9 +37,9 @@ def calc_magnesium_availability(
     assert 0.0 <= clay_pct <= 100.0
     crop = crop_record(crop_code)
     soil_name = AgriculturalSoilTypeCode(soil_code).value
-    if crop.category in {CropCategoryCode.AKKERBOUW, CropCategoryCode.MAIS}:
+    if crop.category in {CropCategoryCode.ARABLE, CropCategoryCode.MAIZE}:
         return magnesium_cacl2_mg_per_kg
-    if crop.category is CropCategoryCode.NATUUR:
+    if crop.category is CropCategoryCode.NATURE:
         return 0.0
     if matches_pattern(soil_name, r"zand|loess|dalgrond"):
         return magnesium_cacl2_mg_per_kg
@@ -67,9 +67,9 @@ def ind_magnesium(magnesium_index: float, crop_code: BrpCropCode, soil_code: Agr
     assert -1.0 <= magnesium_index <= 1200.0
     crop = crop_record(crop_code)
     soil_name = AgriculturalSoilTypeCode(soil_code).value
-    if crop.category in {CropCategoryCode.AKKERBOUW, CropCategoryCode.MAIS}:
+    if crop.category in {CropCategoryCode.ARABLE, CropCategoryCode.MAIZE}:
         return GenericScore(evaluate_logistic(magnesium_index, 0.206, 45.0, 2.39))
-    if crop.category is CropCategoryCode.NATUUR:
+    if crop.category is CropCategoryCode.NATURE:
         return GenericScore(1.0)
     if matches_pattern(soil_name, r"zand|loess|dalgrond"):
         return GenericScore(evaluate_logistic(magnesium_index, 0.075, 80.0, 2.0))

@@ -12,7 +12,7 @@ def calc_winderodibility(crop_code: BrpCropCode, clay_pct: ClayPct, silt_pct: Si
     crop_n = crop_record(crop_code).crop_n
     loam = max(3.0, clay_pct + silt_pct)
     value = -0.286 * log(loam) + 1.3264
-    if crop_n is not CropNitrogenGroupCode.AKKERBOUW:
+    if crop_n is not CropNitrogenGroupCode.ARABLE:
         return 0.0
     return max(0.0, min(1.0, value))
 

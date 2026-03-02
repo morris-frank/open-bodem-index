@@ -83,9 +83,9 @@ class SoilFunctionTests(unittest.TestCase):
     def test_crop_lookup_functions(self) -> None:
         self.assertEqual(calc_root_depth(265), 0.1)
         self.assertEqual(calc_root_depth(1079), 0.25)
-        self.assertEqual(calc_cropclass(235, AgriculturalSoilTypeCode.DEKZAND, NutrientCode.PHOSPHORUS), "class3")
+        self.assertEqual(calc_cropclass(235, AgriculturalSoilTypeCode.COVER_SAND, NutrientCode.PHOSPHORUS), "class3")
         self.assertEqual(
-            [calc_cropclass(code, AgriculturalSoilTypeCode.DEKZAND, NutrientCode.POTASSIUM) for code in [2789, 2951, 256, 236, 2715, 3732, 2713, 257, 383, 814]],
+            [calc_cropclass(code, AgriculturalSoilTypeCode.COVER_SAND, NutrientCode.POTASSIUM) for code in [2789, 2951, 256, 236, 2715, 3732, 2713, 257, 383, 814]],
             ["class1", "class1", "class1", "class4", "class1", "class2", "class2", "class3", "class4", "class4"],
         )
         self.assertEqual(calc_grass_age([1, 1, 1, 1, "A"], [265, 265, 1079, 1079, 1079]), [2, 1, 0, 0, 0])
@@ -112,7 +112,7 @@ class SoilFunctionTests(unittest.TestCase):
             places=6,
         )
         self.assertAlmostEqual(ind_phosphate_availability(2.0), 0.3804136420, places=6)
-        self.assertAlmostEqual(calc_ph_delta(265, AgriculturalSoilTypeCode.RIVIERKLEI, 5.0, 20.0, 6.0, 0.0, 0.3, 0.2, 0.0, 0.1, 0.4), 0.3, places=6)
+        self.assertAlmostEqual(calc_ph_delta(265, AgriculturalSoilTypeCode.RIVER_CLAY, 5.0, 20.0, 6.0, 0.0, 0.3, 0.2, 0.0, 0.1, 0.4), 0.3, places=6)
         self.assertAlmostEqual(ind_ph(0.2), 0.9550805632, places=6)
 
     def test_precipitation_surplus(self) -> None:
@@ -135,27 +135,27 @@ class SoilFunctionTests(unittest.TestCase):
         )
 
     def test_potassium_magnesium_metals(self) -> None:
-        self.assertAlmostEqual(calc_potassium_availability(3732, AgriculturalSoilTypeCode.DEKZAND, 7.9, 1.7, 5.6, 122, 1.6, 95), 10.13, places=1)
-        self.assertAlmostEqual(ind_potassium(10.13, 3732, AgriculturalSoilTypeCode.DEKZAND, 7.9), 0.61, places=2)
-        self.assertAlmostEqual(calc_magnesium_availability(265, AgriculturalSoilTypeCode.ZEEKLEI, 4.2, 26.0, 7.04, 191, 2.9, 146, 107), 77.49, places=2)
-        self.assertAlmostEqual(ind_magnesium(80.0, 265, AgriculturalSoilTypeCode.ZEEKLEI), 0.6791786992, places=6)
+        self.assertAlmostEqual(calc_potassium_availability(3732, AgriculturalSoilTypeCode.COVER_SAND, 7.9, 1.7, 5.6, 122, 1.6, 95), 10.13, places=1)
+        self.assertAlmostEqual(ind_potassium(10.13, 3732, AgriculturalSoilTypeCode.COVER_SAND, 7.9), 0.61, places=2)
+        self.assertAlmostEqual(calc_magnesium_availability(265, AgriculturalSoilTypeCode.SEA_CLAY, 4.2, 26.0, 7.04, 191, 2.9, 146, 107), 77.49, places=2)
+        self.assertAlmostEqual(ind_magnesium(80.0, 265, AgriculturalSoilTypeCode.SEA_CLAY), 0.6791786992, places=6)
         self.assertSequenceAlmostEqual(
             [calc_copper_availability(3732, 4.0, 15.0, 85.0, 1300.0, value) for value in [1.0, 34.1666667, 67.3333333, 100.5, 133.6666667, 166.8333333, 200.0]],
             [1.97, 6.34, 7.93, 9.06, 9.96, 10.71, 11.38],
             places=2,
         )
-        self.assertAlmostEqual(calc_zinc_availability(3732, AgriculturalSoilTypeCode.ZEEKLEI, 4.5, 100.0), 8.04, places=2)
+        self.assertAlmostEqual(calc_zinc_availability(3732, AgriculturalSoilTypeCode.SEA_CLAY, 4.5, 100.0), 8.04, places=2)
         self.assertAlmostEqual(ind_copper(1.97, 265), 0.17, places=2)
         self.assertAlmostEqual(ind_zinc(29.97), 0.50957991, places=6)
 
     def test_nitrogen_pmn_and_som(self) -> None:
-        self.assertAlmostEqual(calc_nlv(265, AgriculturalSoilTypeCode.RIVIERKLEI, 5000, 4.0, 86000.0, 1300.0, 2.0), 204.22254, places=4)
+        self.assertAlmostEqual(calc_nlv(265, AgriculturalSoilTypeCode.RIVER_CLAY, 5000, 4.0, 86000.0, 1300.0, 2.0), 204.22254, places=4)
         self.assertSequenceAlmostEqual(
             [ind_nitrogen(value, 265) for value in [-30, 20, 70, 120, 170, 220]],
             [0.0, 0.2653061, 0.75, 0.9795918, 1.0, 1.0],
             places=6,
         )
-        self.assertAlmostEqual(calc_pmn(265, AgriculturalSoilTypeCode.RIVIERKLEI, 65.0), 74.21, places=2)
+        self.assertAlmostEqual(calc_pmn(265, AgriculturalSoilTypeCode.RIVER_CLAY, 65.0), 74.21, places=2)
         self.assertAlmostEqual(ind_pmn(65.0), 0.9998971701, places=6)
         self.assertAlmostEqual(calc_sombalance(3732, 7.92, 63.0, 65.0, 3.0, True), 1117.0, places=0)
 
@@ -164,16 +164,16 @@ class SoilFunctionTests(unittest.TestCase):
             [
                 calc_workability(*values)
                 for values in [
-                    (15.6, 16.7, 233, AgriculturalSoilTypeCode.ZEEKLEI, 173, 21, 400),
-                    (13.6, 30.5, 234, AgriculturalSoilTypeCode.ZEEKLEI, 139, 18, 400),
-                    (4.3, 11.8, 236, AgriculturalSoilTypeCode.DEKZAND, 106, 62, 400),
-                    (22.6, 36.6, 256, AgriculturalSoilTypeCode.ZEEKLEI, 144, 70, 400),
-                    (1.9, 9.2, 259, AgriculturalSoilTypeCode.DEKZAND, 115, 49, 400),
-                    (2.9, 8.6, 265, AgriculturalSoilTypeCode.DEKZAND, 113, 81, 400),
-                    (3.1, 10.6, 265, AgriculturalSoilTypeCode.VEEN, 42, 9, 400),
-                    (4.3, 11.8, 317, AgriculturalSoilTypeCode.DEKZAND, 106, 62, 400),
-                    (15.6, 16.7, 2014, AgriculturalSoilTypeCode.ZEEKLEI, 173, 21, 400),
-                    (1.9, 9.2, 259, AgriculturalSoilTypeCode.MAASKLEI, 115, 49, 400),
+                    (15.6, 16.7, 233, AgriculturalSoilTypeCode.SEA_CLAY, 173, 21, 400),
+                    (13.6, 30.5, 234, AgriculturalSoilTypeCode.SEA_CLAY, 139, 18, 400),
+                    (4.3, 11.8, 236, AgriculturalSoilTypeCode.COVER_SAND, 106, 62, 400),
+                    (22.6, 36.6, 256, AgriculturalSoilTypeCode.SEA_CLAY, 144, 70, 400),
+                    (1.9, 9.2, 259, AgriculturalSoilTypeCode.COVER_SAND, 115, 49, 400),
+                    (2.9, 8.6, 265, AgriculturalSoilTypeCode.COVER_SAND, 113, 81, 400),
+                    (3.1, 10.6, 265, AgriculturalSoilTypeCode.PEAT, 42, 9, 400),
+                    (4.3, 11.8, 317, AgriculturalSoilTypeCode.COVER_SAND, 106, 62, 400),
+                    (15.6, 16.7, 2014, AgriculturalSoilTypeCode.SEA_CLAY, 173, 21, 400),
+                    (1.9, 9.2, 259, AgriculturalSoilTypeCode.MEUSE_CLAY, 115, 49, 400),
                 ]
             ],
             [0.57, 0.45, 0.54, 0.84, 0.80, 1.0, 0.0, 0.76, 0.66, 0.66],

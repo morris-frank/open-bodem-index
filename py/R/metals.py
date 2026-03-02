@@ -33,7 +33,7 @@ def calc_copper_availability(
     assert 0.0 <= clay_pct <= 100.0
     assert 1.0 <= potassium_cacl2_mg_per_kg <= 600.0
     crop_category = crop_record(crop_code).category
-    if crop_category is CropCategoryCode.NATUUR:
+    if crop_category is CropCategoryCode.NATURE:
         return 0.0
     return exp(
         1.85
@@ -56,9 +56,9 @@ def calc_zinc_availability(
     assert 3.0 <= ph_cacl2 <= 10.0
     crop_category = crop_record(crop_code).category
     soil_record(soil_code)
-    if crop_category is CropCategoryCode.NATUUR:
+    if crop_category is CropCategoryCode.NATURE:
         return 0.0
-    if crop_category is CropCategoryCode.GRASLAND:
+    if crop_category is CropCategoryCode.GRASSLAND:
         value = 10 ** (-1.04 + 0.67 * log10(zinc_cacl2_ug_per_kg * 0.001) + 0.5 * ph_cacl2)
     else:
         value = 10 ** (0.88 + 0.56 * log10(zinc_cacl2_ug_per_kg * 0.001) + 0.13 * ph_cacl2)
@@ -67,7 +67,7 @@ def calc_zinc_availability(
 
 def ind_copper(copper_index: float, crop_code: BrpCropCode) -> GenericScore:
     assert 0.0 <= copper_index <= 750.0
-    if crop_record(crop_code).category is CropCategoryCode.GRASLAND:
+    if crop_record(crop_code).category is CropCategoryCode.GRASSLAND:
         return GenericScore(evaluate_logistic(copper_index, 1.1, 2.0, 0.4))
     return GenericScore(evaluate_logistic(copper_index, 1.4, 1.5, 0.1))
 

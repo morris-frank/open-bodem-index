@@ -10,11 +10,11 @@ def calc_rotation_fraction(field_ids: list[int | str], crop_codes: list[BrpCropC
     rotations = [crop_record(code).rotation for code in crop_codes]
     normalized: list[str] = []
     for rotation in rotations:
-        if crop is RotationCropGroup.RUSTGEWAS:
+        if crop is RotationCropGroup.BREAK_CROP:
             normalized.append(
                 "rustgewas" if rotation in {"catchcrop", "catchgrop", "clover", "grass", "alfalfa", "cereal", "rapeseed"} else rotation
             )
-        elif crop is RotationCropGroup.RUSTGEWASDIEP:
+        elif crop is RotationCropGroup.DEEP_BREAK_CROP:
             normalized.append("rustgewasdiep" if rotation in {"clover", "alfalfa", "rapeseed"} else rotation)
         else:
             normalized.append(

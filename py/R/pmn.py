@@ -14,15 +14,15 @@ def calc_pmn(
     crop_category = crop_record(crop_code).category
     soiltype_n = soil_record(soil_code).soiltype_n
     cf = 1.0
-    if crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is NutrientSoilGroupCode.KLEI:
+    if crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND} and soiltype_n is NutrientSoilGroupCode.CLAY:
         cf = 137.0 / 120.0
-    elif crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is NutrientSoilGroupCode.VEEN:
+    elif crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND} and soiltype_n is NutrientSoilGroupCode.PEAT:
         cf = 1.0
-    elif crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is NutrientSoilGroupCode.ZAND:
+    elif crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND} and soiltype_n is NutrientSoilGroupCode.SAND:
         cf = 84.0 / 89.0
-    elif crop_category is CropCategoryCode.AKKERBOUW and soiltype_n is NutrientSoilGroupCode.ZAND:
+    elif crop_category is CropCategoryCode.ARABLE and soiltype_n is NutrientSoilGroupCode.SAND:
         cf = 37.0 / 45.0
-    elif crop_category is CropCategoryCode.AKKERBOUW and soiltype_n is NutrientSoilGroupCode.KLEI:
+    elif crop_category is CropCategoryCode.ARABLE and soiltype_n is NutrientSoilGroupCode.CLAY:
         cf = 22.0 / 42.0
     return min(potentially_mineralizable_n_mg_per_kg * cf, 500.0)
 

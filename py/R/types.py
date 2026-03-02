@@ -105,90 +105,90 @@ CompactionRiskText = NewType("CompactionRiskText", str)
 class AgriculturalSoilTypeCode(StrEnum):
     """OBIC agricultural soil type code used in `soils.obic`."""
 
-    DUINZAND = "duinzand"
-    DEKZAND = "dekzand"
-    ZEEKLEI = "zeeklei"
-    RIVIERKLEI = "rivierklei"
-    MAASKLEI = "maasklei"
-    DALGROND = "dalgrond"
-    MOERIGE_KLEI = "moerige_klei"
-    VEEN = "veen"
+    DUNE_SAND = "duinzand"
+    COVER_SAND = "dekzand"
+    SEA_CLAY = "zeeklei"
+    RIVER_CLAY = "rivierklei"
+    MEUSE_CLAY = "maasklei"
+    VALLEY_SOIL = "dalgrond"
+    PEATY_CLAY = "moerige_klei"
+    PEAT = "veen"
     LOESS = "loess"
 
 
 class NutrientSoilGroupCode(StrEnum):
     """Soil texture grouping used by nutrient formulas."""
 
-    ZAND = "zand"
-    KLEI = "klei"
-    VEEN = "veen"
+    SAND = "zand"
+    CLAY = "klei"
+    PEAT = "veen"
 
 
 class WorkabilitySoilGroupCode(StrEnum):
     """Soil grouping used by workability tables."""
 
-    ZAND = "zand"
-    KLEI = "klei"
-    VEEN = "veen"
+    SAND = "zand"
+    CLAY = "klei"
+    PEAT = "veen"
     LOESS = "loess"
 
 
 class CropNitrogenGroupCode(StrEnum):
     """Crop nitrogen grouping from `crops.obic`."""
 
-    AKKERBOUW = "akkerbouw"
-    GRAS = "gras"
+    ARABLE = "akkerbouw"
+    GRASS = "gras"
 
 
 class CropCategoryCode(StrEnum):
     """Crop category from `crops.obic`."""
 
-    AKKERBOUW = "akkerbouw"
-    GRASLAND = "grasland"
-    MAIS = "mais"
-    NATUUR = "natuur"
+    ARABLE = "akkerbouw"
+    GRASSLAND = "grasland"
+    MAIZE = "mais"
+    NATURE = "natuur"
 
 
 class CropWaterStressCode(StrEnum):
     """Crop water-stress grouping from `crops.obic`."""
 
-    AARDAPPEL = "aardappel"
-    BLADGROENTEN = "bladgroenten"
-    BLOEMBOLLEN = "bloembollen"
-    BOOMTEELT = "boomteelt"
-    GRANEN = "granen"
-    GRASLAND_MET_HERINZAAI = "grasland met herinzaai"
-    GRASLAND_ZONDER_HERINZAAI = "grasland zonder herinzaai"
-    GROOT_FRUIT = "groot fruit"
-    KLEIN_FRUIT = "klein fruit"
-    NATUUR = "natuur"
-    OVERIG = "overig"
-    OVERIG_BOOMTEELT = "overig boomteelt"
-    SNIJMAIS = "snijmais"
-    SUIKERBIET = "suikerbiet"
-    WINTERGROENTEN = "wintergroenten"
-    ZOMERGROENTEN = "zomergroenten"
+    POTATO = "aardappel"
+    LEAFY_VEGETABLES = "bladgroenten"
+    FLOWER_BULBS = "bloembollen"
+    TREE_NURSERY = "boomteelt"
+    CEREALS = "granen"
+    GRASSLAND_WITH_RESEEDING = "grasland met herinzaai"
+    GRASSLAND_WITHOUT_RESEEDING = "grasland zonder herinzaai"
+    LARGE_FRUIT = "groot fruit"
+    SMALL_FRUIT = "klein fruit"
+    NATURE = "natuur"
+    OTHER = "overig"
+    OTHER_TREE_NURSERY = "overig boomteelt"
+    SILAGE_MAIZE = "snijmais"
+    SUGAR_BEET = "suikerbiet"
+    WINTER_VEGETABLES = "wintergroenten"
+    SUMMER_VEGETABLES = "zomergroenten"
 
 
 class CropPhosphorusCode(StrEnum):
     """Crop phosphorus grouping from `crops.obic`."""
 
     ARABLE = "arable"
-    GRAS = "gras"
-    MAIS = "mais"
+    GRASS = "gras"
+    MAIZE = "mais"
     NATURE = "nature"
 
 
 class SeasonYieldLossCode(StrEnum):
     """Yield-loss grouping from `season.obic`."""
 
-    BOOMTEELT = "boomteelt"
-    GRASLAND = "grasland"
-    OVERIG = "overig"
-    PLANT_GROENTEN = "plant groenten"
-    WINTERGRANEN = "wintergranen"
-    ZAAI_GROENTEN = "zaai groenten"
-    ZOMERGRANEN = "zomergranen"
+    TREE_NURSERY = "boomteelt"
+    GRASSLAND = "grasland"
+    OTHER = "overig"
+    PLANTED_VEGETABLES = "plant groenten"
+    WINTER_CEREALS = "wintergranen"
+    SOWN_VEGETABLES = "zaai groenten"
+    SUMMER_CEREALS = "zomergranen"
 
 
 class WaterRetentionKind(StrEnum):
@@ -214,9 +214,9 @@ class RotationCropGroup(StrEnum):
 
     STARCH = "starch"
     POTATO = "potato"
-    SUGARBEET = "sugarbeet"
+    SUGAR_BEET = "sugarbeet"
     GRASS = "grass"
-    MAIS = "mais"
+    MAIZE = "mais"
     ALFALFA = "alfalfa"
     CATCHCROP = "catchcrop"
     CEREAL = "cereal"
@@ -224,8 +224,8 @@ class RotationCropGroup(StrEnum):
     NATURE = "nature"
     RAPESEED = "rapeseed"
     OTHER = "other"
-    RUSTGEWAS = "rustgewas"
-    RUSTGEWASDIEP = "rustgewasdiep"
+    BREAK_CROP = "rustgewas"
+    DEEP_BREAK_CROP = "rustgewasdiep"
 
 
 @dataclass(frozen=True)

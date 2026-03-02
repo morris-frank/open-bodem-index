@@ -114,7 +114,7 @@ Example routine sample:
 | Variable | Value |
 | --- | --- |
 | `crop_code` | `256` |
-| `soil_code` | `AgriculturalSoilTypeCode.RIVIERKLEI` |
+| `soil_code` | `AgriculturalSoilTypeCode.RIVER_CLAY` |
 | organic matter | `3.6 %` |
 | clay | `18 %` |
 | silt | `27 %` |
@@ -139,7 +139,7 @@ crumbleability = calc_crumbleability(organic_matter_pct=3.6, clay_pct=18.0, ph_c
 crumbleability_score = ind_crumbleability(crumbleability, crop_code)
 phosphate_index = calc_phosphate_availability(crop_code, p_water_mg_p2o5_per_l=28.0)
 phosphate_score = ind_phosphate_availability(phosphate_index)
-ph_delta = calc_ph_delta(crop_code, AgriculturalSoilTypeCode.RIVIERKLEI, 3.6, 18.0, 6.8, 0.0, 0.2, 0.25, 0.0, 0.0, 0.55)
+ph_delta = calc_ph_delta(crop_code, AgriculturalSoilTypeCode.RIVER_CLAY, 3.6, 18.0, 6.8, 0.0, 0.2, 0.25, 0.0, 0.0, 0.55)
 ph_score = ind_ph(ph_delta)
 permeability = calc_permeability(clay_pct=18.0, sand_pct=55.0, silt_pct=27.0, organic_matter_pct=3.6)
 permeability_score = ind_permeability(permeability)
@@ -168,14 +168,14 @@ The canonical argument descriptions are in [`py/R/types.py`](/Users/mfr/code/soi
 | Alias | Meaning | Expected form | Typical asserted range | Unit |
 | --- | --- | --- | --- | --- |
 | `BrpCropCode` | Dutch BRP crop or land-use code | integer code | must exist in `crops.obic.csv` | none |
-| `AgriculturalSoilTypeCode` | OBIC agricultural soil type code | enum member such as `AgriculturalSoilTypeCode.ZEEKLEI` | fixed enum from `soils.obic.csv` | none |
-| `NutrientSoilGroupCode` | nutrient soil group | enum member such as `NutrientSoilGroupCode.ZAND` | fixed enum from `soils.obic.csv` | none |
+| `AgriculturalSoilTypeCode` | OBIC agricultural soil type code | enum member such as `AgriculturalSoilTypeCode.SEA_CLAY` | fixed enum from `soils.obic.csv` | none |
+| `NutrientSoilGroupCode` | nutrient soil group | enum member such as `NutrientSoilGroupCode.SAND` | fixed enum from `soils.obic.csv` | none |
 | `WorkabilitySoilGroupCode` | workability soil group | enum member such as `WorkabilitySoilGroupCode.LOESS` | fixed enum from `soils.obic.csv` | none |
-| `CropNitrogenGroupCode` | crop N grouping from `crops.obic` | enum member such as `CropNitrogenGroupCode.AKKERBOUW` | fixed enum from `crops.obic.csv` | none |
-| `CropCategoryCode` | crop category from `crops.obic` | enum member such as `CropCategoryCode.GRASLAND` | fixed enum from `crops.obic.csv` | none |
-| `CropWaterStressCode` | crop water-stress grouping from `crops.obic` | enum member such as `CropWaterStressCode.SUIKERBIET` | fixed enum from `crops.obic.csv` | none |
+| `CropNitrogenGroupCode` | crop N grouping from `crops.obic` | enum member such as `CropNitrogenGroupCode.ARABLE` | fixed enum from `crops.obic.csv` | none |
+| `CropCategoryCode` | crop category from `crops.obic` | enum member such as `CropCategoryCode.GRASSLAND` | fixed enum from `crops.obic.csv` | none |
+| `CropWaterStressCode` | crop water-stress grouping from `crops.obic` | enum member such as `CropWaterStressCode.SUGAR_BEET` | fixed enum from `crops.obic.csv` | none |
 | `CropPhosphorusCode` | crop phosphorus grouping from `crops.obic` | enum member such as `CropPhosphorusCode.ARABLE` | fixed enum from `crops.obic.csv` | none |
-| `SeasonYieldLossCode` | season yield-loss grouping from `season.obic` | enum member such as `SeasonYieldLossCode.ZAAI_GROENTEN` | fixed enum from `season.obic.csv` | none |
+| `SeasonYieldLossCode` | season yield-loss grouping from `season.obic` | enum member such as `SeasonYieldLossCode.SOWN_VEGETABLES` | fixed enum from `season.obic.csv` | none |
 | `NutrientCode` | nutrient selector for crop classes | enum member such as `NutrientCode.PHOSPHORUS` | fixed enum | none |
 | `RotationCropGroup` | crop group used in rotation summaries | enum member such as `RotationCropGroup.GRASS` | fixed enum | none |
 | `WaterRetentionKind` | requested water-retention output | enum member such as `WaterRetentionKind.PLANT_AVAILABLE_WATER` | fixed enum | none |
