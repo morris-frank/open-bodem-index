@@ -1,0 +1,601 @@
+diff --git a/py/FUNCTIONS.md b/py/FUNCTIONS.md
+index 2764db8..086592b 100644
+--- a/py/FUNCTIONS.md
++++ b/py/FUNCTIONS.md
+@@ -20,6 +20,8 @@ These CSV-backed loaders are cached with `functools.cache` because the functions
+ | `load_eval_crumbleability()` | `data/eval.crumbleability.csv` | crumbleability indicator |
+ | `load_season_obic()` | `data/season.obic.csv` | workability |
+ | `load_crop_names()` | `data/crop_names.csv` | English crop-name lookup with Dutch check name |
++| `load_recom_obic()` | `data/recom.obic.csv` | measure ranking from indicator score columns |
++| `load_recom_obic_bkp()` | `data/recom.obic_bkp.csv` | BKP-style recommendation texts from indicator score columns |
+ 
+ ## Implemented Files
+ 
+@@ -51,6 +53,7 @@ These CSV-backed loaders are cached with `functools.cache` because the functions
+ | [`workability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/workability.py#L1) | `calc_workability`, `ind_workability` | Uses crop season and soil work window tables. |
+ | [`compaction.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/compaction.py#L1) | `ind_compaction` | Simple mapped text class. |
+ | [`obic_format_inputs.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_format_inputs.py#L1) | `format_soilcompaction` | Shared input normalization helper. |
++| [`obic_recommendations.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_recommendations.py#L1) | `obic_evalmeasure`, `obic_recommendations`, `obic_recommendations_bkp` | Reimplemented from rule tables only; works from indicator scores plus crop and soil code, and degrades gracefully when indicator coverage is partial. |
+ | [`helpers.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/helpers.py#L1) | `find_crop_code_by_english_name` | Fuzzy English crop-name lookup returning code plus English and Dutch names. |
+ | [`wateravailability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/wateravailability.py#L1) | `ind_waterstressindex` | Indicator only; calculation stays skipped. |
+ | [`winderodibility.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/winderodibility.py#L1) | `calc_winderodibility`, `ind_winderodibility` | Simple structural erosion proxy. |
+@@ -63,7 +66,7 @@ The remaining mirrored files are still stubbed for one of three reasons:
+ | --- | --- | --- |
+ | `location-specific` | [`wateravailability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/wateravailability.py#L1), [`nretention.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/nretention.py#L1), [`nitrogen_efficiency.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/nitrogen_efficiency.py#L1), [`sulfur.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/sulfur.py#L1) | Depend on Dutch HELP codes, Dutch groundwater classes, or Dutch agronomic regions. |
+ | `hard-to-come-by input` | [`management.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/management.py#L1), [`pesticides.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/pesticides.py#L1), [`nematode.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/nematode.py#L1) | Depend on management history or assays that are usually absent from routine soil samples. |
+-| `aggregate / lower priority` | [`obic.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic.py#L1), [`bodemconditiescore.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/bodemconditiescore.py#L1), [`obic_recommendations.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_recommendations.py#L1) | These orchestrate many other indicators rather than adding a small reusable formula. |
++| `aggregate / lower priority` | [`obic.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic.py#L1), [`bodemconditiescore.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/bodemconditiescore.py#L1) | These orchestrate many other indicators rather than adding a small reusable formula. |
+ 
+ ## Complexity Order
+ 
+diff --git a/py/R/data.py b/py/R/data.py
+index 8206869..f8ed0f5 100644
+--- a/py/R/data.py
++++ b/py/R/data.py
+@@ -83,6 +83,21 @@ class CropNameRecord:
+     name_nl: str
+ 
+ 
++@dataclass(frozen=True)
++class RecommendationRuleRecord:
++    measure_number: int
++    description: str
++    priority: float
++    threshold: float | None
++    order: int
++    soil_function: str
++    indicator: str
++    effect: float
++    sector: str
++    soil_group: str
++    applicability: float | None
++
++
+ def _data_dir() -> Path:
+     return Path(__file__).resolve().parents[2] / "data"
+ 
+@@ -138,6 +153,38 @@ def load_crop_names() -> dict[BrpCropCode, CropNameRecord]:
+     return records
+ 
+ 
++def _load_recommendation_rules(file_name: str) -> tuple[RecommendationRuleRecord, ...]:
++    records: list[RecommendationRuleRecord] = []
++    with (_data_dir() / file_name).open() as handle:
++        for row in DictReader(handle):
++            records.append(
++                RecommendationRuleRecord(
++                    measure_number=_as_int(row["m_nr"]),
++                    description=row["m_description"],
++                    priority=_as_float(row["m_prio"]),
++                    threshold=_as_optional_float(row["m_threshold"]),
++                    order=_as_int(row["m_order"]),
++                    soil_function=row["m_soilfunction"],
++                    indicator=row["indicator"],
++                    effect=_as_float(row["m_effect"]),
++                    sector=row["m_sector"],
++                    soil_group=row["m_soiltype"],
++                    applicability=_as_optional_float(row["m_applicability"]),
++                )
++            )
++    return tuple(records)
++
++
++@cache
++def load_recom_obic() -> tuple[RecommendationRuleRecord, ...]:
++    return _load_recommendation_rules("recom.obic.csv")
++
++
++@cache
++def load_recom_obic_bkp() -> tuple[RecommendationRuleRecord, ...]:
++    return _load_recommendation_rules("recom.obic_bkp.csv")
++
++
+ @cache
+ def load_soils_obic() -> dict[AgriculturalSoilTypeCode, SoilRecord]:
+     records: dict[AgriculturalSoilTypeCode, SoilRecord] = {}
+diff --git a/py/R/obic_recommendations.py b/py/R/obic_recommendations.py
+index b01ef77..ebea9f1 100644
+--- a/py/R/obic_recommendations.py
++++ b/py/R/obic_recommendations.py
+@@ -1,15 +1,405 @@
+ from __future__ import annotations
+ 
+-from .state_shared import raise_not_implemented
++from collections import defaultdict
++from collections.abc import Mapping, Sequence
++from dataclasses import dataclass
++from math import isfinite, log
+ 
++from .data import RecommendationRuleRecord, crop_record, load_recom_obic, load_recom_obic_bkp, soil_record
++from .types import AgriculturalSoilTypeCode, BrpCropCode
+ 
+-def obic_evalmeasure(*_: object, **__: object) -> dict[str, float]:
+-    raise_not_implemented("Skipped for now: recommendation logic is lower priority.")
+ 
++_GROUP_COLUMNS = ("M_S_C", "M_S_P", "M_S_B")
++_GROUP_LABELS = {
++    "M_S_C": "chemical",
++    "M_S_P": "physical",
++    "M_S_B": "biological",
++}
+ 
+-def obic_recommendations(*_: object, **__: object) -> list[dict[str, str]]:
+-    raise_not_implemented("Skipped for now: recommendation logic is lower priority.")
+ 
++@dataclass(frozen=True)
++class _ParcelContext:
++    parcel_id: int | str
++    crop_code: BrpCropCode
++    soil_code: AgriculturalSoilTypeCode
++    sector: str
++    soil_group: str
++    scores: dict[str, float]
++    group_counts: dict[str, int]
++    used_indicators: tuple[str, ...]
++    skipped_indicators: tuple[str, ...]
++    data_status: str
+ 
+-def obic_recommendations_bkp(*_: object, **__: object) -> list[dict[str, str]]:
+-    raise_not_implemented("Skipped for now: recommendation logic is lower priority.")
++
++def _coerce_rows(dt_score: Mapping[str, object] | Sequence[Mapping[str, object]]) -> list[dict[str, object]]:
++    if isinstance(dt_score, Mapping):
++        rows = [dict(dt_score)]
++    else:
++        rows = [dict(row) for row in dt_score]
++    assert len(rows) > 0, "At least one score row is required."
++    return rows
++
++
++def _coerce_parallel_values(value: object, length: int) -> list[object | None]:
++    if value is None:
++        return [None] * length
++    if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
++        return [value] * length
++    assert len(value) == length, "Parallel input lengths must match the score rows."
++    return list(value)
++
++
++def _is_indicator_column(column_name: str) -> bool:
++    return column_name.startswith(("I_C_", "I_P_", "I_B_"))
++
++
++def _indicator_group(indicator: str) -> str:
++    if indicator.startswith("I_C_"):
++        return "M_S_C"
++    if indicator.startswith("I_P_"):
++        return "M_S_P"
++    if indicator.startswith("I_B_"):
++        return "M_S_B"
++    raise AssertionError(f"Unsupported indicator code: {indicator}")
++
++
++def _measure_effect_column(indicator: str) -> str:
++    return indicator.replace("I_", "M_", 1)
++
++
++def _join_text(values: tuple[str, ...]) -> str | None:
++    return ",".join(values) if values else None
++
++
++def _missing_groups(group_counts: Mapping[str, int]) -> tuple[str, ...]:
++    return tuple(_GROUP_LABELS[group] for group in _GROUP_COLUMNS if group_counts.get(group, 0) == 0)
++
++
++def _prepare_rule_index(
++    rules: tuple[RecommendationRuleRecord, ...],
++) -> tuple[
++    dict[tuple[str, str, str], tuple[RecommendationRuleRecord, ...]],
++    dict[tuple[str, str], tuple[RecommendationRuleRecord, ...]],
++    frozenset[str],
++]:
++    rules_by_key: dict[tuple[str, str, str], list[RecommendationRuleRecord]] = defaultdict(list)
++    measures_by_context: dict[tuple[str, str], dict[int, RecommendationRuleRecord]] = defaultdict(dict)
++    supported_indicators: set[str] = set()
++    for rule in rules:
++        rules_by_key[(rule.indicator, rule.sector, rule.soil_group)].append(rule)
++        measures_by_context[(rule.sector, rule.soil_group)].setdefault(rule.measure_number, rule)
++        supported_indicators.add(rule.indicator)
++    frozen_rules_by_key = {key: tuple(value) for key, value in rules_by_key.items()}
++    frozen_measures_by_context = {
++        key: tuple(sorted(value.values(), key=lambda rule: (rule.order, rule.measure_number)))
++        for key, value in measures_by_context.items()
++    }
++    return frozen_rules_by_key, frozen_measures_by_context, frozenset(supported_indicators)
++
++
++def _normalize_contexts(
++    dt_score: Mapping[str, object] | Sequence[Mapping[str, object]],
++    rules: tuple[RecommendationRuleRecord, ...],
++    crop_codes: object = None,
++    soil_codes: object = None,
++    strict: bool = False,
++) -> tuple[list[_ParcelContext], list[dict[str, object]]]:
++    rows = _coerce_rows(dt_score)
++    crop_code_values = _coerce_parallel_values(crop_codes, len(rows))
++    soil_code_values = _coerce_parallel_values(soil_codes, len(rows))
++    _, measures_by_context, supported_indicators = _prepare_rule_index(rules)
++    contexts: list[_ParcelContext] = []
++    issues: list[dict[str, object]] = []
++    for index, row in enumerate(rows, start=1):
++        parcel_id = row.get("ID", index)
++        row.setdefault("ID", parcel_id)
++        crop_value = row.get("B_LU_BRP", crop_code_values[index - 1])
++        soil_value = row.get("B_SOILTYPE_AGR", soil_code_values[index - 1])
++        if crop_value is None or soil_value is None:
++            message = "Both B_LU_BRP and B_SOILTYPE_AGR are required for recommendations."
++            if strict:
++                raise AssertionError(message)
++            issues.append({"ID": parcel_id, "status": "invalid_input", "message": message})
++            continue
++        try:
++            crop_code = BrpCropCode(int(crop_value))
++            crop = crop_record(crop_code)
++        except (TypeError, ValueError, AssertionError):
++            message = "Unknown Dutch BRP crop code."
++            if strict:
++                raise AssertionError(message)
++            issues.append({"ID": parcel_id, "status": "invalid_crop_code", "message": message})
++            continue
++        try:
++            soil_code = AgriculturalSoilTypeCode(str(soil_value))
++            soil = soil_record(soil_code)
++        except (ValueError, AssertionError):
++            message = "Unknown OBIC agricultural soil type code."
++            if strict:
++                raise AssertionError(message)
++            issues.append({"ID": parcel_id, "status": "invalid_soil_code", "message": message})
++            continue
++        context_key = (crop.measure, soil.soiltype_m.value)
++        if context_key not in measures_by_context:
++            message = "No recommendation rules available for this crop measure sector and soil group."
++            if strict:
++                raise AssertionError(message)
++            issues.append({"ID": parcel_id, "status": "no_rule_context", "message": message})
++            continue
++        scores: dict[str, float] = {}
++        skipped_indicators: list[str] = []
++        for key, value in row.items():
++            if not isinstance(key, str) or not _is_indicator_column(key):
++                continue
++            if key not in supported_indicators:
++                if strict:
++                    raise AssertionError(f"Unsupported recommendation indicator: {key}")
++                skipped_indicators.append(key)
++                continue
++            if value in (None, ""):
++                skipped_indicators.append(key)
++                continue
++            try:
++                score = float(value)
++            except (TypeError, ValueError):
++                if strict:
++                    raise AssertionError(f"Indicator {key} must be numeric.")
++                skipped_indicators.append(key)
++                continue
++            if not isfinite(score):
++                if strict:
++                    raise AssertionError(f"Indicator {key} must be finite.")
++                skipped_indicators.append(key)
++                continue
++            scores[key] = score
++        group_counts = {group: 0 for group in _GROUP_COLUMNS}
++        for indicator in scores:
++            group_counts[_indicator_group(indicator)] += 1
++        if not scores:
++            data_status = "missing"
++        elif all(group_counts[group] > 0 for group in _GROUP_COLUMNS):
++            data_status = "complete"
++        else:
++            data_status = "partial"
++        contexts.append(
++            _ParcelContext(
++                parcel_id=parcel_id,
++                crop_code=crop_code,
++                soil_code=soil_code,
++                sector=context_key[0],
++                soil_group=context_key[1],
++                scores=scores,
++                group_counts=group_counts,
++                used_indicators=tuple(sorted(scores)),
++                skipped_indicators=tuple(sorted(set(skipped_indicators))),
++                data_status=data_status,
++            )
++        )
++    return contexts, issues
++
++
++def _base_measure_row(parcel: _ParcelContext, rule: RecommendationRuleRecord) -> dict[str, object]:
++    row: dict[str, object] = {
++        "ID": parcel.parcel_id,
++        "B_LU_BRP": parcel.crop_code,
++        "B_SOILTYPE_AGR": parcel.soil_code,
++        "m_nr": rule.measure_number,
++        "measure_code": f"M{rule.measure_number}",
++        "m_description": rule.description,
++        "m_order": rule.order,
++        "DATA_STATUS": parcel.data_status,
++        "USED_INDICATORS": _join_text(parcel.used_indicators),
++        "USED_INDICATOR_COUNT": len(parcel.used_indicators),
++        "SKIPPED_INDICATORS": _join_text(parcel.skipped_indicators),
++        "MISSING_GROUPS": _join_text(_missing_groups(parcel.group_counts)),
++    }
++    for group in _GROUP_COLUMNS:
++        row[f"FS_{group}"] = 0.0
++        row[f"TH_{group}"] = 0.0
++        row[f"N_{group}"] = parcel.group_counts[group]
++    return row
++
++
++def _evaluate_measure_rules(
++    dt_score: Mapping[str, object] | Sequence[Mapping[str, object]],
++    rules: tuple[RecommendationRuleRecord, ...],
++    extensive: bool = False,
++    crop_codes: object = None,
++    soil_codes: object = None,
++    strict: bool = False,
++) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
++    contexts, issues = _normalize_contexts(dt_score, rules, crop_codes=crop_codes, soil_codes=soil_codes, strict=strict)
++    rules_by_key, measures_by_context, _ = _prepare_rule_index(rules)
++    evaluated: list[dict[str, object]] = []
++    for parcel in contexts:
++        context_rules = measures_by_context[(parcel.sector, parcel.soil_group)]
++        measure_rows = {rule.measure_number: _base_measure_row(parcel, rule) for rule in context_rules}
++        if parcel.used_indicators:
++            for indicator, score in parcel.scores.items():
++                group = _indicator_group(indicator)
++                cf = log(parcel.group_counts[group] + 1.0)
++                matching_rules = rules_by_key.get((indicator, parcel.sector, parcel.soil_group), ())
++                if not matching_rules:
++                    if strict:
++                        raise AssertionError(f"No recommendation rules found for {indicator}.")
++                    continue
++                for rule in matching_rules:
++                    threshold = 1.0 if rule.threshold is not None and 0.0 <= score <= rule.threshold else 0.0
++                    score_m = cf * (rule.applicability or 0.0) * (max(0.0, rule.effect) * threshold + min(0.0, rule.effect))
++                    measure_row = measure_rows[rule.measure_number]
++                    measure_row[f"FS_{group}"] = float(measure_row[f"FS_{group}"]) + rule.priority * score_m
++                    measure_row[f"TH_{group}"] = float(measure_row[f"TH_{group}"]) + threshold
++                    if extensive:
++                        measure_row[_measure_effect_column(indicator)] = round(score_m, 2)
++        evaluated.extend(measure_rows[rule.measure_number] for rule in context_rules)
++    return evaluated, issues
++
++
++def _group_recommendation_codes(rows: list[dict[str, object]], group: str) -> tuple[str | None, str | None, str | None]:
++    if int(rows[0].get(f"N_{group}", 0)) == 0:
++        return (None, None, None)
++    ranked = sorted(rows, key=lambda row: (-float(row.get(f"FS_{group}", 0.0)), int(row.get("m_order", 0))))
++    recommendations: list[str | None] = []
++    for row in ranked[:3]:
++        advice = f"M{int(row['m_nr'])}"
++        if float(row.get(f"FS_{group}", 0.0)) == 0.0:
++            advice = "M100"
++        if float(row.get(f"TH_{group}", 0.0)) == 0.0:
++            advice = "M0"
++        recommendations.append(advice)
++    while len(recommendations) < 3:
++        recommendations.append(None)
++    return tuple(recommendations)  # type: ignore[return-value]
++
++
++def obic_evalmeasure(
++    dt_score: Mapping[str, object] | Sequence[Mapping[str, object]],
++    extensive: bool = False,
++    strict: bool = False,
++) -> list[dict[str, object]]:
++    evaluated, _ = _evaluate_measure_rules(dt_score, load_recom_obic(), extensive=extensive, strict=strict)
++    if extensive:
++        return evaluated
++    compact_rows: list[dict[str, object]] = []
++    for row in evaluated:
++        compact_rows.append({key: value for key, value in row.items() if not key.startswith("M_") or key in {"MISSING_GROUPS"}})
++    return compact_rows
++
++
++def obic_recommendations(dt_recom: Mapping[str, object] | Sequence[Mapping[str, object]]) -> list[dict[str, object]]:
++    rows = _coerce_rows(dt_recom)
++    grouped_rows: dict[int | str, list[dict[str, object]]] = defaultdict(list)
++    order: list[int | str] = []
++    for row in rows:
++        parcel_id = row["ID"]
++        if parcel_id not in grouped_rows:
++            order.append(parcel_id)
++        grouped_rows[parcel_id].append(row)
++    output: list[dict[str, object]] = []
++    for parcel_id in order:
++        parcel_rows = grouped_rows[parcel_id]
++        summary = {
++            "ID": parcel_id,
++            "DATA_STATUS": parcel_rows[0].get("DATA_STATUS"),
++            "USED_INDICATORS": parcel_rows[0].get("USED_INDICATORS"),
++            "USED_INDICATOR_COUNT": parcel_rows[0].get("USED_INDICATOR_COUNT"),
++            "SKIPPED_INDICATORS": parcel_rows[0].get("SKIPPED_INDICATORS"),
++            "MISSING_GROUPS": parcel_rows[0].get("MISSING_GROUPS"),
++        }
++        chem = _group_recommendation_codes(parcel_rows, "M_S_C")
++        phys = _group_recommendation_codes(parcel_rows, "M_S_P")
++        biol = _group_recommendation_codes(parcel_rows, "M_S_B")
++        for index, code in enumerate(chem, start=1):
++            summary[f"RM_C_{index}"] = code
++        for index, code in enumerate(phys, start=1):
++            summary[f"RM_P_{index}"] = code
++        for index, code in enumerate(biol, start=1):
++            summary[f"RM_B_{index}"] = code
++        output.append(summary)
++    return output
++
++
++def obic_recommendations_bkp(
++    dt_score: Mapping[str, object] | Sequence[Mapping[str, object]],
++    B_LU_BRP: object = None,
++    B_SOILTYPE_AGR: object = None,
++    top_n: int = 5,
++    strict: bool = False,
++) -> list[dict[str, object]]:
++    assert top_n > 0, "top_n must be positive."
++    evaluated, issues = _evaluate_measure_rules(
++        dt_score,
++        load_recom_obic_bkp(),
++        extensive=False,
++        crop_codes=B_LU_BRP,
++        soil_codes=B_SOILTYPE_AGR,
++        strict=strict,
++    )
++    grouped_rows: dict[int | str, list[dict[str, object]]] = defaultdict(list)
++    order: list[int | str] = []
++    for row in evaluated:
++        row["FS_M_S_T"] = float(row.get("FS_M_S_C", 0.0)) + float(row.get("FS_M_S_P", 0.0)) + float(row.get("FS_M_S_B", 0.0))
++        parcel_id = row["ID"]
++        if parcel_id not in grouped_rows:
++            order.append(parcel_id)
++        grouped_rows[parcel_id].append(row)
++    output: list[dict[str, object]] = []
++    for parcel_id in order:
++        parcel_rows = grouped_rows[parcel_id]
++        parcel_rows = sorted(parcel_rows, key=lambda row: (-float(row["FS_M_S_T"]), int(row["m_order"])))
++        meta = parcel_rows[0]
++        if int(meta.get("USED_INDICATOR_COUNT", 0)) == 0:
++            output.append(
++                {
++                    "ID": parcel_id,
++                    "order": 0,
++                    "measure_code": None,
++                    "m_nr": None,
++                    "recommendation": None,
++                    "status": "missing_indicator_data",
++                    "message": "No usable recommendation indicators were supplied for this parcel.",
++                    "DATA_STATUS": meta.get("DATA_STATUS"),
++                    "USED_INDICATORS": meta.get("USED_INDICATORS"),
++                    "USED_INDICATOR_COUNT": meta.get("USED_INDICATOR_COUNT"),
++                    "SKIPPED_INDICATORS": meta.get("SKIPPED_INDICATORS"),
++                    "MISSING_GROUPS": meta.get("MISSING_GROUPS"),
++                }
++            )
++            continue
++        for recommendation_order, row in enumerate(parcel_rows[:top_n], start=1):
++            output.append(
++                {
++                    "ID": parcel_id,
++                    "order": recommendation_order,
++                    "measure_code": row["measure_code"],
++                    "m_nr": row["m_nr"],
++                    "recommendation": row["m_description"],
++                    "score_total": row["FS_M_S_T"],
++                    "status": row.get("DATA_STATUS"),
++                    "USED_INDICATORS": row.get("USED_INDICATORS"),
++                    "USED_INDICATOR_COUNT": row.get("USED_INDICATOR_COUNT"),
++                    "SKIPPED_INDICATORS": row.get("SKIPPED_INDICATORS"),
++                    "MISSING_GROUPS": row.get("MISSING_GROUPS"),
++                }
++            )
++    output.extend(
++        {
++            "ID": issue["ID"],
++            "order": 0,
++            "measure_code": None,
++            "m_nr": None,
++            "recommendation": None,
++            "score_total": None,
++            "status": issue["status"],
++            "message": issue["message"],
++            "USED_INDICATORS": None,
++            "USED_INDICATOR_COUNT": 0,
++            "SKIPPED_INDICATORS": None,
++            "MISSING_GROUPS": "chemical,physical,biological",
++        }
++        for issue in issues
++    )
++    return output
++
++
++__all__ = ["obic_evalmeasure", "obic_recommendations", "obic_recommendations_bkp"]
+diff --git a/py/tests/test_soil.py b/py/tests/test_soil.py
+index 097843c..6666398 100644
+--- a/py/tests/test_soil.py
++++ b/py/tests/test_soil.py
+@@ -20,6 +20,7 @@ from R.makkink import calc_makkink  # noqa: E402
+ from R.metals import calc_copper_availability, calc_zinc_availability, ind_copper, ind_zinc  # noqa: E402
+ from R.nematode import ind_nematodes  # noqa: E402
+ from R.nitrogen import calc_nlv, ind_nitrogen  # noqa: E402
++from R.obic_recommendations import obic_evalmeasure, obic_recommendations, obic_recommendations_bkp  # noqa: E402
+ from R.organic_carbon import calc_organic_carbon  # noqa: E402
+ from R.ph import calc_ph_delta, ind_ph  # noqa: E402
+ from R.phosphate_availability import calc_phosphate_availability, ind_phosphate_availability  # noqa: E402
+@@ -110,6 +111,76 @@ class SoilFunctionTests(unittest.TestCase):
+         self.assertIn("maize", silage_maize.crop_name_en)
+         self.assertEqual(silage_maize.crop_name_nl, "mais, snij-")
+ 
++    def test_obic_recommendations_partial_indicator_support(self) -> None:
++        score_row = {
++            "ID": 1,
++            "B_LU_BRP": 256,
++            "B_SOILTYPE_AGR": "rivierklei",
++            "I_C_PH": 0.5,
++            "I_C_P": 0.5,
++            "I_P_CR": 0.5,
++        }
++        measure_rows = obic_evalmeasure(score_row)
++        self.assertEqual(len(measure_rows), 11)
++        self.assertEqual(measure_rows[0]["DATA_STATUS"], "partial")
++        self.assertEqual(measure_rows[0]["MISSING_GROUPS"], "biological")
++        recommendations = obic_recommendations(measure_rows)
++        self.assertEqual(
++            recommendations,
++            [
++                {
++                    "ID": 1,
++                    "DATA_STATUS": "partial",
++                    "USED_INDICATORS": "I_C_P,I_C_PH,I_P_CR",
++                    "USED_INDICATOR_COUNT": 3,
++                    "SKIPPED_INDICATORS": None,
++                    "MISSING_GROUPS": "biological",
++                    "RM_C_1": "M1",
++                    "RM_C_2": "M8",
++                    "RM_C_3": "M2",
++                    "RM_P_1": "M1",
++                    "RM_P_2": "M11",
++                    "RM_P_3": "M2",
++                    "RM_B_1": None,
++                    "RM_B_2": None,
++                    "RM_B_3": None,
++                }
++            ],
++        )
++
++    def test_obic_recommendations_bkp_graceful_failure(self) -> None:
++        recommendations = obic_recommendations_bkp(
++            [{"ID": 2, "I_C_PH": 0.5}],
++            B_LU_BRP=[256],
++            B_SOILTYPE_AGR=["rivierklei"],
++            top_n=2,
++        )
++        self.assertEqual([row["measure_code"] for row in recommendations], ["M1", "M8"])
++        self.assertTrue(all(row["status"] == "partial" for row in recommendations))
++        invalid = obic_recommendations_bkp(
++            [{"ID": 3, "B_LU_BRP": 999999, "B_SOILTYPE_AGR": "rivierklei", "I_C_PH": 0.5}],
++            top_n=1,
++        )
++        self.assertEqual(
++            invalid,
++            [
++                {
++                    "ID": 3,
++                    "order": 0,
++                    "measure_code": None,
++                    "m_nr": None,
++                    "recommendation": None,
++                    "score_total": None,
++                    "status": "invalid_crop_code",
++                    "message": "Unknown Dutch BRP crop code.",
++                    "USED_INDICATORS": None,
++                    "USED_INDICATOR_COUNT": 0,
++                    "SKIPPED_INDICATORS": None,
++                    "MISSING_GROUPS": "chemical,physical,biological",
++                }
++            ],
++        )
++
+     def test_phosphate_and_ph(self) -> None:
+         self.assertAlmostEqual(calc_phosphate_availability(3732, p_water_mg_p2o5_per_l=24.0), 2.4, places=6)
+         self.assertAlmostEqual(
