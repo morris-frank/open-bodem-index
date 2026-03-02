@@ -168,8 +168,9 @@ The canonical argument descriptions are in [`py/R/types.py`](/Users/mfr/code/soi
 | --- | --- | --- | --- | --- |
 | `BrpCropCode` | Dutch BRP crop or land-use code | integer code | must exist in `crops.obic.csv` | none |
 | `AgriculturalSoilTypeCode` | OBIC agricultural soil type code | string code | must exist in `soils.obic.csv` | none |
-| `NutrientCode` | nutrient selector for crop classes | one of `P`, `K`, `S` | fixed set | none |
-| `RotationCropGroup` | crop group used in rotation summaries | fixed text label | fixed set | none |
+| `NutrientCode` | nutrient selector for crop classes | enum member such as `NutrientCode.PHOSPHORUS` | fixed enum | none |
+| `RotationCropGroup` | crop group used in rotation summaries | enum member such as `RotationCropGroup.GRASS` | fixed enum | none |
+| `WaterRetentionKind` | requested water-retention output | enum member such as `WaterRetentionKind.PLANT_AVAILABLE_WATER` | fixed enum | none |
 | `OrganicMatterPct` | loss-on-ignition organic matter | float | usually `0..100` | `%` |
 | `ClayPct` | clay fraction | float | `0..100` | `%` |
 | `SiltPct` | silt fraction | float | `0..100` | `%` |

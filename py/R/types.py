@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal, NewType
+from enum import StrEnum
+from typing import NewType
 
 GrowthRate = NewType("GrowthRate", float)
 """Logistic steepness parameter."""
@@ -105,29 +106,52 @@ SoilTypeMCode = NewType("SoilTypeMCode", str)
 """Soil grouping used by workability tables, such as `zand`, `klei`, `veen`, or `loess`."""
 CompactionRiskText = NewType("CompactionRiskText", str)
 """Standardized textual subsoil compaction risk class."""
-CropGroup = Literal["arable", "grass", "maize", "nature"]
-"""Generic crop group. Sugar beet uses 'arable'."""
-WaterRetentionKind = Literal["wilting point", "field capacity", "water holding capacity", "plant available water", "Ksat"]
-"""Requested water retention output."""
-NutrientCode = Literal["P", "K", "S"]
-"""Nutrient code used in crop classification."""
-RotationCropGroup = Literal[
-    "starch",
-    "potato",
-    "sugarbeet",
-    "grass",
-    "mais",
-    "alfalfa",
-    "catchcrop",
-    "cereal",
-    "clover",
-    "nature",
-    "rapeseed",
-    "other",
-    "rustgewas",
-    "rustgewasdiep",
-]
-"""Crop rotation grouping used by `calc_rotation_fraction`."""
+
+
+class CropGroup(StrEnum):
+    """Generic crop group. Sugar beet uses `ARABLE`."""
+
+    ARABLE = "arable"
+    GRASS = "grass"
+    MAIZE = "maize"
+    NATURE = "nature"
+
+
+class WaterRetentionKind(StrEnum):
+    """Requested water retention output."""
+
+    WILTING_POINT = "wilting point"
+    FIELD_CAPACITY = "field capacity"
+    WATER_HOLDING_CAPACITY = "water holding capacity"
+    PLANT_AVAILABLE_WATER = "plant available water"
+    KSAT = "Ksat"
+
+
+class NutrientCode(StrEnum):
+    """Nutrient code used in crop classification."""
+
+    PHOSPHORUS = "P"
+    POTASSIUM = "K"
+    SULFUR = "S"
+
+
+class RotationCropGroup(StrEnum):
+    """Crop rotation grouping used by `calc_rotation_fraction`."""
+
+    STARCH = "starch"
+    POTATO = "potato"
+    SUGARBEET = "sugarbeet"
+    GRASS = "grass"
+    MAIS = "mais"
+    ALFALFA = "alfalfa"
+    CATCHCROP = "catchcrop"
+    CEREAL = "cereal"
+    CLOVER = "clover"
+    NATURE = "nature"
+    RAPESEED = "rapeseed"
+    OTHER = "other"
+    RUSTGEWAS = "rustgewas"
+    RUSTGEWASDIEP = "rustgewasdiep"
 
 
 @dataclass(frozen=True)

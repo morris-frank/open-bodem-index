@@ -29,6 +29,7 @@ from R.resistance import ind_resistance  # noqa: E402
 from R.root_depth import calc_root_depth  # noqa: E402
 from R.sealing import calc_sealing_risk, ind_sealing  # noqa: E402
 from R.sombalance import calc_sombalance  # noqa: E402
+from R.types import NutrientCode, RotationCropGroup, WaterRetentionKind  # noqa: E402
 from R.wateravailability import calc_waterstressindex, ind_waterstressindex  # noqa: E402
 from R.waterretention import calc_waterretention, ind_waterretention, pF_curve, ptf_wosten_2001  # noqa: E402
 from R.winderodibility import calc_winderodibility, ind_winderodibility  # noqa: E402
@@ -68,23 +69,30 @@ class SoilFunctionTests(unittest.TestCase):
         params = ptf_wosten_2001(clay_pct=25.0, loam_pct=40.0, organic_matter_pct=4.5)
         self.assertAlmostEqual(params.bulk_density_g_per_cm3, 1.2961713618, places=6)
         self.assertAlmostEqual(params.theta_s, 0.4866212218, places=6)
-        self.assertAlmostEqual(calc_waterretention(25.0, 60.0, 15.0, 6.0, output="plant available water"), 59.0008258024, places=6)
-        self.assertAlmostEqual(calc_waterretention(25.0, 60.0, 15.0, 6.0, output="Ksat"), 92.66, places=2)
-        self.assertAlmostEqual(ind_waterretention(62.17101, output="plant available water"), 0.8085646985, places=6)
-        self.assertAlmostEqual(ind_waterretention(7.9, output="Ksat"), 0.1760538474, places=6)
+        self.assertAlmostEqual(
+            calc_waterretention(25.0, 60.0, 15.0, 6.0, output=WaterRetentionKind.PLANT_AVAILABLE_WATER),
+            59.0008258024,
+            places=6,
+        )
+        self.assertAlmostEqual(calc_waterretention(25.0, 60.0, 15.0, 6.0, output=WaterRetentionKind.KSAT), 92.66, places=2)
+        self.assertAlmostEqual(ind_waterretention(62.17101, output=WaterRetentionKind.PLANT_AVAILABLE_WATER), 0.8085646985, places=6)
+        self.assertAlmostEqual(ind_waterretention(7.9, output=WaterRetentionKind.KSAT), 0.1760538474, places=6)
         self.assertAlmostEqual(calc_permeability(5.0, 20.0, 50.0, 3.0), 8023.31, places=2)
         self.assertAlmostEqual(ind_permeability(80.0), 0.8048572227, places=6)
 
     def test_crop_lookup_functions(self) -> None:
         self.assertEqual(calc_root_depth(265), 0.1)
         self.assertEqual(calc_root_depth(1079), 0.25)
-        self.assertEqual(calc_cropclass(235, "dekzand", "P"), "class3")
+        self.assertEqual(calc_cropclass(235, "dekzand", NutrientCode.PHOSPHORUS), "class3")
         self.assertEqual(
-            [calc_cropclass(code, "dekzand", "K") for code in [2789, 2951, 256, 236, 2715, 3732, 2713, 257, 383, 814]],
+            [calc_cropclass(code, "dekzand", NutrientCode.POTASSIUM) for code in [2789, 2951, 256, 236, 2715, 3732, 2713, 257, 383, 814]],
             ["class1", "class1", "class1", "class4", "class1", "class2", "class2", "class3", "class4", "class4"],
         )
         self.assertEqual(calc_grass_age([1, 1, 1, 1, "A"], [265, 265, 1079, 1079, 1079]), [2, 1, 0, 0, 0])
-        self.assertEqual(calc_rotation_fraction([1, 1, 1, 1, "A"], [265, 265, 1079, 1079, 1079], "grass"), [0.5, 0.5, 0.5, 0.5, 0.0])
+        self.assertEqual(
+            calc_rotation_fraction([1, 1, 1, 1, "A"], [265, 265, 1079, 1079, 1079], RotationCropGroup.GRASS),
+            [0.5, 0.5, 0.5, 0.5, 0.0],
+        )
         makkink = calc_makkink(265)
         self.assertEqual(len(makkink), 12)
         self.assertEqual(makkink[0].crop_makkink, "grasland")
