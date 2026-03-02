@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from .shared import AgriculturalSoilTypeCode, BrpCropCode, NutrientCode, crop_record, matches_pattern, soil_record
+from .data import crop_record, soil_record
+from .state_shared import matches_pattern
+from .types import AgriculturalSoilTypeCode, BrpCropCode, NutrientCode
 
 
 def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, nutrient: NutrientCode) -> str:

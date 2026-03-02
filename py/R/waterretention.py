@@ -1,6 +1,13 @@
 from __future__ import annotations
 
-from .shared import (
+from .state_shared import (
+    evaluate_logistic,
+    normalize_mineral_fractions,
+    pf_curve,
+    ptf_wosten_2001,
+    raise_not_implemented,
+)
+from .types import (
     ClayPct,
     GenericScore,
     HydraulicParameters,
@@ -8,11 +15,6 @@ from .shared import (
     SandPct,
     SiltPct,
     WaterRetentionKind,
-    evaluate_logistic,
-    normalize_mineral_fractions,
-    pf_curve,
-    ptf_wosten_2001,
-    raise_not_implemented,
 )
 
 

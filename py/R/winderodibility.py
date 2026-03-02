@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from math import log
 
-from .shared import BrpCropCode, ClayPct, GenericScore, SiltPct, crop_record
+from .data import crop_record
+from .types import BrpCropCode, ClayPct, GenericScore, SiltPct
 
 
 def calc_winderodibility(crop_code: BrpCropCode, clay_pct: ClayPct, silt_pct: SiltPct) -> float:

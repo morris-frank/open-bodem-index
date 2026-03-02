@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .shared import BrpCropCode, crop_record
+from .data import crop_record
+from .types import BrpCropCode
 
 
 def calc_grass_age(field_ids: list[int | str], crop_codes: list[BrpCropCode]) -> list[int]:

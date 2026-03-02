@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from math import exp, log, log10
 
-from .shared import (
+from .data import crop_record, soil_record
+from .state_shared import evaluate_logistic, evaluate_parabolic
+from .types import (
     AgriculturalSoilTypeCode,
     BrpCropCode,
     ClayPct,
@@ -13,10 +15,6 @@ from .shared import (
     PhCaCl2,
     PotassiumCaCl2MgPerKg,
     ZincCaCl2UgPerKg,
-    crop_record,
-    evaluate_logistic,
-    evaluate_parabolic,
-    soil_record,
 )
 
 

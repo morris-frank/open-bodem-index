@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .shared import GenericScore, WaterStressPct, evaluate_logistic, raise_not_implemented
+from .state_shared import evaluate_logistic, raise_not_implemented
+from .types import GenericScore, WaterStressPct
 
 
 def calc_waterstressindex(*_: object, **__: object) -> float:

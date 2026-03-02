@@ -2,7 +2,7 @@
 
 The Python mirror lives under [`py/R`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R). File stems match the R source tree. Implemented files contain native Python functions. Skipped files raise `NotImplementedError` with a short reason in-place.
 
-Shared aliases, cached dataset loaders, and reusable helpers live in [`py/R/shared.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/shared.py#L1). The current shared style uses `NewType(...)` aliases with a short docstring directly under each alias.
+Shared aliases and dataclasses live in [`py/R/types.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/types.py#L1). Shared math and utility logic lives in [`py/R/state_shared.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/state_shared.py#L1). Cached dataset loaders live in [`py/R/data.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/data.py#L1).
 
 Runtime dependencies: none. [`py/requirements.txt`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/requirements.txt#L1) stays empty.
 
@@ -162,7 +162,7 @@ For sugar beet, the most important currently implemented factors are usually str
 
 ## Shared Input Types
 
-The canonical argument descriptions are in [`py/R/shared.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/shared.py#L1). These are the main aliases used by the implemented functions.
+The canonical argument descriptions are in [`py/R/types.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/types.py#L1). These are the main aliases used by the implemented functions.
 
 | Alias | Meaning | Expected form | Typical asserted range | Unit |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .shared import ClayPct, GenericScore, OrganicMatterPct, PermeabilityCmPerDay, SandPct, SiltPct, evaluate_logistic, normalize_mineral_fractions, ptf_wosten_2001, raise_not_implemented
+from .state_shared import evaluate_logistic, normalize_mineral_fractions, ptf_wosten_2001, raise_not_implemented
+from .types import ClayPct, GenericScore, OrganicMatterPct, PermeabilityCmPerDay, SandPct, SiltPct
 
 
 def calc_permeability(

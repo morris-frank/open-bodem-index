@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .shared import GenericScore, OrganicMatterPct, evaluate_logistic
+from .state_shared import evaluate_logistic
+from .types import GenericScore, OrganicMatterPct
 
 
 def ind_resistance(organic_matter_pct: OrganicMatterPct) -> GenericScore:

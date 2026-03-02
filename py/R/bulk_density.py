@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .shared import BulkDensityKgPerM3, ClayPct, OrganicMatterPct
+from .types import BulkDensityKgPerM3, ClayPct, OrganicMatterPct
 
 
 def calc_bulk_density(

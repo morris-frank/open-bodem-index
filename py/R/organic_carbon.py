@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .shared import BulkDensityKgPerM3, OrganicMatterPct, RootDepthM
+from .types import BulkDensityKgPerM3, OrganicMatterPct, RootDepthM
 
 
 def calc_organic_carbon(

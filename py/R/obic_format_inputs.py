@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .shared import CompactionRiskText, raise_not_implemented
+from .state_shared import raise_not_implemented
+from .types import CompactionRiskText
 
 
 _COMPACTION_MAP = {

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .shared import BrpCropCode, RotationCropGroup, crop_record
+from .data import crop_record
+from .types import BrpCropCode, RotationCropGroup
 
 
 def calc_rotation_fraction(field_ids: list[int | str], crop_codes: list[BrpCropCode], crop: RotationCropGroup) -> list[float]:

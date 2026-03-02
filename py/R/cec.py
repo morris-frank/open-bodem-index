@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from math import sqrt
 
-from .shared import (
+from .types import (
     AggregateStabilityDistance,
     CalciumOccupancyPct,
     CationExchangeCapacityMmolcPerKg,

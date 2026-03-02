@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from .shared import BrpCropCode, ClayPct, OrganicMatterPct, crop_record, evaluate_logistic, interp_clamped
+from .data import crop_record
+from .state_shared import evaluate_logistic, interp_clamped
+from .types import BrpCropCode, ClayPct, OrganicMatterPct
 
 
 def calc_sealing_risk(organic_matter_pct: OrganicMatterPct, clay_pct: ClayPct) -> float:

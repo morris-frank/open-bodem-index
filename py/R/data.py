@@ -1,0 +1,165 @@
+from __future__ import annotations
+
+from csv import DictReader
+from functools import cache
+from pathlib import Path
+
+from .types import (
+    AgriculturalSoilTypeCode,
+    BrpCropCode,
+    CropRecord,
+    CrumbleabilityRecord,
+    PhDeltaRecord,
+    SeasonRecord,
+    SoilRecord,
+    SoilTypeMCode,
+    SoilTypeNCode,
+    WeatherRecord,
+)
+
+
+def _data_dir() -> Path:
+    return Path(__file__).resolve().parents[2] / "data"
+
+
+def _as_float(value: str) -> float:
+    return float(value)
+
+
+def _as_int(value: str) -> int:
+    return int(value)
+
+
+def _as_optional_float(value: str) -> float | None:
+    return None if value == "" else float(value)
+
+
+@cache
+def load_crops_obic() -> dict[BrpCropCode, CropRecord]:
+    records: dict[BrpCropCode, CropRecord] = {}
+    with (_data_dir() / "crops.obic.csv").open() as handle:
+        for row in DictReader(handle):
+            code = BrpCropCode(_as_int(row["crop_code"]))
+            records[code] = CropRecord(
+                code=code,
+                name=row["crop_name"],
+                waterstress=row["crop_waterstress"],
+                intensity=row["crop_intensity"],
+                eos=_as_float(row["crop_eos"]),
+                eos_residue=_as_float(row["crop_eos_residue"]),
+                category=row["crop_category"],
+                rotation=row["crop_rotation"],
+                crumbleability_group=_as_int(row["crop_crumbleability"]),
+                phosphate_group=row["crop_phosphate"],
+                sealing_group=row["crop_sealing"],
+                crop_n=row["crop_n"],
+                crop_k=row["crop_k"],
+                measure=row["crop_measure"],
+                season=row["crop_season"],
+                makkink=row["crop_makkink"],
+            )
+    return records
+
+
+@cache
+def load_soils_obic() -> dict[AgriculturalSoilTypeCode, SoilRecord]:
+    records: dict[AgriculturalSoilTypeCode, SoilRecord] = {}
+    with (_data_dir() / "soils.obic.csv").open() as handle:
+        for row in DictReader(handle):
+            code = AgriculturalSoilTypeCode(row["soiltype"])
+            records[code] = SoilRecord(
+                code=code,
+                soiltype_ph=_as_int(row["soiltype.ph"]),
+                soiltype_n=SoilTypeNCode(row["soiltype.n"]),
+                soiltype_m=SoilTypeMCode(row["soiltype.m"]),
+            )
+    return records
+
+
+@cache
+def load_weather_obic() -> dict[int, WeatherRecord]:
+    records: dict[int, WeatherRecord] = {}
+    with (_data_dir() / "weather.obic.csv").open() as handle:
+        for row in DictReader(handle):
+            month = _as_int(row["month"])
+            records[month] = WeatherRecord(
+                month=month,
+                temperature_mean=_as_float(row["A_TEMP_MEAN"]),
+                precipitation_mean=_as_float(row["A_PREC_MEAN"]),
+                et_mean=_as_float(row["A_ET_MEAN"]),
+            )
+    return records
+
+
+@cache
+def load_crops_makkink() -> dict[str, dict[int, float]]:
+    records: dict[str, dict[int, float]] = {}
+    with (_data_dir() / "crops.makkink.csv").open() as handle:
+        for row in DictReader(handle):
+            records[row["crop_makkink"]] = {month: _as_float(row[str(month)]) for month in range(1, 13)}
+    return records
+
+
+@cache
+def load_eval_crumbleability() -> dict[int, CrumbleabilityRecord]:
+    records: dict[int, CrumbleabilityRecord] = {}
+    with (_data_dir() / "eval.crumbleability.csv").open() as handle:
+        for row in DictReader(handle):
+            crop_group = _as_int(row["crop_group"])
+            records[crop_group] = CrumbleabilityRecord(
+                crop_group=crop_group,
+                lower=_as_float(row["lower"]),
+                upper=_as_float(row["upper"]),
+            )
+    return records
+
+
+@cache
+def load_tbl_ph_delta() -> tuple[PhDeltaRecord, ...]:
+    records: list[PhDeltaRecord] = []
+    with (_data_dir() / "tbl.ph.delta.csv").open() as handle:
+        for row in DictReader(handle):
+            records.append(
+                PhDeltaRecord(
+                    table=row["table"],
+                    lutum_low=_as_optional_float(row["lutum.low"]),
+                    lutum_high=_as_optional_float(row["lutum.high"]),
+                    om_low=_as_float(row["om.low"]),
+                    om_high=_as_float(row["om.high"]),
+                    potato_low=_as_optional_float(row["potato.low"]),
+                    potato_high=_as_optional_float(row["potato.high"]),
+                    sugarbeet_low=_as_optional_float(row["sugarbeet.low"]),
+                    sugarbeet_high=_as_optional_float(row["sugarbeet.high"]),
+                    ph_optimum=_as_float(row["ph.optimum"]),
+                )
+            )
+    return tuple(records)
+
+
+@cache
+def load_season_obic() -> dict[tuple[str, SoilTypeMCode], SeasonRecord]:
+    records: dict[tuple[str, SoilTypeMCode], SeasonRecord] = {}
+    with (_data_dir() / "season.obic.csv").open() as handle:
+        for row in DictReader(handle):
+            soiltype_m = SoilTypeMCode(row["soiltype.m"])
+            records[(row["landuse"], soiltype_m)] = SeasonRecord(
+                landuse=row["landuse"],
+                req_days_pre_glg=_as_int(row["req_days_pre_glg"]),
+                req_days_post_glg=_as_int(row["req_days_post_glg"]),
+                total_days=_as_int(row["total_days"]),
+                derving=row["derving"],
+                soiltype_m=soiltype_m,
+            )
+    return records
+
+
+def crop_record(crop_code: BrpCropCode) -> CropRecord:
+    records = load_crops_obic()
+    assert crop_code in records, "Unknown Dutch BRP crop code."
+    return records[crop_code]
+
+
+def soil_record(soil_code: AgriculturalSoilTypeCode) -> SoilRecord:
+    records = load_soils_obic()
+    assert soil_code in records, "Unknown OBIC agricultural soil type code."
+    return records[soil_code]

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .shared import BrpCropCode, MakkinkRecord, MonthNumber, crop_record, load_crops_makkink
+from .data import crop_record, load_crops_makkink
+from .types import BrpCropCode, MakkinkRecord, MonthNumber
 
 
 def calc_makkink(crop_code: BrpCropCode) -> list[MakkinkRecord]:

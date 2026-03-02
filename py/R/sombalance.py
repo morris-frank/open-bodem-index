@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from math import log
 
-from .shared import BrpCropCode, CompostFrequencyYears, OrganicMatterPct, PAlMgP2O5Per100G, PWaterMgP2O5PerL, crop_record
+from .data import crop_record
+from .types import BrpCropCode, CompostFrequencyYears, OrganicMatterPct, PAlMgP2O5Per100G, PWaterMgP2O5PerL
 
 
 def calc_sombalance(

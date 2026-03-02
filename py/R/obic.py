@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .shared import raise_not_implemented
+from .state_shared import raise_not_implemented
 
 
 def obic_field(*_: object, **__: object) -> dict[str, float]:

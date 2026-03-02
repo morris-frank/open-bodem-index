@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .shared import CompactionRiskText
+from .types import CompactionRiskText
 
 
 def ind_compaction(compaction_risk: CompactionRiskText) -> float:

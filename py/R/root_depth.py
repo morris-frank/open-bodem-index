@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from .shared import BrpCropCode, RootDepthM, crop_record
+from .data import crop_record
+from .types import BrpCropCode, RootDepthM
 
 
 def calc_root_depth(crop_code: BrpCropCode) -> RootDepthM:
