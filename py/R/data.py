@@ -1,21 +1,78 @@
 from __future__ import annotations
 
 from csv import DictReader
+from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from .types import (
-    AgriculturalSoilTypeCode,
-    BrpCropCode,
-    CropRecord,
-    CrumbleabilityRecord,
-    PhDeltaRecord,
-    SeasonRecord,
-    SoilRecord,
-    SoilTypeMCode,
-    SoilTypeNCode,
-    WeatherRecord,
-)
+from .types import AgriculturalSoilTypeCode, BrpCropCode, MonthNumber, SoilTypeMCode, SoilTypeNCode
+
+
+@dataclass(frozen=True)
+class SoilRecord:
+    code: AgriculturalSoilTypeCode
+    soiltype_ph: int
+    soiltype_n: SoilTypeNCode
+    soiltype_m: SoilTypeMCode
+
+
+@dataclass(frozen=True)
+class WeatherRecord:
+    month: int
+    temperature_mean: float
+    precipitation_mean: float
+    et_mean: float
+
+
+@dataclass(frozen=True)
+class CrumbleabilityRecord:
+    crop_group: int
+    lower: float
+    upper: float
+
+
+@dataclass(frozen=True)
+class PhDeltaRecord:
+    table: str
+    lutum_low: float | None
+    lutum_high: float | None
+    om_low: float
+    om_high: float
+    potato_low: float | None
+    potato_high: float | None
+    sugarbeet_low: float | None
+    sugarbeet_high: float | None
+    ph_optimum: float
+
+
+@dataclass(frozen=True)
+class SeasonRecord:
+    landuse: str
+    req_days_pre_glg: int
+    req_days_post_glg: int
+    total_days: int
+    derving: str
+    soiltype_m: SoilTypeMCode
+
+
+@dataclass(frozen=True)
+class CropRecord:
+    code: BrpCropCode
+    name: str
+    waterstress: str
+    intensity: str
+    eos: float
+    eos_residue: float
+    category: str
+    rotation: str
+    crumbleability_group: int
+    phosphate_group: str
+    sealing_group: str
+    crop_n: str
+    crop_k: str
+    measure: str
+    season: str
+    makkink: str
 
 
 def _data_dir() -> Path:
