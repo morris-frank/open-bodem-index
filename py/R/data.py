@@ -83,6 +83,21 @@ class CropNameRecord:
     name_nl: str
 
 
+@dataclass(frozen=True)
+class RecommendationRuleRecord:
+    measure_number: int
+    description: str
+    priority: float
+    threshold: float | None
+    order: int
+    soil_function: str
+    indicator: str
+    effect: float
+    sector: str
+    soil_group: str
+    applicability: float | None
+
+
 def _data_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "data"
 
@@ -136,6 +151,38 @@ def load_crop_names() -> dict[BrpCropCode, CropNameRecord]:
             name_nl = row.get("crop_name_nl", row["crop_name"])
             records[code] = CropNameRecord(code=code, name_en=name_en, name_nl=name_nl)
     return records
+
+
+def _load_recommendation_rules(file_name: str) -> tuple[RecommendationRuleRecord, ...]:
+    records: list[RecommendationRuleRecord] = []
+    with (_data_dir() / file_name).open() as handle:
+        for row in DictReader(handle):
+            records.append(
+                RecommendationRuleRecord(
+                    measure_number=_as_int(row["m_nr"]),
+                    description=row["m_description"],
+                    priority=_as_float(row["m_prio"]),
+                    threshold=_as_optional_float(row["m_threshold"]),
+                    order=_as_int(row["m_order"]),
+                    soil_function=row["m_soilfunction"],
+                    indicator=row["indicator"],
+                    effect=_as_float(row["m_effect"]),
+                    sector=row["m_sector"],
+                    soil_group=row["m_soiltype"],
+                    applicability=_as_optional_float(row["m_applicability"]),
+                )
+            )
+    return tuple(records)
+
+
+@cache
+def load_recom_obic() -> tuple[RecommendationRuleRecord, ...]:
+    return _load_recommendation_rules("recom.obic.csv")
+
+
+@cache
+def load_recom_obic_bkp() -> tuple[RecommendationRuleRecord, ...]:
+    return _load_recommendation_rules("recom.obic_bkp.csv")
 
 
 @cache

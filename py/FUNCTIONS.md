@@ -20,6 +20,8 @@ These CSV-backed loaders are cached with `functools.cache` because the functions
 | `load_eval_crumbleability()` | `data/eval.crumbleability.csv` | crumbleability indicator |
 | `load_season_obic()` | `data/season.obic.csv` | workability |
 | `load_crop_names()` | `data/crop_names.csv` | English crop-name lookup with Dutch check name |
+| `load_recom_obic()` | `data/recom.obic.csv` | measure ranking from indicator score columns |
+| `load_recom_obic_bkp()` | `data/recom.obic_bkp.csv` | BKP-style recommendation texts from indicator score columns |
 
 ## Implemented Files
 
@@ -51,6 +53,7 @@ These CSV-backed loaders are cached with `functools.cache` because the functions
 | [`workability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/workability.py#L1) | `calc_workability`, `ind_workability` | Uses crop season and soil work window tables. |
 | [`compaction.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/compaction.py#L1) | `ind_compaction` | Simple mapped text class. |
 | [`obic_format_inputs.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_format_inputs.py#L1) | `format_soilcompaction` | Shared input normalization helper. |
+| [`obic_recommendations.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_recommendations.py#L1) | `obic_evalmeasure`, `obic_recommendations`, `obic_recommendations_bkp` | Reimplemented from rule tables only; works from indicator scores plus crop and soil code, and degrades gracefully when indicator coverage is partial. |
 | [`helpers.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/helpers.py#L1) | `find_crop_code_by_english_name` | Fuzzy English crop-name lookup returning code plus English and Dutch names. |
 | [`wateravailability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/wateravailability.py#L1) | `ind_waterstressindex` | Indicator only; calculation stays skipped. |
 | [`winderodibility.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/winderodibility.py#L1) | `calc_winderodibility`, `ind_winderodibility` | Simple structural erosion proxy. |
@@ -63,7 +66,7 @@ The remaining mirrored files are still stubbed for one of three reasons:
 | --- | --- | --- |
 | `location-specific` | [`wateravailability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/wateravailability.py#L1), [`nretention.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/nretention.py#L1), [`nitrogen_efficiency.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/nitrogen_efficiency.py#L1), [`sulfur.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/sulfur.py#L1) | Depend on Dutch HELP codes, Dutch groundwater classes, or Dutch agronomic regions. |
 | `hard-to-come-by input` | [`management.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/management.py#L1), [`pesticides.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/pesticides.py#L1), [`nematode.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/nematode.py#L1) | Depend on management history or assays that are usually absent from routine soil samples. |
-| `aggregate / lower priority` | [`obic.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic.py#L1), [`bodemconditiescore.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/bodemconditiescore.py#L1), [`obic_recommendations.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_recommendations.py#L1) | These orchestrate many other indicators rather than adding a small reusable formula. |
+| `aggregate / lower priority` | [`obic.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic.py#L1), [`bodemconditiescore.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/bodemconditiescore.py#L1) | These orchestrate many other indicators rather than adding a small reusable formula. |
 
 ## Complexity Order
 

@@ -20,6 +20,7 @@ from R.makkink import calc_makkink  # noqa: E402
 from R.metals import calc_copper_availability, calc_zinc_availability, ind_copper, ind_zinc  # noqa: E402
 from R.nematode import ind_nematodes  # noqa: E402
 from R.nitrogen import calc_nlv, ind_nitrogen  # noqa: E402
+from R.obic_recommendations import obic_evalmeasure, obic_recommendations, obic_recommendations_bkp  # noqa: E402
 from R.organic_carbon import calc_organic_carbon  # noqa: E402
 from R.ph import calc_ph_delta, ind_ph  # noqa: E402
 from R.phosphate_availability import calc_phosphate_availability, ind_phosphate_availability  # noqa: E402
@@ -109,6 +110,76 @@ class SoilFunctionTests(unittest.TestCase):
         self.assertEqual(silage_maize.crop_code, 259)
         self.assertIn("maize", silage_maize.crop_name_en)
         self.assertEqual(silage_maize.crop_name_nl, "mais, snij-")
+
+    def test_obic_recommendations_partial_indicator_support(self) -> None:
+        score_row = {
+            "ID": 1,
+            "B_LU_BRP": 256,
+            "B_SOILTYPE_AGR": "rivierklei",
+            "I_C_PH": 0.5,
+            "I_C_P": 0.5,
+            "I_P_CR": 0.5,
+        }
+        measure_rows = obic_evalmeasure(score_row)
+        self.assertEqual(len(measure_rows), 11)
+        self.assertEqual(measure_rows[0]["DATA_STATUS"], "partial")
+        self.assertEqual(measure_rows[0]["MISSING_GROUPS"], "biological")
+        recommendations = obic_recommendations(measure_rows)
+        self.assertEqual(
+            recommendations,
+            [
+                {
+                    "ID": 1,
+                    "DATA_STATUS": "partial",
+                    "USED_INDICATORS": "I_C_P,I_C_PH,I_P_CR",
+                    "USED_INDICATOR_COUNT": 3,
+                    "SKIPPED_INDICATORS": None,
+                    "MISSING_GROUPS": "biological",
+                    "RM_C_1": "M1",
+                    "RM_C_2": "M8",
+                    "RM_C_3": "M2",
+                    "RM_P_1": "M1",
+                    "RM_P_2": "M11",
+                    "RM_P_3": "M2",
+                    "RM_B_1": None,
+                    "RM_B_2": None,
+                    "RM_B_3": None,
+                }
+            ],
+        )
+
+    def test_obic_recommendations_bkp_graceful_failure(self) -> None:
+        recommendations = obic_recommendations_bkp(
+            [{"ID": 2, "I_C_PH": 0.5}],
+            B_LU_BRP=[256],
+            B_SOILTYPE_AGR=["rivierklei"],
+            top_n=2,
+        )
+        self.assertEqual([row["measure_code"] for row in recommendations], ["M1", "M8"])
+        self.assertTrue(all(row["status"] == "partial" for row in recommendations))
+        invalid = obic_recommendations_bkp(
+            [{"ID": 3, "B_LU_BRP": 999999, "B_SOILTYPE_AGR": "rivierklei", "I_C_PH": 0.5}],
+            top_n=1,
+        )
+        self.assertEqual(
+            invalid,
+            [
+                {
+                    "ID": 3,
+                    "order": 0,
+                    "measure_code": None,
+                    "m_nr": None,
+                    "recommendation": None,
+                    "score_total": None,
+                    "status": "invalid_crop_code",
+                    "message": "Unknown Dutch BRP crop code.",
+                    "USED_INDICATORS": None,
+                    "USED_INDICATOR_COUNT": 0,
+                    "SKIPPED_INDICATORS": None,
+                    "MISSING_GROUPS": "chemical,physical,biological",
+                }
+            ],
+        )
 
     def test_phosphate_and_ph(self) -> None:
         self.assertAlmostEqual(calc_phosphate_availability(3732, p_water_mg_p2o5_per_l=24.0), 2.4, places=6)
