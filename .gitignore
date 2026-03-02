@@ -1,0 +1,14 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.Rproj
+inst/doc
+doc
+Meta
+dev/*.tif
+dev/*.gpkg
+dev/*brp19.Rdata
+dev/brp*.rds
+__pycache__/
