@@ -6,26 +6,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from obic_py import (  # noqa: E402
-    calc_aggregate_stability,
-    calc_bulk_density,
-    calc_cec,
-    calc_crumbleability,
-    calc_organic_carbon,
-    calc_permeability,
-    calc_phosphate_availability,
-    calc_sealing_risk,
-    cf_ind_importance,
-    evaluate_logistic,
-    evaluate_parabolic,
-    ind_aggregate_stability,
-    ind_cec,
-    ind_permeability,
-    ind_phosphate_availability,
-    ind_resistance,
-    pf_curve,
-    ptf_wosten_2001,
-)
+from R.bulk_density import calc_bulk_density  # noqa: E402
+from R.cec import calc_aggregate_stability, calc_cec, ind_aggregate_stability, ind_cec  # noqa: E402
+from R.crumbleability import calc_crumbleability, ind_crumbleability  # noqa: E402
+from R.evaluate import cf_ind_importance, evaluate_logistic, evaluate_parabolic  # noqa: E402
+from R.groundwater_recharge import calc_permeability, ind_gw_recharge, ind_permeability  # noqa: E402
+from R.nematode import ind_nematodes  # noqa: E402
+from R.organic_carbon import calc_organic_carbon  # noqa: E402
+from R.phosphate_availability import calc_phosphate_availability, ind_phosphate_availability  # noqa: E402
+from R.resistance import ind_resistance  # noqa: E402
+from R.sealing import calc_sealing_risk  # noqa: E402
+from R.waterretention import calc_waterretention, ind_waterretention, pF_curve, ptf_wosten_2001  # noqa: E402
 
 
 class SoilFunctionTests(unittest.TestCase):
@@ -70,10 +61,20 @@ class SoilFunctionTests(unittest.TestCase):
         self.assertAlmostEqual(ind_resistance(2.0), 0.266294851, places=6)
 
     def test_hydraulic_helpers(self) -> None:
-        self.assertAlmostEqual(pf_curve(2.2, 0.01, 0.35, 0.3, 1.6), 0.3009997376, places=6)
+        self.assertAlmostEqual(pF_curve(2.2, 0.01, 0.35, 0.3, 1.6), 0.3009997376, places=6)
         params = ptf_wosten_2001(clay_pct=25.0, loam_pct=40.0, organic_matter_pct=4.5)
         self.assertAlmostEqual(params.bulk_density_g_per_cm3, 1.2961713618, places=6)
         self.assertAlmostEqual(params.theta_s, 0.4866212218, places=6)
+
+    def test_waterretention(self) -> None:
+        self.assertAlmostEqual(
+            calc_waterretention(25.0, 60.0, 15.0, 6.0, output="plant available water"),
+            59.0008258024,
+            places=6,
+        )
+        self.assertAlmostEqual(calc_waterretention(25.0, 60.0, 15.0, 6.0, output="Ksat"), 92.66, places=2)
+        self.assertAlmostEqual(ind_waterretention(62.17101, output="plant available water"), 0.8085646985, places=6)
+        self.assertAlmostEqual(ind_waterretention(7.9, output="Ksat"), 0.1760538474, places=6)
 
     def test_permeability(self) -> None:
         self.assertAlmostEqual(
@@ -99,6 +100,14 @@ class SoilFunctionTests(unittest.TestCase):
             places=6,
         )
         self.assertAlmostEqual(ind_phosphate_availability(2.0), 0.380413642, places=6)
+
+    def test_skipped_modules_raise_short_errors(self) -> None:
+        with self.assertRaisesRegex(NotImplementedError, "crop lookup"):
+            ind_crumbleability(10.0, 256)
+        with self.assertRaisesRegex(NotImplementedError, "groundwater classes"):
+            ind_gw_recharge()
+        with self.assertRaisesRegex(NotImplementedError, "hard to come by"):
+            ind_nematodes()
 
 
 if __name__ == "__main__":
