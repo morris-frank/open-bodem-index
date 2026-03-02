@@ -1,0 +1,526 @@
+crop_code,crop_name,crop_name_nl
+172,horticultural seeds,tuinbouwzaden
+174,flower seeds open field,bloemzaden open grond
+175,floriculture crops (including flower seeds),bloemkwekerijgewassen (inclusief bloemzaden)
+176,flower bulbs and tubers,bloembollen en - knollen
+212,fruit,fruit
+229,tree nursery and perennials,boomkwekerij en vaste planten
+233,winter wheat,"tarwe, winter-"
+234,summer wheat,"tarwe, zomer-"
+235,winter barley,"gerst, winter-"
+236,summer barley,"gerst, zomer-"
+237,rye (no forage rye),rogge (geen snijrogge)
+238,oats,haver
+239,"peas, green, dry to harvest (no canning)","erwten, groene, droog te oogsten (geen conserven)"
+240,marrowfat peas,schokkers
+241,capuciners (and grey peas),kapucijners (en grauwe erwten)
+242,"beans, brown","bonen, bruine-"
+243,"beans, field-(including pigeon-, horse-, vetch beans)(dry to harvest","bonen, veld-(oa duive-, paarde-, wierbonen)(droog te oogsten"
+244,"peas, green/yellow (green to harvest)","erwten, groene/gele (groen te oogsten)"
+246,caraway seed,karwijzaad
+247,blue poppy seed,blauwmaanzaad
+249,"flax, fiber- (not for seed production)","vlas, vezel- (niet voor zaaizaad)"
+256,sugar beet,"bieten, suiker-"
+257,fodder beet,"bieten, voeder-"
+258,alfalfa,luzerne
+259,silage maize,"mais, snij-"
+262,seed onions,"uien, zaai-"
+263,silver onions,"uien, zilver-"
+265,permanent grassland,"grasland, blijvend"
+266,temporary grassland,"grasland, tijdelijk"
+294,"tree nursery crops and perennial plants, pot and container field","boomkwekerijgewassen en vaste planten, pot- en containerveld"
+308,peas (dry to harvest),erwten (droog te oogsten)
+311,"beans, field- (among other pigeon-, horse-, vetch beans)","bonen, veld- (onder andere duiven-, paarden-, wierbonen)"
+314,triticale,triticale
+316,grain maize,"mais, korrel-"
+317,"maize, corncob mix","mais, corncob mix"
+331,natural grassland. with agricultural activities.,"grasland, natuurlijk. met landbouwactiviteiten."
+332,natural grassland. primary function nature.,"grasland, natuurlijk. hoofdfunctie natuur."
+333,"buffer strip, adjacent to permanent grassland or a permanent crop, mainly consisting or permanent grass","rand, grenzend aan blijvend grasland of een blijvende teelt, hoofdzakelijk bestaand uit blijvend gras"
+334,"buffer strip, adjacent to arable land, mainly consisting or permanent grass","rand, grenzend aan bouwland, hoofdzakelijk bestaand uit blijvend gras"
+335,nature areas (incl. heath),natuurterreinen (incl. heide)
+336,natural grassland. area with a nature management type that predominantly for CAP agricultural activities is used,"grasland, natuurlijk. areaal met een natuurbeheertype dat overwegend voor landbouwactiviteiten-glb wordt gebruikt"
+337,"buffer strip, buffer strip (including any bank vegetation)","bufferstrook, rand (inclusief eventuele oevervegetatie)"
+338,"buffer strip, lying on arable land directly adjacent to forest. no agricultural production.","rand, liggend op bouwland en direct grenzend aan bos. geen landbouwproductie."
+343,ditch,sloot
+344,"buffer strip, adjacent to permanent grassland or a permanent crop, mainly consisting or a crop other than grass","rand, grenzend aan blijvend grasland of een blijvende teelt, hoofdzakelijk bestaand uit een ander gewas dan gras"
+345,"buffer strip, adjacent to arable land, mainly consisting or a crop other than grass","rand, grenzend aan bouwland, hoofdzakelijk bestaand uit een ander gewas dan gras"
+346,tagetes erecta (marigold),tagetes erecta (afrikaantje)
+347,tagetes patula (marigold),tagetes patula (afrikaantje)
+370,"buffer strip, adjacent to permanent grassland or a permanent crop, mainly consisting or temporary grass","rand, grenzend aan blijvend grasland of een blijvende teelt, hoofdzakelijk bestaand uit tijdelijk gras"
+372,"buffer strip, adjacent to arable land, mainly consisting or temporary grass","rand, grenzend aan bouwland, hoofdzakelijk bestaand uit tijdelijk gras"
+375,hop,hop
+381,teff,teff
+382,spelt,spelt
+383,grass seed,graszaad
+426,"other green manures, leguminous","overige groenbemesters, vlinderbloemige-"
+427,"other green manures, non-leguminous","overige groenbemesters, niet-vlinderbloemige-"
+428,yellow mustard,gele mosterd
+511,chicory,cichorei
+513,canary seed,kanariezaad
+515,sunflowers,zonnebloemen
+516,miscanthus (elephant grass),miscanthus (olifantsgras)
+636,safflower,saffloer
+637,lady's mantle,vrouwenmantel
+652,madder,meekrap
+653,evening primrose,teunisbloem
+654,nettle,brandnetel
+655,black mustard,zwarte mosterd
+656,silphium,zonnekroon
+657,nectar plants,drachtplanten
+658,grain sorghum,graansorgho
+659,buckwheat,boekweit
+660,millet,gierst
+661,other cereals,overige granen
+662,forest (SBL scheme),bos (sbl-regeling)
+663,"lupins, not bitter","lupinen, niet bittere"
+664,turnip rape,raapzaad
+665,soybeans,sojabonen
+666,"flax, oil-. linseed not of fiber flax","vlas, olie-. lijnzaad niet van vezelvlas"
+669,charlock (nematode trap crop),zwaardherik (aaltjesvanggewas)
+670,japanese oats,japanse haver
+671,rocket leaves (nematode trap crop),raketblad (aaltjesvanggewas)
+672,vegetables open field (including vegetable seeds),groenten open grond (inclusief groentezaden)
+794,forest trees with short rotation (excl.. willow coppice),woudbomen met korte omlooptijd (excl. wilgenhakhout)
+795,willow coppice,wilgenhakhout
+796,christmas trees,kerstbomen
+799,red clover,"klaver, rode"
+800,birdsfoot trefoil,rolklaver
+801,sainfoin,esparcette
+802,"vetch, mixed","wikke, bonte"
+803,fodder vetch,"wikke, voeder-"
+804,clover seed,klaverzaad
+814,sweet corn,"mais, suiker-"
+853,"beans, garden- (dry to harvest) (no ware)","bonen, tuin- (droog te oogsten) (geen consumptie)"
+854,"beans, garden- (green to harvest)","bonen, tuin- (groen te oogsten)"
+859,starch potatoes delivered abroad,"aardappelen, zetmeel geleverd aan buitenland"
+863,forest without replanting obligation,bos zonder herplantplicht
+864,forest (set-aside scheme),bos (set aside regeling)
+944,fiber hemp,"hennep, vezel-"
+964,"dahlia, other floriculture crops","dahlia, overige bloemkwekerijgewassen"
+965,"dahlia, dried flowers","dahlia, droogbloemen"
+967,"gladiolus, other floriculture crops","gladiool, overige bloemkwekerijgewassen"
+968,"gladiolus, dried flowers","gladiool, droogbloemen"
+970,"hyacinth, other floriculture crops","hyacint, overige bloemkwekerijgewassen"
+971,"hyacinth, dried flowers","hyacint, droogbloemen"
+973,"iris, other floriculture crops","iris, overige bloemkwekerijgewassen"
+974,"iris, dried flowers","iris, droogbloemen"
+976,"crocus, other floriculture crops","krokus, overige bloemkwekerijgewassen"
+977,"crocus, dried flowers","krokus, droogbloemen"
+979,"lily, other floriculture crops","lelie, overige bloemkwekerijgewassen"
+980,"lily, dried flowers","lelie, droogbloemen"
+982,"daffodil, other floriculture crops","narcis, overige bloemkwekerijgewassen"
+983,"daffodil, dried flowers","narcis, droogbloemen"
+985,"tulip, other floriculture crops","tulp, overige bloemkwekerijgewassen"
+986,"tulip, dried flowers","tulp, droogbloemen"
+988,"zantedeschia, other floriculture crops","zantedeschia, overige bloemkwekerijgewassen"
+989,"zantedeschia, dried flowers","zantedeschia, droogbloemen"
+991,"other flowers, other floriculture crops","overige bloemen, overige bloemkwekerijgewassen"
+992,"other flowers, dried flowers","overige bloemen, droogbloemen"
+994,"amaryllis, other floriculture crops","amaryllis, overige bloemkwekerijgewassen"
+995,"amaryllis, dried flowers","amaryllis, droogbloemen"
+997,"dahlia, flower bulbs and tubers","dahlia, bloembollen en - knollen"
+998,"gladiolus, flower bulbs and tubers","gladiool, bloembollen en - knollen"
+999,"hyacinth, flower bulbs and tubers","hyacint, bloembollen en - knollen"
+1000,"iris, flower bulbs and tubers","iris, bloembollen en -knollen"
+1001,"crocus, flower bulbs and tubers","krokus, bloembollen en - knollen"
+1002,"lily, flower bulbs and tubers","lelie, bloembollen en -knollen"
+1003,"daffodil, flower bulbs and tubers","narcis, bloembollen en -knollen"
+1004,"tulip, flower bulbs and tubers","tulp, bloembollen en -knollen"
+1005,"zantedeschia, flower bulbs and tubers","zantedeschia, bloembollen en -knollen"
+1006,"other flowers, flower bulbs and tubers","overige bloemen, bloembollen en -knollen"
+1007,"amaryllis, flower bulbs and tubers","amaryllis, bloembollen en -knollen"
+1010,"ornamental onion, other floriculture crops","sierui, overige bloemkwekerijgewassen"
+1011,"ornamental onion, dried flowers","sierui, droogbloemen"
+1012,"ornamental onion, flower bulbs and tubers","sierui, bloembollen en -knollen"
+1013,"blue grape hyacinth, other floriculture crops","blauw druifje, overige bloemkwekerijgewassen"
+1014,"blue grape hyacinth, dried flowers","blauw druifje, droogbloemen"
+1015,"blue grape hyacinth, flower bulbs and tubers","blauw druifje, bloembollen en -knollen"
+1016,"feather hyacinth, other floriculture crops","kuifhyacint, overige bloemkwekerijgewassen"
+1017,"feather hyacinth, dried flowers","kuifhyacint, droogbloemen"
+1018,"feather hyacinth, flower bulbs and tubers","kuifhyacint, bloembollen en -knollen"
+1019,"valerian, production","valeriaan, productie"
+1020,"valerian, seeds and propagation material","valeriaan, zaden en opkweekmateriaal"
+1021,garlic,knoflook
+1022,quinoa,quinoa
+1023,"parsnip, production","pastinaak, productie"
+1024,"parsnip, seeds and propagation material","pastinaak, zaden en opkweekmateriaal"
+1025,"peony, other floriculture crops","pioenroos, overige bloemkwekerijgewassen"
+1026,"peony, dried flowers","pioenroos, droogbloemen"
+1027,"peony, flower bulbs and tubers","pioenroos, bloembollen en -knollen"
+1028,"lovage (maggie plant), production","lavas (maggiplant), productie"
+1029,"lovage (maggie plant), seeds and propagation material","lavas (maggiplant), zaden en opkweekmateriaal"
+1030,"wild marjoram (oregano), production","wilde marjolein (oregano), productie"
+1031,"wild marjoram (oregano), seeds and propagation material","wilde marjolein (oregano), zaden en opkweekmateriaal"
+1032,calendula,goudsbloem
+1033,igniscum candy,igniscum candy
+1034,canary seed,kanariezaad
+1035,foxtail (setaria),naaldaar (setaria)
+1036,root parsley,wortelpeterselie
+1037,"parsley, production","peterselie, productie"
+1038,"parsley, seeds and propagation material","peterselie, zaden en opkweekmateriaal"
+1039,"chrysanthemum, other floriculture crops","chrysant, overige bloemkwekerijgewassen"
+1040,"chrysanthemum, dried flowers","chrysant, droogbloemen"
+1042,"angelica, production","angelica, productie"
+1043,"angelica, seeds and propagation material","angelica, zaden en opkweekmateriaal"
+1044,poppy (poppy),papaver (klaproos)
+1045,adonis,adonis
+1046,forget me not,vergeet mij nietje
+1047,cranberry,cranberry
+1048,"echinacea (coneflower), production","echinacea (zonnehoed), productie"
+1049,"echinacea (coneflower), seeds and propagation material","echinacea (zonnehoed), zaden en opkweekmateriaal"
+1050,snapdragons,leeuwenbekjes
+1051,"iris, bulb-forming","iris, bolvormend"
+1052,"iris, rhizome-forming","iris, rhizoomvormend"
+1053,"palms, pot and container fields","palmen, pot- en containervelden"
+1054,"peony, propagation","pioenroos, vermeerdering"
+1055,"chrysanthemum, propagation","chrysant, vermeerdering"
+1067,"forest- and hedge plants, open field","bos- en haagplanten, open grond"
+1068,"boxwood, open field","buxus, open grond"
+1069,"ericaceae (such as erica, calluna, rhododendron, azalea), open field","ericaceae (zoals erica, calluna, rododendron, azalea), open grond"
+1070,"avenue trees/park trees, rootstocks, open field","laanbomen/parkbomen, onderstammen, open grond"
+1071,"avenue trees/park trees, liners, open field","laanbomen/parkbomen, opzetters, open grond"
+1072,"avenue trees/park trees, whips, open field","laanbomen/parkbomen, spillen, open grond"
+1073,"rose bushes (incl., seedlings and rootstocks), open field","rozenstruiken (incl, zaailingen en onderstammen), open grond"
+1074,"ornamental conifers, open field","sierconiferen, open grond"
+1075,"ornamental shrubs and climbing plants, open field","sierheesters en klimplanten, open grond"
+1076,"forcing- and berry shrubs, open field","trek- en besheesters, open grond"
+1077,"fruit trees, mother trees, open field","vruchtbomen, moerbomen, open grond"
+1078,"fruit trees, rootstocks, open field","vruchtbomen, onderstammen, open grond"
+1079,"fruit trees, other, open field","vruchtbomen, overig, open grond"
+1080,"perennial plants, open field","vaste planten, open grond"
+1081,"forest- and hedge plants, pot and container field","bos- en haagplanten, pot- en containerveld"
+1082,"boxwood, pot and container field","buxus, pot- en containerveld"
+1083,"ericaceae (such as erica, calluna, rhododendron, azalea), pot and container field","ericaceae (zoals erica, calluna, rododendron, azalea), pot- en containerveld"
+1084,"avenue trees/park trees, rootstocks, pot and container field","laanbomen/parkbomen, onderstammen, pot- en containerveld"
+1085,"avenue trees/park trees, liners, pot and container field","laanbomen/parkbomen, opzetters, pot- en containerveld"
+1086,"avenue trees/park trees, whips, pot and container field","laanbomen/parkbomen, spillen, pot- en containerveld"
+1087,"rose bushes (incl., seedlings and rootstocks), pot and container field","rozenstruiken (incl, zaailingen en onderstammen), pot- en containerveld"
+1088,"ornamental conifers, pot and container field","sierconiferen, pot- en containerveld"
+1089,"ornamental shrubs and climbing plants, pot and container field","sierheesters en klimplanten, pot- en containerveld"
+1090,"forcing- and berry shrubs, pot and container field","trek- en besheesters, pot- en containerveld"
+1091,"fruit trees, mother trees, pot and container field","vruchtbomen, moerbomen, pot- en containerveld"
+1092,"fruit trees, rootstocks, pot and container field","vruchtbomen, onderstammen, pot- en containerveld"
+1093,"fruit trees, other, pot and container field","vruchtbomen, overig, pot- en containerveld"
+1094,"perennial plants, pot and container cultivation","vaste planten, pot- en containerteelt"
+1095,apples. planted current season.,appels. aangeplant lopende seizoen.
+1096,apples. planted planted before the current season.,appels. aangeplant voorafgaande aan lopende seizoen.
+1097,pears. planted current season.,peren. aangeplant lopende seizoen.
+1098,pears. planted planted before the current season.,peren. aangeplant voorafgaande aan lopende seizoen.
+1099,wine grapes,wijndruiven
+1100,"other pome and stone fruits (such as peaches, table grapes)","overige pit- en steenvruchten (zoals perziken, tafeldruiven)"
+1570,clover seed,klaverzaad
+1574,farmland permanently withdrawn from agriculture,definitief aan de landbouw onttrokken cultuurgrond
+1575,fauna strips,faunaranden
+1697,hazelnuts,hazelnoten
+1698,walnuts,walnoten
+1869,blueberries,"bessen, blauwe"
+1870,plums,pruimen
+1872,sour cherries (yield intended for the processing industry),"kersen, zuur (opbrengst bestemd voor verwerkende industrie)"
+1873,black currants (yield processed for the processing industry),"bessen, zwarte (opbrengst verwerkt voor verwerkende industrie)"
+1874,"other small fruit (such as gooseberries, kiwis)","overig kleinfruit (zoals kruisbessen, kiwi's)"
+1876,cut greens,snijgroen
+1909,ware potatoes- on clay soil,"aardappelen, consumptie- op kleigrond"
+1910,ware potatoes- on sand/peat soil,"aardappelen, consumptie- op zand-/veengrond"
+1911,"ware potatoes. on clay soil (early, haulm destruction for 15-07)","aardappelen, cons. op kleigrond (vroeg, loofver voor 15-07)"
+1912,"ware potatoes. on sand/peat (early, haulm destruction for 15-07)","aardappelen, cons. op zand/veen (vroeg, loofver voor 15-07)"
+1914,"grass seed, other","graszaad, overig"
+1915,"grass seed, tall fescue","graszaad, rietzwenkgras"
+1916,"grass seed, kentucky bluegrass","graszaad, veldbeemd"
+1917,"grass seed, red fescue, 1e year","graszaad, roodzwenkgras, 1e jaar"
+1918,"grass seed, red fescue, perennial","graszaad, roodzwenkgras, overjarig"
+1919,"grass seed, westerwolds","graszaad, westerwolds"
+1920,"grass seed, italian","graszaad, italiaans"
+1921,turf,graszoden
+1922,"rapeseed, winter (incl. colza)","koolzaad, winter (incl. boterzaad)"
+1923,"rapeseed, summer (incl. colza)","koolzaad, zomer (incl. boterzaad)"
+1925,other arable crops,overige akkerbouwgewassen
+1926,agricultural nature mixture,agrarisch natuurmengsel
+1927,other arable crops,overige akkerbouwgewassen
+1928,"potato varieties, seed- on clay soil","aardappelrassen, poot- op kleigrond"
+1929,"potato varieties, seed- on sand/peat soil","aardappelrassen, poot- op zand-/veengrond"
+1930,"tagetes (sand, loess) (no green fallow)","tagetes (zand, loss) (geen groene braak)"
+1931,seed onions- and plant- (incl. shallots),"uien, poot- en plant- (incl. sjalotten)"
+1932,"seed onions and plant, 1e year","uien, poot en plant, 1e jaars"
+1933,"seed onions and plant, 2e year","uien, poot en plant, 2e jaars"
+1934,shallots,sjalotten
+1935,maize cob silage,maiskolvensilage
+1936,"forest, permanent, with replanting obligation","bos, blijvend, met herplantplicht"
+1940,food forest,voedselbos
+1949,jerusalem artichokes,aardperen
+1950,unknown/crop not specified,onbekend/gewas niet opgegeven
+1959,dummy code for dummy parcels,dummycode voor dummypercelen
+2014,ware potatoes,"aardappelen, consumptie"
+2015,seed potatoes nak,"aardappelen, poot nak"
+2016,seed potatoes tbm,"aardappelen, poot tbm"
+2017,starch potatoes,"aardappelen, zetmeel"
+2025,"potatoes, am control measure","aardappelen, bestrijdingsmaatregel am"
+2026,fallow with forest (SBL scheme na 28 juni 1995),braak met bos (sbl-regeling na 28 juni 1995)
+2027,forest (SBL scheme),bos (sbl-regeling)
+2029,"fallow, nature","braak, natuur-"
+2030,"grass seed, english ryegrass 1e year","graszaad, engels raai 1e jaar"
+2031,"grass seed, english ryegrass perennial","graszaad, engels raai overjarig"
+2032,"maize, energy","mais, energie-"
+2033,temporary uncultivated land,"onbeteelde grond, tijdelijk"
+2297,forest trees with short rotation,woudbomen met korte omlooptijd
+2298,"green manures, leguminous","groenbemesters, vlinderbloemige"
+2299,"green manures, non-leguminous","groenbemesters, niet-vlinderbloemige"
+2300,uncultivated land vanwege a cultivation ban/exemption,onbeteelde grond vanwege een teeltverbod/ontheffing
+2301,natural grassland with primary function agriculture,natuurlijk grasland met hoofdfunctie landbouw
+2302,natural grassland (grazed) with limited agricultural activities,natuurlijk grasland (begraasd) met beperkte landbouwact.
+2303,other nature areas,overige natuurterreinen
+2304,"heath, grazed","heide, begraasd"
+2325,red currants,"bessen, rode"
+2326,raspberries,frambozen
+2327,blackberries,bramen
+2328,sweet cherries,"kersen, zoet"
+2617,tree group,boomgroep
+2618,"windbreak, in a fruit-growing parcel","windhaag, in een perceel fruitteelt"
+2619,wooded bank,bossingel
+2620,pond and small historic water body,poel en klein historisch water
+2621,wood bank and wooded bank,houtwal en houtsingel
+2622,alder bank,elzensingel
+2624,clipped- or trimmed hedge,knip- of scheerheg
+2625,scrub hedge,struweelhaag
+2626,avenue,laan
+2628,high-stem orchard,hoogstamboomgaard
+2629,scrub edge,struweelrand
+2630,copse,hakhoutbosje
+2631,osier bed,griendje
+2633,reed margin and klein reed parcel,rietzoom en klein rietperceel
+2634,nature-friendly bank,natuurvriendelijke oever
+2635,footpath across farmland,wandelpad over boerenland
+2636,espalier trees,leibomen
+2637,earth banks and sand banks,schurvelingen en zandwallen
+2638,"landscape element, other","landschapselement, overig"
+2639,"water, other","water, overig"
+2640,isolated tree (other than pollard),geisoleerde boom (anders dan knotboom)
+2641,row of trees (other than pollard),bomenrij (anders dan knotboom)
+2642,copse,bosje
+2643,"pollard, bomen in rij","knotboom, bomen in rij"
+2644,"pollard, isolated tree","knotboom, geisloleerde boom"
+2645,nut trees,notenbomen
+2650,peas including marrowfat peas (dry to harvest),erwten inclusief schokkers (droog te oogsten)
+2651,fodder beet- (including jerusalem artichokes),"bieten, voeder- (inclusief aardperen)"
+2652,"cereals, other","granen, overig"
+2653,grass seed (including clover seed),graszaad (inclusief klaverzaad)
+2700,"strawberries open field, propagation","aardbeien open grond, vermeerdering"
+2701,"strawberries open field, nursery bed","aardbeien open grond, wachtbed"
+2702,"strawberries open field, production","aardbeien open grond, productie"
+2703,"strawberries open field, seeds and propagation material","aardbeien open grond, zaden en opkweekmateriaal"
+2704,"strawberries on elevated tables, propagation","aardbeien op stellingen, vermeerdering"
+2705,"strawberries on elevated tables, nursery bed","aardbeien op stellingen, wachtbed"
+2706,"strawberries on elevated tables, production","aardbeien op stellingen, productie"
+2707,"strawberries on elevated tables, seeds and propagation material","aardbeien op stellingen, zaden en opkweekmateriaal"
+2708,"endive, production","andijvie, productie"
+2709,"endive, seeds and propagation material","andijvie, zaden en opkweekmateriaal"
+2710,"asparagus, area yielding production","asperges, oppervlakte die productie oplevert"
+2711,"asparagus, area not yet yielding production","asperges, oppervlakte die nog geen productie oplevert"
+2712,"asparagus, seeds and propagation material","asperges, zaden en opkweekmateriaal"
+2713,"cauliflower, production","bloemkool, productie"
+2714,"cauliflower, seeds and propagation material","bloemkool, zaden en opkweekmateriaal"
+2715,"kale, production","boerenkool, productie"
+2716,"kale, seeds and propagation material","boerenkool, zaden en opkweekmateriaal"
+2717,"bunched carrots, production","bospeen, productie"
+2718,"bunched carrots, seeds and propagation material","bospeen, zaden en opkweekmateriaal"
+2719,"broccoli, production","broccoli, productie"
+2720,"broccoli, seeds and propagation material","broccoli, zaden en opkweekmateriaal"
+2721,"chinese cabbage, production","chinese kool, productie"
+2722,"chinese cabbage, seeds and propagation material","chinese kool, zaden en opkweekmateriaal"
+2723,"courgette, production","courgette, productie"
+2724,"courgette, seeds and propagation material","courgette, zaden en opkweekmateriaal"
+2725,"celeriac, production","knolselderij, productie"
+2726,"celeriac, seeds and propagation material","knolselderij, zaden en opkweekmateriaal"
+2727,"bulb fennel/fennel, production","knolvenkel/venkel, productie"
+2728,"bulb fennel/fennel, seeds and propagation material","knolvenkel/venkel, zaden en opkweekmateriaal"
+2729,"cucumber, production","komkommer, productie"
+2730,"cucumber, seeds and propagation material","komkommer, zaden en opkweekmateriaal"
+2731,"gherkin, production","augurk, productie"
+2732,"gherkin, seeds and propagation material","augurk, zaden en opkweekmateriaal"
+2733,"melon, production","meloen, productie"
+2734,"melon, seeds and propagation material","meloen, zaden en opkweekmateriaal"
+2735,"pumpkin, production","pompoen, productie"
+2736,"pumpkin, seeds and propagation material","pompoen, zaden en opkweekmateriaal"
+2737,"swede, production","koolraap, productie"
+2738,"swede, seeds and propagation material","koolraap, zaden en opkweekmateriaal"
+2739,"kohlrabi, production","koolrabi, productie"
+2740,"kohlrabi, seeds and propagation material","koolrabi, zaden en opkweekmateriaal"
+2741,"beetroot/red beets, production","kroten/rode bieten, productie"
+2742,"beetroot/red beets, seeds and propagation material","kroten/rode bieten, zaden en opkweekmateriaal"
+2743,"herbs, production","kruiden, productie"
+2744,"herbs, seeds and propagation material","kruiden, zaden en opkweekmateriaal"
+2745,"pak choi, production","paksoi, productie"
+2746,"pak choi, seeds and propagation material","paksoi, zaden en opkweekmateriaal"
+2747,"snow peas, production","peulen, productie"
+2748,"snow peas, seeds and propagation material","peulen, zaden en opkweekmateriaal"
+2749,"leek, production","prei, productie"
+2750,"leek, seeds and propagation material","prei, zaden en opkweekmateriaal"
+2751,"runner beans, production","pronkbonen, productie"
+2752,"runner beans, seeds and propagation material","pronkbonen, zaden en opkweekmateriaal"
+2753,"turnip greens, production","raapstelen, productie"
+2754,"turnip greens, seeds and propagation material","raapstelen, zaden en opkweekmateriaal"
+2755,"rhubarb, production","rabarber, productie"
+2756,"rhubarb, seeds and propagation material","rabarber, zaden en opkweekmateriaal"
+2757,"radish, production","radijs, productie"
+2758,"radish, seeds and propagation material","radijs, zaden en opkweekmateriaal"
+2759,"red cabbage, production","rodekool, productie"
+2760,"red cabbage, seeds and propagation material","rodekool, zaden en opkweekmateriaal"
+2761,"savoy cabbage, production","savooiekool, productie"
+2762,"savoy cabbage, seeds and propagation material","savooiekool, zaden en opkweekmateriaal"
+2763,"salsify, production","schorseneren, productie"
+2764,"salsify, seeds and propagation material","schorseneren, zaden en opkweekmateriaal"
+2765,"celery, blanched- and green-, production","selderij, bleek- en groen-, productie"
+2766,"celery, blanched- and green-, seeds and propagation material","selderij, bleek- en groen-, zaden en opkweekmateriaal"
+2767,"lettuce, iceberg-, production","sla, ijsberg-, productie"
+2768,"lettuce, iceberg-, seeds and propagation material","sla, ijsberg-, zaden en opkweekmateriaal"
+2769,"lettuce, radicchio rosso, production","sla, radicchio rosso, productie"
+2770,"lettuce; radicchio rosso, seeds and propagation material","sla; radicchio rosso, zaden en opkweekmateriaal"
+2771,"lettuce, other, production","sla, overig, productie"
+2772,"lettuce, other, seeds and propagation material","sla, overig, zaden en opkweekmateriaal"
+2773,"spinach, production","spinazie, productie"
+2774,"spinach, seeds and propagation material","spinazie, zaden en opkweekmateriaal"
+2775,"pointed cabbage, production","spitskool, productie"
+2776,"pointed cabbage, seeds and propagation material","spitskool, zaden en opkweekmateriaal"
+2777,"brussels sprouts/brussels sprouts, production","spruitkool/spruitjes, productie"
+2778,"brussels sprouts/brussels sprouts, seeds and propagation material","spruitkool/spruitjes, zaden en opkweekmateriaal"
+2779,"bush green beans (=bush snap beans), production","stamsperziebonen (=stamslabonen), productie"
+2780,"bush green beans (=bush snap beans), seeds and propagation material","stamsperziebonen (=stamslabonen), zaden en opkweekmateriaal"
+2781,"pole beans and pole snap beans, production","stoksnijbonen en stokslabonen, productie"
+2782,"pole beans and pole snap beans, seeds and propagation material","stoksnijbonen en stokslabonen, zaden en opkweekmateriaal"
+2783,"washed carrots, production","waspeen, productie"
+2784,"washed carrots, seeds and propagation material","waspeen, zaden en opkweekmateriaal"
+2785,"winter carrots, production","winterpeen, productie"
+2786,"winter carrots, seeds and propagation material","winterpeen, zaden en opkweekmateriaal"
+2787,"chicory root, production","witlofwortel, productie"
+2788,"chicory root, seeds and propagation material","witlofwortel, zaden en opkweekmateriaal"
+2789,"white cabbage, production","witte kool, productie"
+2790,"white cabbage, seeds and propagation material","witte kool, zaden en opkweekmateriaal"
+2791,"other unspecified leaf crops, production","overige niet genoemde bladgewassen, productie"
+2792,"other unspecified leaf crops, seeds and propagation material","overige niet genoemde bladgewassen, zaden en opkweekmateriaal"
+2793,"other unspecified vegetables, production","overige niet genoemde groenten, productie"
+2794,"other unspecified vegetables, seeds and propagation material","overige niet genoemde groenten, zaden en opkweekmateriaal"
+2795,"winter cauliflower, production","bloemkool, winter, productie"
+2796,"winter cauliflower, seeds and propagation material","bloemkool, winter, zaden en opkweekmateriaal"
+2797,"summer cauliflower, production","bloemkool, zomer, productie"
+2798,"summer cauliflower, seeds and propagation material","bloemkool, zomer, zaden en opkweekmateriaal"
+2799,"winter leek, production","prei, winter, productie"
+2800,"winter leek, seeds and propagation material","prei, winter, zaden en opkweekmateriaal"
+2801,"summer leek, production","prei, zomer, productie"
+2802,"summer leek, seeds and propagation material","prei, zomer, zaden en opkweekmateriaal"
+2951,ware potatoes on clay/loess soil,"aardappelen, consumptie op klei/loessgrond"
+3055,cattail,lisdodde
+3500,alexandrian clover,"klaver, alexandrijnse"
+3501,awnless brome,beemdlangbloem
+3502,leaf cabbage,bladkool
+3503,leaf turnip,bladraap
+3504,leaf radish,bladrammenas
+3505,camelina,deder
+3506,english ryegrass,engels raaigras
+3507,ethiopian mustard,ethiopische mosterd
+3508,phacelia,facelia
+3509,festulolium,festulolium
+3510,buckwheat,boekweit
+3511,crimson clover,"klaver, incarnaat"
+3512,italian ryegrass,italiaans raaigras
+3513,westerwolds ryegrass,westerwolds raaigras
+3514,niger,niger
+3515,persian clover,"klaver, perzische"
+3516,tall fescue,rietzwenkgras
+3517,sarepta mustard/caliente,sarepta mosterd/caliente
+3518,serradella,seradelle
+3519,sudangrass/sorghum,soedangras/sorghum
+3520,spurrey,spurrie
+3521,stubble turnips,stoppelknollen
+3522,timothy,timothee
+3523,kentucky bluegrass,veldbeemdgras
+3524,white clover,"klaver, witte"
+3718,natural grassland,"grasland, natuurlijk"
+3719,heath,heide
+3720,"fauna strips, grassland","faunaranden, grasland"
+3721,"fauna strips, arable land","faunaranden, bouwland"
+3722,other nature areas,overige natuurterreinen
+3730,"potatoes, seed on clay/loess soil (nak)","aardappelen, poot op klei/loessgrond (nak)"
+3731,"potatoes, seed on sand/peat soil (nak)","aardappelen, poot op zand/veengrond (nak)"
+3732,starch potatoes (incl. tbm seed potatoes),"aardappelen, zetmeel (incl. tbm-pootgoed)"
+3736,fiber flax,"vlas, vezel-"
+3792,ware potatoes on sand/peat soil,"aardappelen, consumptie op zand/veengrond"
+3801,"temporarily uncultivated land, i.v.m. public works","tijdelijk onbeteelde grond, i.v.m. publieke werken"
+3802,"temporarily uncultivated land, other than for public works","tijdelijk onbeteelde grond, anders dan voor publieke werken"
+3803,"buffer strip, adjacent to arable land, mainly consisting or a crop other than grass. (efa: beheer)","rand, grenzend aan bouwland, hoofdzakelijk bestaand uit een ander gewas dan gras. (ea: beheer)"
+3804,"buffer strip, adjacent to arable land, mainly consisting or a crop other than grass. (efa: onbeheerd)","rand, grenzend aan bouwland, hoofdzakelijk bestaand uit een ander gewas dan gras. (ea: onbeheerd)"
+3805,"tall fescue, industrial grass","rietzwenkgras, industriegras"
+3806,"tree nursery crops and perennial plants, open field","boomkwekerijgewassen en vaste planten, open grond"
+3807,"tall fescue, other than for industrial grass","rietzwenkgras, anders dan voor industriegras"
+3808,red fescue,roodzwenkgras
+6520,azolla,azolla
+6521,wild rice,wilde rijst
+6522,reed,riet
+6632,sweet potatoes,zoete aardappelen
+6636,naked oats,naakte haver
+6660,"onions, yellow seed","uien, gele zaai-"
+6664,"onions, red seed","uien, rode zaai-"
+6746,"awnless brome, grass seed","beemdlangbloem, graszaad"
+6748,"awnless brome, green manure, catch crop","beemdlangbloem, groenbemesting, vanggewas"
+6749,chives,bieslook
+6750,"english ryegrass, grass seed","engels raaigras, graszaad"
+6751,"english ryegrass, green manure, catch crop","engels raaigras, groenbemesting, vanggewas"
+6752,"festulolium, grass seed","festulolium, graszaad"
+6753,"festulolium, green manure, catch crop","festulolium, groenbemesting, vanggewas"
+6754,"italian ryegrass, grass seed","italiaans raaigras, graszaad"
+6755,"italian ryegrass, green manure, catch crop","italiaans raaigras, groenbemesting, vanggewas"
+6756,"clover, alexandrian, green manure, catch crop","klaver, alexandrijnse, groenbemesting, vanggewas"
+6757,"clover, alexandrian, clover seed","klaver, alexandrijnse, klaverzaad"
+6758,"clover, crimson, green manure, catch crop","klaver, incarnaat, groenbemesting, vanggewas"
+6759,"clover, crimson, clover seed","klaver, incarnaat, klaverzaad"
+6760,"clover, persian, green manure, catch crop","klaver, perzische, groenbemesting, vanggewas"
+6761,"clover, persian, clover seed","klaver, perzische, klaverzaad"
+6762,"red clover, green manure, catch crop","klaver, rode, groenbemesting, vanggewas"
+6763,"red clover, clover seed","klaver, rode, klaverzaad"
+6764,"white clover, green manure, catch crop","klaver, witte, groenbemesting, vanggewas"
+6765,"white clover, clover seed","klaver, witte, klaverzaad"
+6766,sea lavender,lamsoor
+6767,lentils,linzen
+6768,other grass seed,overig graszaad
+6769,other clover seed,overig klaverzaad
+6782,"tall fescue, grass seed","rietzwenkgras, graszaad"
+6783,"tall fescue, green manure, catch crop","rietzwenkgras, groenbemesting, vanggewas"
+6784,"red fescue, grass seed","roodzwenkgras, graszaad"
+6785,"red fescue, green manure, catch crop","roodzwenkgras, groenbemesting, vanggewas"
+6786,"timothy, grass seed","timothee, graszaad"
+6787,"timothy, green manure, catch crop","timothee, groenbemesting, vanggewas"
+6788,"kentucky bluegrass, grass seed","veldbeemdgras, graszaad"
+6789,"kentucky bluegrass, green manure, catch crop","veldbeemdgras, groenbemesting, vanggewas"
+6790,"westerwolds ryegrass, grass seed","westerwolds raaigras, graszaad"
+6791,"westerwolds ryegrass, green manure, catch crop","westerwolds raaigras, groenbemesting, vanggewas"
+6792,samphire,zeekraal
+6793,terraces,graften
+6794,"green fallow, spontaneous emergence","groene braak, spontane opkomst"
+6795,"liatris, flower bulbs and tubers","liatris, bloembollen en -knollen"
+6796,"liatris, dried flowers","liatris, droogbloemen"
+6797,"liatris, other floriculture crops","liatris, overige bloemkwekerijgewassen"
+6798,parcel covered with crop residues (mulching),perceel bedekt met gewasresten (mulching)
+6799,rice,rijst
+6800,rough vegetation on agricultural parcels,ruigtes op landbouwpercelen
+6801,inspection path,schouwpad
+6802,sedum,sedum
+6803,"snowdrop, flower bulbs and tubers","sneeuwklokje, bloembollen en -knollen"
+6804,"snowdrop, dried flowers","sneeuwklokje, droogbloemen"
+6805,"snowdrop, other floriculture crops","sneeuwklokje, overige bloemkwekerijgewassen"
+6806,forage rye,snijrogge
+6807,strips wild grass,stroken wild gras
+6808,earthen walls,tuunwallen
+6809,fodder hedge,voederhaag
+7121,white beans,"bonen, witte-"
+7122,yacon,yacon
+7124,winter turnip rape,"raapzaad, winter"
+7125,"other green manures, non-leguminous, not being grass","overige groenbemesters, niet-vlinderbloemige-, niet zijnde gras"
+7126,"other grass, green manure, catch crop","overige gras, groenbemesting, vanggewas"
+7127,reed land,rietland
+7128,reed belt/reed margin,rietkraag/rietzoom
+7129,"rye, green fodder crop","rogge, groenvoedergewas"
+7130,"rye, grain crop","rogge, korrelgewas"
+7131,"rye, green manure, catch crop","rogge, groenbemesting, vanggewas"
+7134,"reed in water, other than an eligible ditch","riet in water, anders dan een subsidiabele sloot"
+7135,reed in an eligible ditch,riet in een subsidiabele sloot
+7137,"beans, other","bonen, overig"
+7138,palm kale,palmkool

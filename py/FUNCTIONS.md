@@ -19,6 +19,7 @@ These CSV-backed loaders are cached with `functools.cache` because the functions
 | `load_tbl_ph_delta()` | `data/tbl.ph.delta.csv` | pH optimum delta |
 | `load_eval_crumbleability()` | `data/eval.crumbleability.csv` | crumbleability indicator |
 | `load_season_obic()` | `data/season.obic.csv` | workability |
+| `load_crop_names()` | `data/crop_names.csv` | English crop-name lookup with Dutch check name |
 
 ## Implemented Files
 
@@ -50,6 +51,7 @@ These CSV-backed loaders are cached with `functools.cache` because the functions
 | [`workability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/workability.py#L1) | `calc_workability`, `ind_workability` | Uses crop season and soil work window tables. |
 | [`compaction.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/compaction.py#L1) | `ind_compaction` | Simple mapped text class. |
 | [`obic_format_inputs.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_format_inputs.py#L1) | `format_soilcompaction` | Shared input normalization helper. |
+| [`helpers.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/helpers.py#L1) | `find_crop_code_by_english_name` | Fuzzy English crop-name lookup returning code plus English and Dutch names. |
 | [`wateravailability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/wateravailability.py#L1) | `ind_waterstressindex` | Indicator only; calculation stays skipped. |
 | [`winderodibility.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/winderodibility.py#L1) | `calc_winderodibility`, `ind_winderodibility` | Simple structural erosion proxy. |
 

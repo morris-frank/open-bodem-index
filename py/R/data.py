@@ -76,6 +76,13 @@ class CropRecord:
     makkink: str
 
 
+@dataclass(frozen=True)
+class CropNameRecord:
+    code: BrpCropCode
+    name_en: str
+    name_nl: str
+
+
 def _data_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "data"
 
@@ -116,6 +123,18 @@ def load_crops_obic() -> dict[BrpCropCode, CropRecord]:
                 season=row["crop_season"],
                 makkink=row["crop_makkink"],
             )
+    return records
+
+
+@cache
+def load_crop_names() -> dict[BrpCropCode, CropNameRecord]:
+    records: dict[BrpCropCode, CropNameRecord] = {}
+    with (_data_dir() / "crop_names.csv").open() as handle:
+        for row in DictReader(handle):
+            code = BrpCropCode(_as_int(row["crop_code"]))
+            name_en = row["crop_name"]
+            name_nl = row.get("crop_name_nl", row["crop_name"])
+            records[code] = CropNameRecord(code=code, name_en=name_en, name_nl=name_nl)
     return records
 
 

@@ -14,6 +14,7 @@ from R.crumbleability import calc_crumbleability, ind_crumbleability  # noqa: E4
 from R.evaluate import cf_ind_importance, evaluate_logistic, evaluate_parabolic  # noqa: E402
 from R.grass_age import calc_grass_age  # noqa: E402
 from R.groundwater_recharge import calc_permeability, ind_gw_recharge, ind_permeability  # noqa: E402
+from R.helpers import find_crop_code_by_english_name  # noqa: E402
 from R.magnesium import calc_magnesium_availability, ind_magnesium  # noqa: E402
 from R.makkink import calc_makkink  # noqa: E402
 from R.metals import calc_copper_availability, calc_zinc_availability, ind_copper, ind_zinc  # noqa: E402
@@ -98,6 +99,16 @@ class SoilFunctionTests(unittest.TestCase):
         self.assertEqual(makkink[0].crop_makkink, "grasland")
         self.assertEqual(makkink[0].month, 1)
         self.assertAlmostEqual(makkink[0].mcf, 0.8, places=6)
+
+    def test_english_crop_name_lookup(self) -> None:
+        sugar_beet = find_crop_code_by_english_name("sugar beet")
+        self.assertEqual(sugar_beet.crop_code, 256)
+        self.assertIn("sugar", sugar_beet.crop_name_en)
+        self.assertEqual(sugar_beet.crop_name_nl, "bieten, suiker-")
+        silage_maize = find_crop_code_by_english_name("silage maize")
+        self.assertEqual(silage_maize.crop_code, 259)
+        self.assertIn("maize", silage_maize.crop_name_en)
+        self.assertEqual(silage_maize.crop_name_nl, "mais, snij-")
 
     def test_phosphate_and_ph(self) -> None:
         self.assertAlmostEqual(calc_phosphate_availability(3732, p_water_mg_p2o5_per_l=24.0), 2.4, places=6)
