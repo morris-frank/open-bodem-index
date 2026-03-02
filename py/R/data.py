@@ -5,16 +5,16 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from .types import AgriculturalSoilTypeCode, BrpCropCode, MonthNumber, SoilTypeMCode, SoilTypeNCode
-from .types import CropCategoryCode, CropNCode, CropPhosphateCode, CropWaterstressCode, SeasonDervingCode
+from .types import AgriculturalSoilTypeCode, BrpCropCode, MonthNumber, NutrientSoilGroupCode, WorkabilitySoilGroupCode
+from .types import CropCategoryCode, CropNitrogenGroupCode, CropPhosphorusCode, CropWaterStressCode, SeasonYieldLossCode
 
 
 @dataclass(frozen=True)
 class SoilRecord:
     code: AgriculturalSoilTypeCode
     soiltype_ph: int
-    soiltype_n: SoilTypeNCode
-    soiltype_m: SoilTypeMCode
+    soiltype_n: NutrientSoilGroupCode
+    soiltype_m: WorkabilitySoilGroupCode
 
 
 @dataclass(frozen=True)
@@ -52,24 +52,24 @@ class SeasonRecord:
     req_days_pre_glg: int
     req_days_post_glg: int
     total_days: int
-    derving: SeasonDervingCode
-    soiltype_m: SoilTypeMCode
+    derving: SeasonYieldLossCode
+    soiltype_m: WorkabilitySoilGroupCode
 
 
 @dataclass(frozen=True)
 class CropRecord:
     code: BrpCropCode
     name: str
-    waterstress: CropWaterstressCode
+    waterstress: CropWaterStressCode
     intensity: str
     eos: float
     eos_residue: float
     category: CropCategoryCode
     rotation: str
     crumbleability_group: int
-    phosphate_group: CropPhosphateCode
+    phosphate_group: CropPhosphorusCode
     sealing_group: str
-    crop_n: CropNCode
+    crop_n: CropNitrogenGroupCode
     crop_k: str
     measure: str
     season: str
@@ -101,16 +101,16 @@ def load_crops_obic() -> dict[BrpCropCode, CropRecord]:
             records[code] = CropRecord(
                 code=code,
                 name=row["crop_name"],
-                waterstress=CropWaterstressCode(row["crop_waterstress"]),
+                waterstress=CropWaterStressCode(row["crop_waterstress"]),
                 intensity=row["crop_intensity"],
                 eos=_as_float(row["crop_eos"]),
                 eos_residue=_as_float(row["crop_eos_residue"]),
                 category=CropCategoryCode(row["crop_category"]),
                 rotation=row["crop_rotation"],
                 crumbleability_group=_as_int(row["crop_crumbleability"]),
-                phosphate_group=CropPhosphateCode(row["crop_phosphate"]),
+                phosphate_group=CropPhosphorusCode(row["crop_phosphate"]),
                 sealing_group=row["crop_sealing"],
-                crop_n=CropNCode(row["crop_n"]),
+                crop_n=CropNitrogenGroupCode(row["crop_n"]),
                 crop_k=row["crop_k"],
                 measure=row["crop_measure"],
                 season=row["crop_season"],
@@ -128,8 +128,8 @@ def load_soils_obic() -> dict[AgriculturalSoilTypeCode, SoilRecord]:
             records[code] = SoilRecord(
                 code=code,
                 soiltype_ph=_as_int(row["soiltype.ph"]),
-                soiltype_n=SoilTypeNCode(row["soiltype.n"]),
-                soiltype_m=SoilTypeMCode(row["soiltype.m"]),
+                soiltype_n=NutrientSoilGroupCode(row["soiltype.n"]),
+                soiltype_m=WorkabilitySoilGroupCode(row["soiltype.m"]),
             )
     return records
 
@@ -195,17 +195,17 @@ def load_tbl_ph_delta() -> tuple[PhDeltaRecord, ...]:
 
 
 @cache
-def load_season_obic() -> dict[tuple[str, SoilTypeMCode], SeasonRecord]:
-    records: dict[tuple[str, SoilTypeMCode], SeasonRecord] = {}
+def load_season_obic() -> dict[tuple[str, WorkabilitySoilGroupCode], SeasonRecord]:
+    records: dict[tuple[str, WorkabilitySoilGroupCode], SeasonRecord] = {}
     with (_data_dir() / "season.obic.csv").open() as handle:
         for row in DictReader(handle):
-            soiltype_m = SoilTypeMCode(row["soiltype.m"])
+            soiltype_m = WorkabilitySoilGroupCode(row["soiltype.m"])
             records[(row["landuse"], soiltype_m)] = SeasonRecord(
                 landuse=row["landuse"],
                 req_days_pre_glg=_as_int(row["req_days_pre_glg"]),
                 req_days_post_glg=_as_int(row["req_days_post_glg"]),
                 total_days=_as_int(row["total_days"]),
-                derving=SeasonDervingCode(row["derving"]),
+                derving=SeasonYieldLossCode(row["derving"]),
                 soiltype_m=soiltype_m,
             )
     return records

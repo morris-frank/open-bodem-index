@@ -116,7 +116,7 @@ class AgriculturalSoilTypeCode(StrEnum):
     LOESS = "loess"
 
 
-class SoilTypeNCode(StrEnum):
+class NutrientSoilGroupCode(StrEnum):
     """Soil texture grouping used by nutrient formulas."""
 
     ZAND = "zand"
@@ -124,7 +124,7 @@ class SoilTypeNCode(StrEnum):
     VEEN = "veen"
 
 
-class SoilTypeMCode(StrEnum):
+class WorkabilitySoilGroupCode(StrEnum):
     """Soil grouping used by workability tables."""
 
     ZAND = "zand"
@@ -133,7 +133,7 @@ class SoilTypeMCode(StrEnum):
     LOESS = "loess"
 
 
-class CropNCode(StrEnum):
+class CropNitrogenGroupCode(StrEnum):
     """Crop nitrogen grouping from `crops.obic`."""
 
     AKKERBOUW = "akkerbouw"
@@ -149,7 +149,7 @@ class CropCategoryCode(StrEnum):
     NATUUR = "natuur"
 
 
-class CropWaterstressCode(StrEnum):
+class CropWaterStressCode(StrEnum):
     """Crop water-stress grouping from `crops.obic`."""
 
     AARDAPPEL = "aardappel"
@@ -170,7 +170,7 @@ class CropWaterstressCode(StrEnum):
     ZOMERGROENTEN = "zomergroenten"
 
 
-class CropPhosphateCode(StrEnum):
+class CropPhosphorusCode(StrEnum):
     """Crop phosphorus grouping from `crops.obic`."""
 
     ARABLE = "arable"
@@ -179,7 +179,7 @@ class CropPhosphateCode(StrEnum):
     NATURE = "nature"
 
 
-class SeasonDervingCode(StrEnum):
+class SeasonYieldLossCode(StrEnum):
     """Yield-loss grouping from `season.obic`."""
 
     BOOMTEELT = "boomteelt"

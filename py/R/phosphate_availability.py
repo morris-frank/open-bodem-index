@@ -4,7 +4,7 @@ from math import log
 
 from .data import crop_record
 from .state_shared import evaluate_logistic
-from .types import BrpCropCode, CropPhosphateCode, GenericScore, PAlMgP2O5Per100G, PCaCl2MgPPerL, PWaterMgP2O5PerL, PhosphateIndex
+from .types import BrpCropCode, CropPhosphorusCode, GenericScore, PAlMgP2O5Per100G, PCaCl2MgPPerL, PWaterMgP2O5PerL, PhosphateIndex
 
 
 def calc_phosphate_availability(
@@ -14,21 +14,21 @@ def calc_phosphate_availability(
     p_water_mg_p2o5_per_l: PWaterMgP2O5PerL | None = None,
 ) -> PhosphateIndex:
     crop_group = crop_record(crop_code).phosphate_group
-    assert isinstance(crop_group, CropPhosphateCode)
-    if crop_group in {CropPhosphateCode.GRAS, CropPhosphateCode.MAIS}:
+    assert isinstance(crop_group, CropPhosphorusCode)
+    if crop_group in {CropPhosphorusCode.GRAS, CropPhosphorusCode.MAIS}:
         assert p_al_mg_p2o5_per_100g is not None
         assert p_cacl2_mg_p_per_l is not None
         assert 1.0 <= p_al_mg_p2o5_per_100g <= 250.0
         assert 0.1 <= p_cacl2_mg_p_per_l <= 100.0
-    if crop_group is CropPhosphateCode.ARABLE:
+    if crop_group is CropPhosphorusCode.ARABLE:
         assert p_water_mg_p2o5_per_l is not None
         assert 1.0 <= p_water_mg_p2o5_per_l <= 250.0
-    if crop_group is CropPhosphateCode.GRAS:
+    if crop_group is CropPhosphorusCode.GRAS:
         value = log(p_cacl2_mg_p_per_l) * (-0.0114 * p_al_mg_p2o5_per_100g + 2.5) + 0.0251 * p_cacl2_mg_p_per_l + 2.0
         return PhosphateIndex(max(0.0, value))
-    if crop_group is CropPhosphateCode.MAIS:
+    if crop_group is CropPhosphorusCode.MAIS:
         return PhosphateIndex(p_cacl2_mg_p_per_l + 0.05 * (p_al_mg_p2o5_per_100g / p_cacl2_mg_p_per_l))
-    if crop_group is CropPhosphateCode.ARABLE:
+    if crop_group is CropPhosphorusCode.ARABLE:
         return PhosphateIndex(p_water_mg_p2o5_per_l * 0.1)
     return PhosphateIndex(0.0)
 

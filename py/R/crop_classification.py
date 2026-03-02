@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from .data import crop_record, soil_record
 from .state_shared import matches_pattern
-from .types import AgriculturalSoilTypeCode, BrpCropCode, NutrientCode, SoilTypeNCode
+from .types import AgriculturalSoilTypeCode, BrpCropCode, NutrientCode, NutrientSoilGroupCode
 
 
 def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, nutrient: NutrientCode) -> str:
@@ -42,7 +42,7 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
             value = "natuur"
         if matches_pattern(crop_name, bkw):
             value = "bkw"
-        if matches_pattern(crop_name, r"witlof|peen") and soiltype_n is SoilTypeNCode.ZAND:
+        if matches_pattern(crop_name, r"witlof|peen") and soiltype_n is NutrientSoilGroupCode.ZAND:
             value = "class0"
         return "class4" if value is None else value
     if nutrient is NutrientCode.POTASSIUM:
@@ -53,7 +53,7 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
             value = "natuur"
         if matches_pattern(crop_name, bkw):
             value = "bkw"
-        if soiltype_n in {SoilTypeNCode.ZAND, SoilTypeNCode.VEEN}:
+        if soiltype_n in {NutrientSoilGroupCode.ZAND, NutrientSoilGroupCode.VEEN}:
             if matches_pattern(
                 crop_name,
                 r"broccoli|cichorei|^sla|aardappelen, consumptie|bieten, suiker|rode bieten|klaver|wikke|luzerne|uien|spinazie|spruit|wortel|peen|prei|augurk|knols|schorse|aardbei|vlas|karwij|kool",
@@ -83,7 +83,7 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
                 r"raapzaad|blauwmaan|asperges|tagetes|granen|hennep|haver|sorghum|triticale|spelt|graszoden|tarwe|rogge|grasza|gerst|mais|corncob|snijmai|zaad",
             ):
                 value = "class3"
-        if soiltype_n is SoilTypeNCode.KLEI:
+        if soiltype_n is NutrientSoilGroupCode.KLEI:
             if matches_pattern(
                 crop_name, r"witte kool|rodekool|aardappelen, consumptie|^ui|uien|peen|prei|knolsel|augurk|schorsen|aardbei"
             ):

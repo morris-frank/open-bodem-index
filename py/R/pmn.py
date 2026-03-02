@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from .data import crop_record, soil_record
 from .state_shared import evaluate_logistic
-from .types import AgriculturalSoilTypeCode, BrpCropCode, CropCategoryCode, GenericScore, PotentiallyMineralizableNitrogenMgPerKg, SoilTypeNCode
+from .types import AgriculturalSoilTypeCode, BrpCropCode, CropCategoryCode, GenericScore, NutrientSoilGroupCode, PotentiallyMineralizableNitrogenMgPerKg
 
 
 def calc_pmn(
@@ -14,15 +14,15 @@ def calc_pmn(
     crop_category = crop_record(crop_code).category
     soiltype_n = soil_record(soil_code).soiltype_n
     cf = 1.0
-    if crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is SoilTypeNCode.KLEI:
+    if crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is NutrientSoilGroupCode.KLEI:
         cf = 137.0 / 120.0
-    elif crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is SoilTypeNCode.VEEN:
+    elif crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is NutrientSoilGroupCode.VEEN:
         cf = 1.0
-    elif crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is SoilTypeNCode.ZAND:
+    elif crop_category in {CropCategoryCode.MAIS, CropCategoryCode.GRASLAND} and soiltype_n is NutrientSoilGroupCode.ZAND:
         cf = 84.0 / 89.0
-    elif crop_category is CropCategoryCode.AKKERBOUW and soiltype_n is SoilTypeNCode.ZAND:
+    elif crop_category is CropCategoryCode.AKKERBOUW and soiltype_n is NutrientSoilGroupCode.ZAND:
         cf = 37.0 / 45.0
-    elif crop_category is CropCategoryCode.AKKERBOUW and soiltype_n is SoilTypeNCode.KLEI:
+    elif crop_category is CropCategoryCode.AKKERBOUW and soiltype_n is NutrientSoilGroupCode.KLEI:
         cf = 22.0 / 42.0
     return min(potentially_mineralizable_n_mg_per_kg * cf, 500.0)
 
