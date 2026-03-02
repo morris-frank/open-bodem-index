@@ -8,10 +8,13 @@ from .types import (
     AgriculturalSoilTypeCode,
     BrpCropCode,
     ClayPct,
+    CropWaterstressCode,
     GenericScore,
     GroundwaterDepthCm,
     RelativeSeasonLength,
+    SeasonDervingCode,
     SiltPct,
+    SoilTypeMCode,
     WorkingDepthCm,
 )
 
@@ -35,15 +38,15 @@ def calc_workability(
     crop = crop_record(crop_code)
     soil = soil_record(soil_code)
     season = load_season_obic()[(crop.season, soil.soiltype_m)]
-    if soil.soiltype_m == "zand" and silt_pct < 10.0:
+    if soil.soiltype_m is SoilTypeMCode.ZAND and silt_pct < 10.0:
         gws_sub_workingdepth, spring_depth = 45.0, 35.0
-    elif soil.soiltype_m == "zand" and silt_pct < 20.0:
+    elif soil.soiltype_m is SoilTypeMCode.ZAND and silt_pct < 20.0:
         gws_sub_workingdepth, spring_depth = 55.0, 30.0
-    elif soil.soiltype_m == "zand":
+    elif soil.soiltype_m is SoilTypeMCode.ZAND:
         gws_sub_workingdepth, spring_depth = 60.0, 30.0
-    elif soil.soiltype_m == "loess":
+    elif soil.soiltype_m is SoilTypeMCode.LOESS:
         gws_sub_workingdepth, spring_depth = 65.0, 12.0
-    elif soil.soiltype_m == "veen":
+    elif soil.soiltype_m is SoilTypeMCode.VEEN:
         gws_sub_workingdepth, spring_depth = 55.0, 22.0
     elif clay_pct < 17.0:
         gws_sub_workingdepth, spring_depth = 85.0, 12.0
@@ -53,7 +56,13 @@ def calc_workability(
         gws_sub_workingdepth, spring_depth = 65.0, 15.0
     else:
         gws_sub_workingdepth, spring_depth = 45.0, 15.0
-    if crop.waterstress in {"boomteelt", "overig boomteelt", "groot fruit", "grasland zonder herinzaai", "grasland met herinzaai"}:
+    if crop.waterstress in {
+        CropWaterstressCode.BOOMTEELT,
+        CropWaterstressCode.OVERIG_BOOMTEELT,
+        CropWaterstressCode.GROOT_FRUIT,
+        CropWaterstressCode.GRASLAND_ZONDER_HERINZAAI,
+        CropWaterstressCode.GRASLAND_MET_HERINZAAI,
+    }:
         spring_depth = 0.0
     rdh_spring = gws_sub_workingdepth + spring_depth
     rdh_fall = gws_sub_workingdepth
@@ -74,24 +83,34 @@ def calc_workability(
     rsl = (season.total_days - late_deficit - early_deficit) / season.total_days
     if not calcyieldloss:
         return max(0.0, rsl)
-    if season.derving == "zaai groenten":
+    if season.derving is SeasonDervingCode.ZAAI_GROENTEN:
         yl = 538.0 * rsl**2 - 1144.0 * rsl + 606.0
-    elif season.derving == "zomergranen":
+    elif season.derving is SeasonDervingCode.ZOMERGRANEN:
         yl = 232.0 * rsl**2 - 475.0 * rsl + 243.0
-    elif season.derving == "plant groenten":
+    elif season.derving is SeasonDervingCode.PLANT_GROENTEN:
         yl = 392.0 * rsl**2 - 785.0 * rsl + 393.0
-    elif season.derving == "wintergranen":
+    elif season.derving is SeasonDervingCode.WINTERGRANEN:
         yl = (232.0 * rsl**2 - 475.0 * rsl + 243.0) * 0.85 / 2.0
-    elif season.derving == "boomteelt":
+    elif season.derving is SeasonDervingCode.BOOMTEELT:
         yl = (538.0 * rsl**2 - 1144.0 * rsl + 606.0) / 2.0
-    elif season.derving == "grasland":
+    elif season.derving is SeasonDervingCode.GRASLAND:
         x = (0.0, 0.08, 0.22, 0.43, 0.55, 0.6, 0.8, 0.9, 1.0)
-        y = (100.0, 72.0 if soil.soiltype_m != "veen" else 59.0, 68.0 if soil.soiltype_m != "veen" else 54.0, 51.0 if soil.soiltype_m != "veen" else 41.0, 43.0 if soil.soiltype_m != "veen" else 38.0, 41.0 if soil.soiltype_m != "veen" else 36.0, 29.0 if soil.soiltype_m != "veen" else 28.0, 25.0, 23.0)
+        y = (
+            100.0,
+            72.0 if soil.soiltype_m is not SoilTypeMCode.VEEN else 59.0,
+            68.0 if soil.soiltype_m is not SoilTypeMCode.VEEN else 54.0,
+            51.0 if soil.soiltype_m is not SoilTypeMCode.VEEN else 41.0,
+            43.0 if soil.soiltype_m is not SoilTypeMCode.VEEN else 38.0,
+            41.0 if soil.soiltype_m is not SoilTypeMCode.VEEN else 36.0,
+            29.0 if soil.soiltype_m is not SoilTypeMCode.VEEN else 28.0,
+            25.0,
+            23.0,
+        )
         yl = interp_clamped(rsl, x, y)
     else:
         yl = 100.0 * rsl**2 - 200.0 * rsl + 100.0
     yield_fraction = max(0.0, 1.0 - 0.01 * yl)
-    if season.derving == "grasland":
+    if season.derving is SeasonDervingCode.GRASLAND:
         return evaluate_logistic(yield_fraction, 16.0, 0.5, 0.5)
     return yield_fraction
 

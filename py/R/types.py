@@ -98,23 +98,97 @@ WaterStressPct = NewType("WaterStressPct", float)
 """Yield depression attributed to water stress (%)."""
 BrpCropCode = NewType("BrpCropCode", int)
 """Dutch BRP crop or land-use code used in `crops.obic`."""
-AgriculturalSoilTypeCode = NewType("AgriculturalSoilTypeCode", str)
-"""OBIC agricultural soil type code used in `soils.obic`."""
-SoilTypeNCode = NewType("SoilTypeNCode", str)
-"""Soil texture grouping used by nutrient formulas, such as `zand` or `klei`."""
-SoilTypeMCode = NewType("SoilTypeMCode", str)
-"""Soil grouping used by workability tables, such as `zand`, `klei`, `veen`, or `loess`."""
 CompactionRiskText = NewType("CompactionRiskText", str)
 """Standardized textual subsoil compaction risk class."""
 
 
-class CropGroup(StrEnum):
-    """Generic crop group. Sugar beet uses `ARABLE`."""
+class AgriculturalSoilTypeCode(StrEnum):
+    """OBIC agricultural soil type code used in `soils.obic`."""
+
+    DUINZAND = "duinzand"
+    DEKZAND = "dekzand"
+    ZEEKLEI = "zeeklei"
+    RIVIERKLEI = "rivierklei"
+    MAASKLEI = "maasklei"
+    DALGROND = "dalgrond"
+    MOERIGE_KLEI = "moerige_klei"
+    VEEN = "veen"
+    LOESS = "loess"
+
+
+class SoilTypeNCode(StrEnum):
+    """Soil texture grouping used by nutrient formulas."""
+
+    ZAND = "zand"
+    KLEI = "klei"
+    VEEN = "veen"
+
+
+class SoilTypeMCode(StrEnum):
+    """Soil grouping used by workability tables."""
+
+    ZAND = "zand"
+    KLEI = "klei"
+    VEEN = "veen"
+    LOESS = "loess"
+
+
+class CropNCode(StrEnum):
+    """Crop nitrogen grouping from `crops.obic`."""
+
+    AKKERBOUW = "akkerbouw"
+    GRAS = "gras"
+
+
+class CropCategoryCode(StrEnum):
+    """Crop category from `crops.obic`."""
+
+    AKKERBOUW = "akkerbouw"
+    GRASLAND = "grasland"
+    MAIS = "mais"
+    NATUUR = "natuur"
+
+
+class CropWaterstressCode(StrEnum):
+    """Crop water-stress grouping from `crops.obic`."""
+
+    AARDAPPEL = "aardappel"
+    BLADGROENTEN = "bladgroenten"
+    BLOEMBOLLEN = "bloembollen"
+    BOOMTEELT = "boomteelt"
+    GRANEN = "granen"
+    GRASLAND_MET_HERINZAAI = "grasland met herinzaai"
+    GRASLAND_ZONDER_HERINZAAI = "grasland zonder herinzaai"
+    GROOT_FRUIT = "groot fruit"
+    KLEIN_FRUIT = "klein fruit"
+    NATUUR = "natuur"
+    OVERIG = "overig"
+    OVERIG_BOOMTEELT = "overig boomteelt"
+    SNIJMAIS = "snijmais"
+    SUIKERBIET = "suikerbiet"
+    WINTERGROENTEN = "wintergroenten"
+    ZOMERGROENTEN = "zomergroenten"
+
+
+class CropPhosphateCode(StrEnum):
+    """Crop phosphorus grouping from `crops.obic`."""
 
     ARABLE = "arable"
-    GRASS = "grass"
-    MAIZE = "maize"
+    GRAS = "gras"
+    MAIS = "mais"
     NATURE = "nature"
+
+
+class SeasonDervingCode(StrEnum):
+    """Yield-loss grouping from `season.obic`."""
+
+    BOOMTEELT = "boomteelt"
+    GRASLAND = "grasland"
+    OVERIG = "overig"
+    PLANT_GROENTEN = "plant groenten"
+    WINTERGRANEN = "wintergranen"
+    ZAAI_GROENTEN = "zaai groenten"
+    ZOMERGRANEN = "zomergranen"
 
 
 class WaterRetentionKind(StrEnum):

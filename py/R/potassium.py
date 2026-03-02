@@ -9,6 +9,7 @@ from .types import (
     BrpCropCode,
     CationExchangeCapacityMmolcPerKg,
     ClayPct,
+    CropCategoryCode,
     GenericScore,
     OrganicMatterPct,
     PhCaCl2,
@@ -35,8 +36,8 @@ def calc_potassium_availability(
     assert 0.0 <= clay_pct <= 100.0
     crop = crop_record(crop_code)
     soil = soil_record(soil_code)
-    soil_name = str(soil_code)
-    if crop.category == "grasland":
+    soil_name = soil.code.value
+    if crop.category is CropCategoryCode.GRASLAND:
         capped_cec = min(cec_mmolc_per_kg, 400.0)
         return 4.0 - exp(
             -0.08551 * potassium_cacl2_mg_per_kg
@@ -45,9 +46,9 @@ def calc_potassium_availability(
             + 0.1275 * log(capped_cec)
             + 0.010836 * potassium_cacl2_mg_per_kg * log(capped_cec)
         )
-    if crop.category == "mais":
+    if crop.category is CropCategoryCode.MAIS:
         return (1.0 - (120.0 - potassium_cacl2_mg_per_kg) / 120.0) * 2.5
-    if crop.category == "natuur":
+    if crop.category is CropCategoryCode.NATUUR:
         return 0.0
     if matches_pattern(soil_name, r"duin|rivier|maas|klei"):
         b = 1.513 if clay_pct <= 11.0 else 0.60226 + 1.27576 / (1.0 + 0.09891 * clay_pct)
@@ -90,10 +91,10 @@ def ind_potassium(
     assert 0.0 <= potassium_index <= 2000.0
     assert 0.0 <= organic_matter_pct <= 100.0
     crop = crop_record(crop_code)
-    soil_name = str(soil_code)
-    if crop.category in {"grasland", "mais"}:
+    soil_name = AgriculturalSoilTypeCode(soil_code).value
+    if crop.category in {CropCategoryCode.GRASLAND, CropCategoryCode.MAIS}:
         return GenericScore(evaluate_logistic(potassium_index, 8.0, 2.5, 8.0))
-    if crop.category == "natuur":
+    if crop.category is CropCategoryCode.NATUUR:
         return GenericScore(1.0)
     if matches_pattern(soil_name, r"zand|dal|veen"):
         return GenericScore(evaluate_logistic(potassium_index, 0.3, 9.0, 1.1))

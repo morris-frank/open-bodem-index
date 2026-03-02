@@ -3,7 +3,7 @@ from __future__ import annotations
 from math import log
 
 from .data import crop_record
-from .types import BrpCropCode, ClayPct, GenericScore, SiltPct
+from .types import BrpCropCode, ClayPct, CropNCode, GenericScore, SiltPct
 
 
 def calc_winderodibility(crop_code: BrpCropCode, clay_pct: ClayPct, silt_pct: SiltPct) -> float:
@@ -12,7 +12,7 @@ def calc_winderodibility(crop_code: BrpCropCode, clay_pct: ClayPct, silt_pct: Si
     crop_n = crop_record(crop_code).crop_n
     loam = max(3.0, clay_pct + silt_pct)
     value = -0.286 * log(loam) + 1.3264
-    if crop_n != "akkerbouw":
+    if crop_n is not CropNCode.AKKERBOUW:
         return 0.0
     return max(0.0, min(1.0, value))
 

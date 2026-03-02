@@ -2,13 +2,14 @@ from __future__ import annotations
 
 from .data import crop_record, soil_record
 from .state_shared import matches_pattern
-from .types import AgriculturalSoilTypeCode, BrpCropCode, NutrientCode
+from .types import AgriculturalSoilTypeCode, BrpCropCode, NutrientCode, SoilTypeNCode
 
 
 def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, nutrient: NutrientCode) -> str:
     crop_name = crop_record(crop_code).name.lower()
-    soil_name = str(soil_code)
-    soiltype_n = soil_record(soil_code).soiltype_n
+    soil = soil_record(soil_code)
+    soil_code = soil.code
+    soiltype_n = soil.soiltype_n
     assert isinstance(nutrient, NutrientCode)
     nat = r"bos|rand|griend|natuur|houtwal|onbeteeld|onbekend|struweel|oever|riet|rietzoom|wandel|wilg|brandn|cultuur|poel|bomenrij"
     bkw = r"bomen|peren|bloem|rozen|facelia|hop|lupine|kers|bramen|heesters|elzen|pruimen|zonne|conifer|kruid|vaste|heg|boom|wijn|bloemkwek|heesters|^appelen|buxus|bes"
@@ -41,7 +42,7 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
             value = "natuur"
         if matches_pattern(crop_name, bkw):
             value = "bkw"
-        if matches_pattern(crop_name, r"witlof|peen") and matches_pattern(str(soiltype_n), r"zand|dalgrond"):
+        if matches_pattern(crop_name, r"witlof|peen") and soiltype_n is SoilTypeNCode.ZAND:
             value = "class0"
         return "class4" if value is None else value
     if nutrient is NutrientCode.POTASSIUM:
@@ -52,7 +53,7 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
             value = "natuur"
         if matches_pattern(crop_name, bkw):
             value = "bkw"
-        if matches_pattern(str(soiltype_n), r"zand|dekzand|dalgrond|veen"):
+        if soiltype_n in {SoilTypeNCode.ZAND, SoilTypeNCode.VEEN}:
             if matches_pattern(
                 crop_name,
                 r"broccoli|cichorei|^sla|aardappelen, consumptie|bieten, suiker|rode bieten|klaver|wikke|luzerne|uien|spinazie|spruit|wortel|peen|prei|augurk|knols|schorse|aardbei|vlas|karwij|kool",
@@ -67,7 +68,7 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
                 r"raapzaad|asperges|tagetes|granen|hennep|haver|sorghum|triticale|spelt|graszoden|tarwe|rogge|grasza|gerst|mais|corncob|snijmai|bonen|boon|erwt",
             ):
                 value = "class4"
-        if soil_name == "loess":
+        if soil_code is AgriculturalSoilTypeCode.LOESS:
             if matches_pattern(
                 crop_name,
                 r"broccoli|bol|cichorei|^sla|bieten, voeder|aardappelen, consumptie|bieten, suiker|rode bieten|klaver|wikke|luzerne|uien|spinazie|spruit|wortel|peen|prei|augurk|knols|schorse|aardbei|vlas|karwij|kool",
@@ -82,7 +83,7 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
                 r"raapzaad|blauwmaan|asperges|tagetes|granen|hennep|haver|sorghum|triticale|spelt|graszoden|tarwe|rogge|grasza|gerst|mais|corncob|snijmai|zaad",
             ):
                 value = "class3"
-        if matches_pattern(str(soiltype_n), r"klei"):
+        if soiltype_n is SoilTypeNCode.KLEI:
             if matches_pattern(
                 crop_name, r"witte kool|rodekool|aardappelen, consumptie|^ui|uien|peen|prei|knolsel|augurk|schorsen|aardbei"
             ):

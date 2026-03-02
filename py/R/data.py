@@ -6,6 +6,7 @@ from functools import cache
 from pathlib import Path
 
 from .types import AgriculturalSoilTypeCode, BrpCropCode, MonthNumber, SoilTypeMCode, SoilTypeNCode
+from .types import CropCategoryCode, CropNCode, CropPhosphateCode, CropWaterstressCode, SeasonDervingCode
 
 
 @dataclass(frozen=True)
@@ -51,7 +52,7 @@ class SeasonRecord:
     req_days_pre_glg: int
     req_days_post_glg: int
     total_days: int
-    derving: str
+    derving: SeasonDervingCode
     soiltype_m: SoilTypeMCode
 
 
@@ -59,16 +60,16 @@ class SeasonRecord:
 class CropRecord:
     code: BrpCropCode
     name: str
-    waterstress: str
+    waterstress: CropWaterstressCode
     intensity: str
     eos: float
     eos_residue: float
-    category: str
+    category: CropCategoryCode
     rotation: str
     crumbleability_group: int
-    phosphate_group: str
+    phosphate_group: CropPhosphateCode
     sealing_group: str
-    crop_n: str
+    crop_n: CropNCode
     crop_k: str
     measure: str
     season: str
@@ -100,16 +101,16 @@ def load_crops_obic() -> dict[BrpCropCode, CropRecord]:
             records[code] = CropRecord(
                 code=code,
                 name=row["crop_name"],
-                waterstress=row["crop_waterstress"],
+                waterstress=CropWaterstressCode(row["crop_waterstress"]),
                 intensity=row["crop_intensity"],
                 eos=_as_float(row["crop_eos"]),
                 eos_residue=_as_float(row["crop_eos_residue"]),
-                category=row["crop_category"],
+                category=CropCategoryCode(row["crop_category"]),
                 rotation=row["crop_rotation"],
                 crumbleability_group=_as_int(row["crop_crumbleability"]),
-                phosphate_group=row["crop_phosphate"],
+                phosphate_group=CropPhosphateCode(row["crop_phosphate"]),
                 sealing_group=row["crop_sealing"],
-                crop_n=row["crop_n"],
+                crop_n=CropNCode(row["crop_n"]),
                 crop_k=row["crop_k"],
                 measure=row["crop_measure"],
                 season=row["crop_season"],
@@ -204,7 +205,7 @@ def load_season_obic() -> dict[tuple[str, SoilTypeMCode], SeasonRecord]:
                 req_days_pre_glg=_as_int(row["req_days_pre_glg"]),
                 req_days_post_glg=_as_int(row["req_days_post_glg"]),
                 total_days=_as_int(row["total_days"]),
-                derving=row["derving"],
+                derving=SeasonDervingCode(row["derving"]),
                 soiltype_m=soiltype_m,
             )
     return records
@@ -217,6 +218,7 @@ def crop_record(crop_code: BrpCropCode) -> CropRecord:
 
 
 def soil_record(soil_code: AgriculturalSoilTypeCode) -> SoilRecord:
+    soil_code = AgriculturalSoilTypeCode(soil_code)
     records = load_soils_obic()
     assert soil_code in records, "Unknown OBIC agricultural soil type code."
     return records[soil_code]

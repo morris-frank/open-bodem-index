@@ -3,7 +3,7 @@ from __future__ import annotations
 from math import log
 
 from .data import crop_record
-from .types import BrpCropCode, CompostFrequencyYears, OrganicMatterPct, PAlMgP2O5Per100G, PWaterMgP2O5PerL
+from .types import BrpCropCode, CompostFrequencyYears, CropNCode, OrganicMatterPct, PAlMgP2O5Per100G, PWaterMgP2O5PerL
 
 
 def calc_sombalance(
@@ -34,7 +34,7 @@ def calc_sombalance(
             * 0.57
         )
     crop_input = max(0.0, crop.eos) + max(0.0, crop.eos_residue)
-    if crop.crop_n == "gras":
+    if crop.crop_n is CropNCode.GRAS:
         slurry_ratio = 50.0 / 1.5
         if p_al_mg_p2o5_per_100g <= 16.0:
             manure_dose = 120.0 * slurry_ratio
@@ -54,7 +54,7 @@ def calc_sombalance(
             manure_dose = 0.85 * 60.0 * slurry_ratio
         else:
             manure_dose = 0.85 * 50.0 * slurry_ratio
-    compost = 0.0 if crop.crop_n != "akkerbouw" or compost_frequency_years == 0 else 15.0 * 218.0 / compost_frequency_years
+    compost = 0.0 if crop.crop_n is not CropNCode.AKKERBOUW or compost_frequency_years == 0 else 15.0 * 218.0 / compost_frequency_years
     catchcrop = 850.0 if green_manure else 0.0
     if "mais" in crop_name or "aardappel" in crop_name:
         catchcrop = 850.0

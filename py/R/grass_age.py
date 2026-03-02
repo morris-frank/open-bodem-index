@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 from .data import crop_record
-from .types import BrpCropCode
+from .types import BrpCropCode, CropCategoryCode
 
 
 def calc_grass_age(field_ids: list[int | str], crop_codes: list[BrpCropCode]) -> list[int]:
     assert len(field_ids) == len(crop_codes) and len(field_ids) > 0
-    categories = [crop_record(code).category for code in crop_codes]
-    grass_flags = [1 if category == "grasland" else 0 for category in categories]
+    grass_flags = [1 if crop_record(code).category is CropCategoryCode.GRASLAND else 0 for code in crop_codes]
     values = [0] * len(field_ids)
     start = 0
     while start < len(field_ids):
