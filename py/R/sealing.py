@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .shared import ClayPct, OrganicMatterPct, interp_clamped, raise_not_implemented
+from .shared import BrpCropCode, ClayPct, OrganicMatterPct, crop_record, evaluate_logistic, interp_clamped
 
 
 def calc_sealing_risk(organic_matter_pct: OrganicMatterPct, clay_pct: ClayPct) -> float:
@@ -14,8 +14,11 @@ def calc_sealing_risk(organic_matter_pct: OrganicMatterPct, clay_pct: ClayPct) -
     return min(10.0, base_value + om_correction * organic_matter_pct)
 
 
-def ind_sealing(*_: object, **__: object) -> float:
-    raise_not_implemented("Skipped for now: depends on crop lookup.")
+def ind_sealing(sealing_risk: float, crop_code: BrpCropCode) -> float:
+    assert 0.0 <= sealing_risk <= 50.0
+    if crop_record(crop_code).sealing_group == "gras":
+        return 1.0
+    return evaluate_logistic(sealing_risk, 0.71, 4.0, 0.94)
 
 
 __all__ = ["calc_sealing_risk", "ind_sealing"]

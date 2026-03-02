@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .shared import ClayPct, OrganicMatterPct, PhCaCl2, interp_clamped, raise_not_implemented
+from .shared import BrpCropCode, ClayPct, OrganicMatterPct, PhCaCl2, crop_record, interp_clamped, load_eval_crumbleability
 
 
 def calc_crumbleability(
@@ -22,8 +22,15 @@ def calc_crumbleability(
     return min(10.0, max(1.0, value))
 
 
-def ind_crumbleability(*_: object, **__: object) -> float:
-    raise_not_implemented("Skipped for now: depends on crop lookup.")
+def ind_crumbleability(crumbleability_index: float, crop_code: BrpCropCode) -> float:
+    assert 0.0 <= crumbleability_index <= 20.0
+    crop_group = crop_record(crop_code).crumbleability_group
+    window = load_eval_crumbleability()[crop_group]
+    if crumbleability_index >= window.lower:
+        value = 0.5 + 0.5 * (crumbleability_index - window.lower) / (window.upper - window.lower)
+    else:
+        value = 0.5 * crumbleability_index / window.lower
+    return max(0.0, min(1.0, value))
 
 
 __all__ = ["calc_crumbleability", "ind_crumbleability"]

@@ -1,7 +1,16 @@
 from __future__ import annotations
 
-from .shared import raise_not_implemented
+from .shared import BrpCropCode, MakkinkRecord, MonthNumber, crop_record, load_crops_makkink
 
 
-def calc_makkink(*_: object, **__: object) -> float:
-    raise_not_implemented("Skipped for now: depends on crop lookup tables.")
+def calc_makkink(crop_code: BrpCropCode) -> list[MakkinkRecord]:
+    crop = crop_record(crop_code)
+    profile = load_crops_makkink()[crop.makkink]
+    rows: list[MakkinkRecord] = []
+    for month in range(1, 13):
+        mcf = profile[month]
+        rows.append(MakkinkRecord(crop_makkink=crop.makkink, month=MonthNumber(month), year=1, mcf=mcf, crop_cover=1 if mcf > 0.36 else 0))
+    return rows
+
+
+__all__ = ["calc_makkink"]

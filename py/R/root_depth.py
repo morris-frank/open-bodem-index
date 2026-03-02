@@ -1,7 +1,15 @@
 from __future__ import annotations
 
-from .shared import raise_not_implemented
+from .shared import BrpCropCode, RootDepthM, crop_record
 
 
-def calc_root_depth(*_: object, **__: object) -> float:
-    raise_not_implemented("Skipped for now: depends on crop lookup tables.")
+def calc_root_depth(crop_code: BrpCropCode) -> RootDepthM:
+    category = crop_record(crop_code).category
+    if category in {"akkerbouw", "mais", "natuur"}:
+        return RootDepthM(0.25)
+    if category == "grasland":
+        return RootDepthM(0.1)
+    raise AssertionError("Unsupported crop category for root depth.")
+
+
+__all__ = ["calc_root_depth"]

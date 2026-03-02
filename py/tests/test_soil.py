@@ -8,104 +8,178 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from R.bulk_density import calc_bulk_density  # noqa: E402
 from R.cec import calc_aggregate_stability, calc_cec, ind_aggregate_stability, ind_cec  # noqa: E402
+from R.crop_classification import calc_cropclass  # noqa: E402
+from R.crop_rotation import calc_rotation_fraction  # noqa: E402
 from R.crumbleability import calc_crumbleability, ind_crumbleability  # noqa: E402
 from R.evaluate import cf_ind_importance, evaluate_logistic, evaluate_parabolic  # noqa: E402
+from R.grass_age import calc_grass_age  # noqa: E402
 from R.groundwater_recharge import calc_permeability, ind_gw_recharge, ind_permeability  # noqa: E402
+from R.magnesium import calc_magnesium_availability, ind_magnesium  # noqa: E402
+from R.makkink import calc_makkink  # noqa: E402
+from R.metals import calc_copper_availability, calc_zinc_availability, ind_copper, ind_zinc  # noqa: E402
 from R.nematode import ind_nematodes  # noqa: E402
+from R.nitrogen import calc_nlv, ind_nitrogen  # noqa: E402
 from R.organic_carbon import calc_organic_carbon  # noqa: E402
+from R.ph import calc_ph_delta, ind_ph  # noqa: E402
 from R.phosphate_availability import calc_phosphate_availability, ind_phosphate_availability  # noqa: E402
+from R.pmn import calc_pmn, ind_pmn  # noqa: E402
+from R.potassium import calc_potassium_availability, ind_potassium  # noqa: E402
+from R.precipitation_surplus import calc_psp, ind_psp  # noqa: E402
 from R.resistance import ind_resistance  # noqa: E402
-from R.sealing import calc_sealing_risk  # noqa: E402
+from R.root_depth import calc_root_depth  # noqa: E402
+from R.sealing import calc_sealing_risk, ind_sealing  # noqa: E402
+from R.sombalance import calc_sombalance  # noqa: E402
+from R.wateravailability import calc_waterstressindex, ind_waterstressindex  # noqa: E402
 from R.waterretention import calc_waterretention, ind_waterretention, pF_curve, ptf_wosten_2001  # noqa: E402
+from R.winderodibility import calc_winderodibility, ind_winderodibility  # noqa: E402
+from R.workability import calc_workability, ind_workability  # noqa: E402
 
 
 class SoilFunctionTests(unittest.TestCase):
+    def assertSequenceAlmostEqual(self, left: list[float], right: list[float], places: int = 7) -> None:
+        self.assertEqual(len(left), len(right))
+        for actual, expected in zip(left, right):
+            self.assertAlmostEqual(actual, expected, places=places)
+
     def test_evaluate_helpers(self) -> None:
         self.assertAlmostEqual(evaluate_logistic(5.0, 2.0, 3.0, 2.6), 0.9930435673, places=7)
         self.assertAlmostEqual(evaluate_parabolic(5.0, 8.0), 0.859375, places=7)
         self.assertAlmostEqual(cf_ind_importance(0.5), 1.4285714286, places=7)
 
-    def test_cec_functions(self) -> None:
+    def test_core_soil_functions(self) -> None:
         self.assertEqual(calc_cec(85.0), 85.0)
-        self.assertEqual(ind_cec(85.0), 0.85)
-
-    def test_aggregate_stability_functions(self) -> None:
-        distance = calc_aggregate_stability(
-            is_sandy_soil=True,
-            organic_matter_pct=5.0,
-            potassium_occupancy_pct=5.0,
-            calcium_occupancy_pct=35.0,
-            magnesium_occupancy_pct=2.8,
-        )
+        self.assertAlmostEqual(ind_cec(85.0), 0.85, places=7)
+        distance = calc_aggregate_stability(True, 5.0, 5.0, 35.0, 2.8)
         self.assertAlmostEqual(distance, 0.3625942, places=6)
         self.assertAlmostEqual(ind_aggregate_stability(distance), 0.6374058, places=6)
-
-    def test_bulk_density(self) -> None:
         self.assertAlmostEqual(calc_bulk_density(organic_matter_pct=2.0, is_clay_like_soil=True), 1230.50744, places=4)
         self.assertAlmostEqual(calc_bulk_density(organic_matter_pct=6.5, clay_pct=28.0), 1059.5160969, places=4)
-
-    def test_organic_carbon(self) -> None:
-        self.assertAlmostEqual(
-            calc_organic_carbon(organic_matter_pct=5.0, bulk_density_kg_per_m3=1000.0, root_depth_m=0.3),
-            87000.0,
-            places=4,
-        )
-
-    def test_crumbleability(self) -> None:
-        self.assertAlmostEqual(calc_crumbleability(organic_matter_pct=5.0, clay_pct=10.0, ph_cacl2=6.0), 9.3, places=6)
-
-    def test_sealing_risk(self) -> None:
-        self.assertAlmostEqual(calc_sealing_risk(organic_matter_pct=5.0, clay_pct=20.0), 8.4375, places=6)
-
-    def test_resistance(self) -> None:
+        self.assertAlmostEqual(calc_organic_carbon(5.0, 1000.0, 0.3), 87000.0, places=4)
+        self.assertAlmostEqual(calc_crumbleability(5.0, 10.0, 6.0), 9.3, places=6)
+        self.assertAlmostEqual(ind_crumbleability(10.0, 2014), 1.0, places=6)
+        self.assertAlmostEqual(calc_sealing_risk(5.0, 20.0), 8.4375, places=6)
+        self.assertAlmostEqual(ind_sealing(8.6, 2014), 0.9609441, places=6)
         self.assertAlmostEqual(ind_resistance(2.0), 0.266294851, places=6)
+        self.assertAlmostEqual(calc_winderodibility(3732, 25.0, 15.0), 0.27, places=2)
+        self.assertAlmostEqual(ind_winderodibility(0.21), 0.79, places=6)
 
     def test_hydraulic_helpers(self) -> None:
         self.assertAlmostEqual(pF_curve(2.2, 0.01, 0.35, 0.3, 1.6), 0.3009997376, places=6)
         params = ptf_wosten_2001(clay_pct=25.0, loam_pct=40.0, organic_matter_pct=4.5)
         self.assertAlmostEqual(params.bulk_density_g_per_cm3, 1.2961713618, places=6)
         self.assertAlmostEqual(params.theta_s, 0.4866212218, places=6)
-
-    def test_waterretention(self) -> None:
-        self.assertAlmostEqual(
-            calc_waterretention(25.0, 60.0, 15.0, 6.0, output="plant available water"),
-            59.0008258024,
-            places=6,
-        )
+        self.assertAlmostEqual(calc_waterretention(25.0, 60.0, 15.0, 6.0, output="plant available water"), 59.0008258024, places=6)
         self.assertAlmostEqual(calc_waterretention(25.0, 60.0, 15.0, 6.0, output="Ksat"), 92.66, places=2)
         self.assertAlmostEqual(ind_waterretention(62.17101, output="plant available water"), 0.8085646985, places=6)
         self.assertAlmostEqual(ind_waterretention(7.9, output="Ksat"), 0.1760538474, places=6)
-
-    def test_permeability(self) -> None:
-        self.assertAlmostEqual(
-            calc_permeability(clay_pct=5.0, sand_pct=20.0, silt_pct=50.0, organic_matter_pct=3.0),
-            8023.31,
-            places=2,
-        )
+        self.assertAlmostEqual(calc_permeability(5.0, 20.0, 50.0, 3.0), 8023.31, places=2)
         self.assertAlmostEqual(ind_permeability(80.0), 0.8048572227, places=6)
 
-    def test_phosphate_availability(self) -> None:
-        self.assertAlmostEqual(
-            calc_phosphate_availability(crop_group="arable", p_water_mg_p2o5_per_l=24.0),
-            2.4,
-            places=6,
+    def test_crop_lookup_functions(self) -> None:
+        self.assertEqual(calc_root_depth(265), 0.1)
+        self.assertEqual(calc_root_depth(1079), 0.25)
+        self.assertEqual(calc_cropclass(235, "dekzand", "P"), "class3")
+        self.assertEqual(
+            [calc_cropclass(code, "dekzand", "K") for code in [2789, 2951, 256, 236, 2715, 3732, 2713, 257, 383, 814]],
+            ["class1", "class1", "class1", "class4", "class1", "class2", "class2", "class3", "class4", "class4"],
         )
+        self.assertEqual(calc_grass_age([1, 1, 1, 1, "A"], [265, 265, 1079, 1079, 1079]), [2, 1, 0, 0, 0])
+        self.assertEqual(calc_rotation_fraction([1, 1, 1, 1, "A"], [265, 265, 1079, 1079, 1079], "grass"), [0.5, 0.5, 0.5, 0.5, 0.0])
+        makkink = calc_makkink(265)
+        self.assertEqual(len(makkink), 12)
+        self.assertEqual(makkink[0].crop_makkink, "grasland")
+        self.assertEqual(makkink[0].month, 1)
+        self.assertAlmostEqual(makkink[0].mcf, 0.8, places=6)
+
+    def test_phosphate_and_ph(self) -> None:
+        self.assertAlmostEqual(calc_phosphate_availability(3732, p_water_mg_p2o5_per_l=24.0), 2.4, places=6)
         self.assertAlmostEqual(
-            calc_phosphate_availability(
-                crop_group="maize",
-                p_al_mg_p2o5_per_100g=20.0,
-                p_cacl2_mg_p_per_l=3.0,
-            ),
+            calc_phosphate_availability(259, p_al_mg_p2o5_per_100g=20.0, p_cacl2_mg_p_per_l=3.0),
             3.3333333333,
             places=6,
         )
-        self.assertAlmostEqual(ind_phosphate_availability(2.0), 0.380413642, places=6)
+        self.assertAlmostEqual(
+            calc_phosphate_availability(265, p_al_mg_p2o5_per_100g=20.0, p_cacl2_mg_p_per_l=3.0),
+            4.5713471199,
+            places=6,
+        )
+        self.assertAlmostEqual(ind_phosphate_availability(2.0), 0.3804136420, places=6)
+        self.assertAlmostEqual(calc_ph_delta(265, "rivierklei", 5.0, 20.0, 6.0, 0.0, 0.3, 0.2, 0.0, 0.1, 0.4), 0.3, places=6)
+        self.assertAlmostEqual(ind_ph(0.2), 0.9550805632, places=6)
+
+    def test_precipitation_surplus(self) -> None:
+        self.assertSequenceAlmostEqual(
+            [calc_psp(code, green) for code, green in zip([233, 256, 266, 259, 2014], [False, False, False, False, False])],
+            [417.695, 413.397, 209.475, 375.464, 430.452],
+            places=3,
+        )
+        self.assertSequenceAlmostEqual(
+            [calc_psp(code, green) for code, green in zip([233, 256, 266, 259, 2014], [True, True, True, True, True])],
+            [400.749, 374.510, 209.475, 336.577, 391.565],
+            places=3,
+        )
+        self.assertAlmostEqual(calc_psp(2014, True, 9, 3), 384.844, places=3)
+        self.assertAlmostEqual(calc_psp(6794, True, 8, 4), 573.156, places=3)
+        self.assertSequenceAlmostEqual(
+            [ind_psp(value, 233) for value in [100, 200, 300, 350, 400]],
+            [0.01831531, 0.13497224, 0.75785828, 0.96893680, 0.99731747],
+            places=6,
+        )
+
+    def test_potassium_magnesium_metals(self) -> None:
+        self.assertAlmostEqual(calc_potassium_availability(3732, "dekzand", 7.9, 1.7, 5.6, 122, 1.6, 95), 10.13, places=1)
+        self.assertAlmostEqual(ind_potassium(10.13, 3732, "dekzand", 7.9), 0.61, places=2)
+        self.assertAlmostEqual(calc_magnesium_availability(265, "zeeklei", 4.2, 26.0, 7.04, 191, 2.9, 146, 107), 77.49, places=2)
+        self.assertAlmostEqual(ind_magnesium(80.0, 265, "zeeklei"), 0.6791786992, places=6)
+        self.assertSequenceAlmostEqual(
+            [calc_copper_availability(3732, 4.0, 15.0, 85.0, 1300.0, value) for value in [1.0, 34.1666667, 67.3333333, 100.5, 133.6666667, 166.8333333, 200.0]],
+            [1.97, 6.34, 7.93, 9.06, 9.96, 10.71, 11.38],
+            places=2,
+        )
+        self.assertAlmostEqual(calc_zinc_availability(3732, "zeeklei", 4.5, 100.0), 8.04, places=2)
+        self.assertAlmostEqual(ind_copper(1.97, 265), 0.17, places=2)
+        self.assertAlmostEqual(ind_zinc(29.97), 0.50957991, places=6)
+
+    def test_nitrogen_pmn_and_som(self) -> None:
+        self.assertAlmostEqual(calc_nlv(265, "rivierklei", 5000, 4.0, 86000.0, 1300.0, 2.0), 204.22254, places=4)
+        self.assertSequenceAlmostEqual(
+            [ind_nitrogen(value, 265) for value in [-30, 20, 70, 120, 170, 220]],
+            [0.0, 0.2653061, 0.75, 0.9795918, 1.0, 1.0],
+            places=6,
+        )
+        self.assertAlmostEqual(calc_pmn(265, "rivierklei", 65.0), 74.21, places=2)
+        self.assertAlmostEqual(ind_pmn(65.0), 0.9998971701, places=6)
+        self.assertAlmostEqual(calc_sombalance(3732, 7.92, 63.0, 65.0, 3.0, True), 1117.0, places=0)
+
+    def test_workability_and_waterstress_indicator(self) -> None:
+        self.assertSequenceAlmostEqual(
+            [
+                calc_workability(*values)
+                for values in [
+                    (15.6, 16.7, 233, "zeeklei", 173, 21, 400),
+                    (13.6, 30.5, 234, "zeeklei", 139, 18, 400),
+                    (4.3, 11.8, 236, "dekzand", 106, 62, 400),
+                    (22.6, 36.6, 256, "zeeklei", 144, 70, 400),
+                    (1.9, 9.2, 259, "dekzand", 115, 49, 400),
+                    (2.9, 8.6, 265, "dekzand", 113, 81, 400),
+                    (3.1, 10.6, 265, "veen", 42, 9, 400),
+                    (4.3, 11.8, 317, "dekzand", 106, 62, 400),
+                    (15.6, 16.7, 2014, "zeeklei", 173, 21, 400),
+                    (1.9, 9.2, 259, "maasklei", 115, 49, 400),
+                ]
+            ],
+            [0.57, 0.45, 0.54, 0.84, 0.80, 1.0, 0.0, 0.76, 0.66, 0.66],
+            places=2,
+        )
+        self.assertAlmostEqual(ind_workability(0.75, 256), 0.5, places=6)
+        self.assertAlmostEqual(ind_waterstressindex(5.0), 0.9674567564, places=6)
+        self.assertAlmostEqual(ind_waterstressindex(9.0), 0.9182277594, places=6)
 
     def test_skipped_modules_raise_short_errors(self) -> None:
-        with self.assertRaisesRegex(NotImplementedError, "crop lookup"):
-            ind_crumbleability(10.0, 256)
         with self.assertRaisesRegex(NotImplementedError, "groundwater classes"):
             ind_gw_recharge()
+        with self.assertRaisesRegex(NotImplementedError, "HELP and groundwater codes"):
+            calc_waterstressindex()
         with self.assertRaisesRegex(NotImplementedError, "hard to come by"):
             ind_nematodes()
 

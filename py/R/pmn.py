@@ -1,11 +1,33 @@
 from __future__ import annotations
 
-from .shared import raise_not_implemented
+from .shared import AgriculturalSoilTypeCode, BrpCropCode, GenericScore, PotentiallyMineralizableNitrogenMgPerKg, crop_record, evaluate_logistic, soil_record
 
 
-def calc_pmn(*_: object, **__: object) -> float:
-    raise_not_implemented("Skipped for now: PMN assay input is hard to come by.")
+def calc_pmn(
+    crop_code: BrpCropCode,
+    soil_code: AgriculturalSoilTypeCode,
+    potentially_mineralizable_n_mg_per_kg: PotentiallyMineralizableNitrogenMgPerKg,
+) -> float:
+    assert 0.0 <= potentially_mineralizable_n_mg_per_kg <= 1000.0
+    crop_category = crop_record(crop_code).category
+    soiltype_n = soil_record(soil_code).soiltype_n
+    cf = 1.0
+    if crop_category in {"mais", "grasland"} and soiltype_n == "klei":
+        cf = 137.0 / 120.0
+    elif crop_category in {"mais", "grasland"} and soiltype_n == "veen":
+        cf = 1.0
+    elif crop_category in {"mais", "grasland"} and soiltype_n == "zand":
+        cf = 84.0 / 89.0
+    elif crop_category == "akkerbouw" and soiltype_n == "zand":
+        cf = 37.0 / 45.0
+    elif crop_category == "akkerbouw" and soiltype_n == "klei":
+        cf = 22.0 / 42.0
+    return min(potentially_mineralizable_n_mg_per_kg * cf, 500.0)
 
 
-def ind_pmn(*_: object, **__: object) -> float:
-    raise_not_implemented("Skipped for now: PMN assay input is hard to come by.")
+def ind_pmn(pmn_index: float) -> GenericScore:
+    assert 0.0 <= pmn_index <= 501.0
+    return GenericScore(evaluate_logistic(pmn_index, 0.2, 20.0, 1.2))
+
+
+__all__ = ["calc_pmn", "ind_pmn"]
