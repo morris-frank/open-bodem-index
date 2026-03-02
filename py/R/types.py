@@ -224,8 +224,8 @@ class RotationCropGroup(StrEnum):
     NATURE = "nature"
     RAPESEED = "rapeseed"
     OTHER = "other"
-    BREAK_CROP = "rustgewas"
-    DEEP_BREAK_CROP = "rustgewasdiep"
+    REST_CROP = "rustgewas"
+    DEEP_REST_CROP = "rustgewasdiep"
 
 
 @dataclass(frozen=True)
