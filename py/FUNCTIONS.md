@@ -53,8 +53,8 @@ These CSV-backed loaders are cached with `functools.cache` because the functions
 | [`workability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/workability.py#L1) | `calc_workability`, `ind_workability` | Uses crop season and soil work window tables. |
 | [`compaction.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/compaction.py#L1) | `ind_compaction` | Simple mapped text class. |
 | [`obic_format_inputs.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_format_inputs.py#L1) | `format_soilcompaction` | Shared input normalization helper. |
-| [`obic_recommendations.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_recommendations.py#L1) | `obic_evalmeasure`, `obic_recommendations`, `obic_recommendations_bkp` | Reimplemented from rule tables only; works from indicator scores plus crop and soil code, and degrades gracefully when indicator coverage is partial. |
-| [`helpers.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/helpers.py#L1) | `find_crop_code_by_english_name` | Fuzzy English crop-name lookup returning code plus English and Dutch names. |
+| [`obic_recommendations.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/obic_recommendations.py#L1) | `adapt_field_scores_for_recommendations`, `obic_evalmeasure`, `obic_recommendations`, `obic_recommendations_bkp` | Reimplemented from rule tables only; includes an adapter from the current English Python score names to exact `I_*` recommendation columns, and degrades gracefully when indicator coverage is partial. |
+| [`helpers.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/helpers.py#L1) | `find_crop_code_by_english_name`, `run_geojson_obic_pipeline`, `match_geojson_properties`, `load_property_aliases` | Fuzzy crop-name lookup plus a GeoJSON batch helper that maps input properties onto the official OBIC measurement columns from `column_description.obic.csv`, writes matched and unmatched reports with English descriptions and units, computes all reachable scalar outputs, and exports recommendations separately. |
 | [`wateravailability.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/wateravailability.py#L1) | `ind_waterstressindex` | Indicator only; calculation stays skipped. |
 | [`winderodibility.py`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/R/winderodibility.py#L1) | `calc_winderodibility`, `ind_winderodibility` | Simple structural erosion proxy. |
 
@@ -215,3 +215,20 @@ Use the mirrored modules from the repository root:
 ```bash
 PYTHONPATH=py python -c "from R.phosphate_availability import calc_phosphate_availability; print(calc_phosphate_availability(256, p_water_mg_p2o5_per_l=28.0))"
 ```
+
+Run the GeoJSON helper from the repository root:
+
+```bash
+PYTHONPATH=py python -m R.helpers path/to/fields.geojson
+```
+
+The helper uses [`py/geojson_property_aliases.json`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/py/geojson_property_aliases.json#L1) with the format `measurement_column -> [possible matches]`. Each match can be either a plain string alias or an object with `match`, `conversion`, `source_unit`, and `note` for simple unit conversions such as `mg/kg -> ug/kg` or `% -> mg/kg`. The allowed input variables are the `measurement` rows from [`data/column_description.obic.csv`](/Users/mfr/code/soilytix/Open-Bodem-Index-Calculator/data/column_description.obic.csv#L1), plus the technical `ID` field. On each pass it writes:
+
+| Output | Meaning |
+| --- | --- |
+| `*.property-matches.json` | all property names that were matched to canonical calculator variables |
+| `*.unmatched-properties.json` | properties still unmatched, with suggested OBIC measurement columns including English descriptions and units |
+| `*.obi.geojson` | computed scalar outputs per feature, unless `--append-props` is used |
+| `*.obi.recommendations.geojson` | grouped and BKP recommendation output per feature |
+
+If unmatched properties remain, the helper waits for manual edits to the alias config and retries until you press Enter again, type `done`, or type `quit`. During that prompt it prints the top suggested OBIC measurement columns together with their English descriptions and units.

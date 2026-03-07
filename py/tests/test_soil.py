@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -14,13 +16,24 @@ from R.crumbleability import calc_crumbleability, ind_crumbleability  # noqa: E4
 from R.evaluate import cf_ind_importance, evaluate_logistic, evaluate_parabolic  # noqa: E402
 from R.grass_age import calc_grass_age  # noqa: E402
 from R.groundwater_recharge import calc_permeability, ind_gw_recharge, ind_permeability  # noqa: E402
-from R.helpers import find_crop_code_by_english_name  # noqa: E402
+from R.helpers import (
+    _canonicalize_feature_properties,  # noqa: E402
+    find_crop_code_by_english_name,
+    load_property_aliases,
+    match_geojson_properties,
+    run_geojson_obic_pipeline,
+)
 from R.magnesium import calc_magnesium_availability, ind_magnesium  # noqa: E402
 from R.makkink import calc_makkink  # noqa: E402
 from R.metals import calc_copper_availability, calc_zinc_availability, ind_copper, ind_zinc  # noqa: E402
 from R.nematode import ind_nematodes  # noqa: E402
 from R.nitrogen import calc_nlv, ind_nitrogen  # noqa: E402
-from R.obic_recommendations import obic_evalmeasure, obic_recommendations, obic_recommendations_bkp  # noqa: E402
+from R.obic_recommendations import (  # noqa: E402
+    adapt_field_scores_for_recommendations,
+    obic_evalmeasure,
+    obic_recommendations,
+    obic_recommendations_bkp,
+)
 from R.organic_carbon import calc_organic_carbon  # noqa: E402
 from R.ph import calc_ph_delta, ind_ph  # noqa: E402
 from R.phosphate_availability import calc_phosphate_availability, ind_phosphate_availability  # noqa: E402
@@ -68,6 +81,7 @@ class SoilFunctionTests(unittest.TestCase):
 
     def test_hydraulic_helpers(self) -> None:
         self.assertAlmostEqual(pF_curve(2.2, 0.01, 0.35, 0.3, 1.6), 0.3009997376, places=6)
+        self.assertAlmostEqual(pF_curve(-(10**12), 0.02, 0.55, 50.0, 20.0), 0.02, places=6)
         params = ptf_wosten_2001(clay_pct=25.0, loam_pct=40.0, organic_matter_pct=4.5)
         self.assertAlmostEqual(params.bulk_density_g_per_cm3, 1.2961713618, places=6)
         self.assertAlmostEqual(params.theta_s, 0.4866212218, places=6)
@@ -87,7 +101,10 @@ class SoilFunctionTests(unittest.TestCase):
         self.assertEqual(calc_root_depth(1079), 0.25)
         self.assertEqual(calc_cropclass(235, AgriculturalSoilTypeCode.COVER_SAND, NutrientCode.PHOSPHORUS), "class3")
         self.assertEqual(
-            [calc_cropclass(code, AgriculturalSoilTypeCode.COVER_SAND, NutrientCode.POTASSIUM) for code in [2789, 2951, 256, 236, 2715, 3732, 2713, 257, 383, 814]],
+            [
+                calc_cropclass(code, AgriculturalSoilTypeCode.COVER_SAND, NutrientCode.POTASSIUM)
+                for code in [2789, 2951, 256, 236, 2715, 3732, 2713, 257, 383, 814]
+            ],
             ["class1", "class1", "class1", "class4", "class1", "class2", "class2", "class3", "class4", "class4"],
         )
         self.assertEqual(calc_grass_age([1, 1, 1, 1, "A"], [265, 265, 1079, 1079, 1079]), [2, 1, 0, 0, 0])
@@ -148,6 +165,40 @@ class SoilFunctionTests(unittest.TestCase):
             ],
         )
 
+    def test_adapt_field_scores_for_recommendations(self) -> None:
+        adapted = adapt_field_scores_for_recommendations(
+            {
+                "field_id": "parcel-1",
+                "crop_code": 256,
+                "soil_code": AgriculturalSoilTypeCode.RIVER_CLAY,
+                "ph_score": 0.91,
+                "phosphate_score": 0.68,
+                "crumbleability_score": 0.77,
+                "aggregate_stability_score": 0.63,
+                "resistance_score": 0.55,
+                "pmn_score": 0.72,
+                "I_C_PH": 0.99,
+                "unused_value": 123,
+            }
+        )
+        self.assertEqual(
+            adapted,
+            {
+                "ID": "parcel-1",
+                "B_LU_BRP": 256,
+                "B_SOILTYPE_AGR": AgriculturalSoilTypeCode.RIVER_CLAY,
+                "I_C_PH": 0.99,
+                "I_C_P": 0.68,
+                "I_P_CR": 0.77,
+                "I_P_CEC": 0.63,
+                "I_B_DI": 0.55,
+                "I_B_SF": 0.72,
+            },
+        )
+        measure_rows = obic_evalmeasure(adapted)
+        self.assertEqual(len(measure_rows), 11)
+        self.assertEqual(measure_rows[0]["USED_INDICATOR_COUNT"], 6)
+
     def test_obic_recommendations_bkp_graceful_failure(self) -> None:
         recommendations = obic_recommendations_bkp(
             [{"ID": 2, "I_C_PH": 0.5}],
@@ -194,7 +245,9 @@ class SoilFunctionTests(unittest.TestCase):
             places=6,
         )
         self.assertAlmostEqual(ind_phosphate_availability(2.0), 0.3804136420, places=6)
-        self.assertAlmostEqual(calc_ph_delta(265, AgriculturalSoilTypeCode.RIVER_CLAY, 5.0, 20.0, 6.0, 0.0, 0.3, 0.2, 0.0, 0.1, 0.4), 0.3, places=6)
+        self.assertAlmostEqual(
+            calc_ph_delta(265, AgriculturalSoilTypeCode.RIVER_CLAY, 5.0, 20.0, 6.0, 0.0, 0.3, 0.2, 0.0, 0.1, 0.4), 0.3, places=6
+        )
         self.assertAlmostEqual(ind_ph(0.2), 0.9550805632, places=6)
 
     def test_precipitation_surplus(self) -> None:
@@ -217,12 +270,19 @@ class SoilFunctionTests(unittest.TestCase):
         )
 
     def test_potassium_magnesium_metals(self) -> None:
-        self.assertAlmostEqual(calc_potassium_availability(3732, AgriculturalSoilTypeCode.COVER_SAND, 7.9, 1.7, 5.6, 122, 1.6, 95), 10.13, places=1)
+        self.assertAlmostEqual(
+            calc_potassium_availability(3732, AgriculturalSoilTypeCode.COVER_SAND, 7.9, 1.7, 5.6, 122, 1.6, 95), 10.13, places=1
+        )
         self.assertAlmostEqual(ind_potassium(10.13, 3732, AgriculturalSoilTypeCode.COVER_SAND, 7.9), 0.61, places=2)
-        self.assertAlmostEqual(calc_magnesium_availability(265, AgriculturalSoilTypeCode.SEA_CLAY, 4.2, 26.0, 7.04, 191, 2.9, 146, 107), 77.49, places=2)
+        self.assertAlmostEqual(
+            calc_magnesium_availability(265, AgriculturalSoilTypeCode.SEA_CLAY, 4.2, 26.0, 7.04, 191, 2.9, 146, 107), 77.49, places=2
+        )
         self.assertAlmostEqual(ind_magnesium(80.0, 265, AgriculturalSoilTypeCode.SEA_CLAY), 0.6791786992, places=6)
         self.assertSequenceAlmostEqual(
-            [calc_copper_availability(3732, 4.0, 15.0, 85.0, 1300.0, value) for value in [1.0, 34.1666667, 67.3333333, 100.5, 133.6666667, 166.8333333, 200.0]],
+            [
+                calc_copper_availability(3732, 4.0, 15.0, 85.0, 1300.0, value)
+                for value in [1.0, 34.1666667, 67.3333333, 100.5, 133.6666667, 166.8333333, 200.0]
+            ],
             [1.97, 6.34, 7.93, 9.06, 9.96, 10.71, 11.38],
             places=2,
         )
@@ -264,6 +324,166 @@ class SoilFunctionTests(unittest.TestCase):
         self.assertAlmostEqual(ind_workability(0.75, 256), 0.5, places=6)
         self.assertAlmostEqual(ind_waterstressindex(5.0), 0.9674567564, places=6)
         self.assertAlmostEqual(ind_waterstressindex(9.0), 0.9182277594, places=6)
+
+    def test_geojson_pipeline_computes_outputs_and_recommendations(self) -> None:
+        with TemporaryDirectory() as tmp_dir:
+            geojson_path = Path(tmp_dir) / "parcel.geojson"
+            feature_collection = {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "geometry": None,
+                        "properties": {
+                            "field_id": "parcel-1",
+                            "B_LU_BRP": 256,
+                            "B_SOILTYPE_AGR": "rivierklei",
+                            "A_SOM_LOI": 3.6,
+                            "A_CLAY_MI": 18.0,
+                            "A_SILT_MI": 27.0,
+                            "A_SAND_MI": 55.0,
+                            "A_PH_CC": 6.8,
+                            "A_P_WA": 28.0,
+                            "B_SC_WENR": "laag",
+                        },
+                    }
+                ],
+            }
+            geojson_path.write_text(json.dumps(feature_collection))
+            overview = run_geojson_obic_pipeline(geojson_path, interactive=False)
+            self.assertEqual(overview["status"], "completed")
+            self.assertEqual(overview["unmatched_property_count"], 0)
+            self.assertIn("phosphate_score", overview["computed_properties"])
+            self.assertIn("RM_C_1", overview["recommendation_properties"])
+
+            computed_output = json.loads(Path(overview["computed_output_path"]).read_text())
+            computed_properties = computed_output["features"][0]["properties"]
+            self.assertIn("phosphate_score", computed_properties)
+            self.assertIn("waterretention_value", computed_properties)
+
+            recommendation_output = json.loads(Path(overview["recommendation_output_path"]).read_text())
+            recommendation_properties = recommendation_output["features"][0]["properties"]
+            self.assertEqual(recommendation_properties["ID"], "parcel-1")
+            self.assertEqual(recommendation_properties["A_SOM_LOI"], 3.6)
+            self.assertEqual(recommendation_properties["B_LU_BRP"], 256)
+            self.assertIn("BKP_STATUS", recommendation_properties)
+
+    def test_geojson_pipeline_reports_unmatched_and_gracefully_handles_missing_recommendation_context(self) -> None:
+        with TemporaryDirectory() as tmp_dir:
+            geojson_path = Path(tmp_dir) / "parcel.geojson"
+            feature_collection = {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "geometry": None,
+                        "properties": {
+                            "field_id": "parcel-2",
+                            "soil_organic_matter": 4.2,
+                            "clay_pct": 16.0,
+                            "mystery_measurement": 12.0,
+                        },
+                    }
+                ],
+            }
+            geojson_path.write_text(json.dumps(feature_collection))
+            overview = run_geojson_obic_pipeline(geojson_path, interactive=False)
+            self.assertEqual(overview["status"], "completed")
+            self.assertGreaterEqual(overview["unmatched_property_count"], 2)
+
+            unmatched_report = json.loads(Path(overview["unmatched_report_path"]).read_text())
+            unmatched_names = {row["property"] for row in unmatched_report["unmatched_properties"]}
+            self.assertIn("soil_organic_matter", unmatched_names)
+            self.assertIn("mystery_measurement", unmatched_names)
+            first_unmatched = unmatched_report["unmatched_properties"][0]
+            self.assertIn("suggested_variables", first_unmatched)
+            self.assertIn("description_en", first_unmatched["suggested_variables"][0])
+            self.assertIn("unit", first_unmatched["suggested_variables"][0])
+
+            recommendation_output = json.loads(Path(overview["recommendation_output_path"]).read_text())
+            recommendation_properties = recommendation_output["features"][0]["properties"]
+            self.assertEqual(recommendation_properties["BKP_STATUS"], "invalid_input")
+            self.assertEqual(recommendation_properties["DATA_STATUS"], "invalid")
+
+    def test_default_property_alias_config_is_variable_to_matches_mapping(self) -> None:
+        aliases = load_property_aliases()
+        self.assertIn("A_SOM_LOI", aliases)
+        self.assertIn("om", [entry.match for entry in aliases["A_SOM_LOI"]])
+        self.assertIn("chemistry__soil organic matter (%)", [entry.match for entry in aliases["A_SOM_LOI"]])
+        self.assertIn("chemistry__ph cacl2", [entry.match for entry in aliases["A_PH_CC"]])
+        self.assertIn("chemistry__phosphate as p2o5 (mg/100g)", [entry.match for entry in aliases["A_P_AL"]])
+        self.assertIn("physics__clay (%)", [entry.match for entry in aliases["A_CLAY_MI"]])
+        self.assertIn("field_id", [entry.match for entry in aliases["ID"]])
+        total_n_alias = next(entry for entry in aliases["A_N_RT"] if entry.match == "chemistry__total nitrogen (%)")
+        self.assertEqual(total_n_alias.conversion, "percent_to_mg_per_kg")
+        total_ic_alias = next(entry for entry in aliases["A_CACO3_IF"] if entry.match == "chemistry__total inorganic carbon (%)")
+        self.assertEqual(total_ic_alias.conversion, "percent_inorganic_carbon_to_percent_caco3")
+
+    def test_alias_conversions_apply_to_canonical_obic_values(self) -> None:
+        feature_collection = {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "geometry": None,
+                    "properties": {
+                        "Chemistry__Total nitrogen (%)": 0.25,
+                        "Chemistry__Copper (mg/kg)": 1.4,
+                        "Chemistry__Magnesium (mg/100g)": 18.0,
+                        "Chemistry__Total inorganic carbon (%)": 0.6,
+                    },
+                }
+            ],
+        }
+        match_result = match_geojson_properties(feature_collection, load_property_aliases())
+        canonical_values, conflicts = _canonicalize_feature_properties(
+            feature_collection["features"][0]["properties"],
+            match_result["matched_properties"],
+        )
+        self.assertEqual(conflicts, {})
+        self.assertAlmostEqual(canonical_values["A_N_RT"], 2500.0, places=6)
+        self.assertAlmostEqual(canonical_values["organic_n_mg_per_kg"], 2500.0, places=6)
+        self.assertAlmostEqual(canonical_values["A_CU_CC"], 1400.0, places=6)
+        self.assertAlmostEqual(canonical_values["copper_cacl2_ug_per_kg"], 1400.0, places=6)
+        self.assertAlmostEqual(canonical_values["A_MG_CC"], 180.0, places=6)
+        self.assertAlmostEqual(canonical_values["magnesium_cacl2_mg_per_kg"], 180.0, places=6)
+        self.assertAlmostEqual(canonical_values["A_CACO3_IF"], 5.0, places=6)
+
+    def test_soil_type_value_aliases_map_to_obic_soil_codes(self) -> None:
+        feature_collection = {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "geometry": None,
+                    "properties": {
+                        "B_SOILTYPE_AGR": "cHn21",
+                    },
+                }
+            ],
+        }
+        match_result = match_geojson_properties(feature_collection, load_property_aliases())
+        canonical_values, conflicts = _canonicalize_feature_properties(
+            feature_collection["features"][0]["properties"],
+            match_result["matched_properties"],
+        )
+        self.assertEqual(conflicts, {})
+        self.assertEqual(canonical_values["B_SOILTYPE_AGR"], AgriculturalSoilTypeCode.COVER_SAND)
+        self.assertEqual(canonical_values["soil_code"], AgriculturalSoilTypeCode.COVER_SAND)
+
+        peaty_clay_feature = {
+            "type": "Feature",
+            "geometry": None,
+            "properties": {
+                "B_SOILTYPE_AGR": "iWp",
+            },
+        }
+        peaty_clay_values, peaty_clay_conflicts = _canonicalize_feature_properties(
+            peaty_clay_feature["properties"],
+            match_result["matched_properties"],
+        )
+        self.assertEqual(peaty_clay_conflicts, {})
+        self.assertEqual(peaty_clay_values["B_SOILTYPE_AGR"], AgriculturalSoilTypeCode.PEATY_CLAY)
 
     def test_skipped_modules_raise_short_errors(self) -> None:
         with self.assertRaisesRegex(NotImplementedError, "groundwater classes"):

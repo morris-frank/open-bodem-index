@@ -1,0 +1,271 @@
+{
+    "ID": [
+      "ID",
+      "id",
+      "field_id",
+      "parcel_id",
+      "feature_id"
+    ],
+    "A_CACO3_IF": [
+      "A_CACO3_IF",
+      {
+        "match": "chemistry__total inorganic carbon (%)",
+        "conversion": "percent_inorganic_carbon_to_percent_caco3",
+        "source_unit": "%",
+        "note": "Converts inorganic carbon percentage to CaCO3 equivalent percentage."
+      }
+    ],
+    "A_CA_CO_PO": [
+      "A_CA_CO_PO",
+      "calcium_occupancy_pct",
+      "ca_occupancy"
+    ],
+    "A_CEC_CO": [
+      "A_CEC_CO",
+      "cation_exchange_capacity_mmolc_per_kg",
+      "cec"
+    ],
+    "A_CLAY_MI": [
+      "A_CLAY_MI",
+      "clay_pct",
+      "clay",
+      "lutum",
+      "physics__clay (%)"
+    ],
+    "A_COM_FR": [
+      "A_COM_FR"
+    ],
+    "A_CN_FR": [
+      "A_CN_FR",
+      "carbon_nitrogen_ratio",
+      "cn_ratio",
+      "chemistry__c/n ratio"
+    ],
+    "A_CU_CC": [
+      "A_CU_CC",
+      "copper_cacl2_ug_per_kg",
+      "cu_cacl2",
+      {
+        "match": "chemistry__copper (mg/kg)",
+        "conversion": "mg_per_kg_to_ug_per_kg",
+        "source_unit": "mg/kg",
+        "note": "Converts mg/kg to ug/kg. Analytical method may still differ from the OBIC CaCl2 extraction column."
+      }
+    ],
+    "A_C_BCS": [
+      "A_C_BCS"
+    ],
+    "A_C_MB": [
+      "A_C_MB"
+    ],
+    "A_CC_BCS": [
+      "A_CC_BCS"
+    ],
+    "A_EW_BCS": [
+      "A_EW_BCS"
+    ],
+    "A_FB_FR": [
+      "A_FB_FR"
+    ],
+    "A_GS_BCS": [
+      "A_GS_BCS"
+    ],
+    "A_K_CC": [
+      "A_K_CC",
+      "potassium_cacl2_mg_per_kg",
+      "k_cacl2",
+      {
+        "match": "chemistry__potassium (mg/100g)",
+        "conversion": "mg_per_100g_to_mg_per_kg",
+        "source_unit": "mg/100g",
+        "note": "Converts mg/100g to mg/kg. Analytical method may still differ from the OBIC CaCl2 extraction column."
+      }
+    ],
+    "A_K_CO_PO": [
+      "A_K_CO_PO",
+      "potassium_occupancy_pct",
+      "k_occupancy"
+    ],
+    "A_MG_CC": [
+      "A_MG_CC",
+      "magnesium_cacl2_mg_per_kg",
+      "mg_cacl2",
+      {
+        "match": "chemistry__magnesium (mg/100g)",
+        "conversion": "mg_per_100g_to_mg_per_kg",
+        "source_unit": "mg/100g",
+        "note": "Converts mg/100g to mg/kg. Analytical method may still differ from the OBIC column."
+      }
+    ],
+    "A_MG_CO_PO": [
+      "A_MG_CO_PO",
+      "magnesium_occupancy_pct",
+      "mg_occupancy"
+    ],
+    "A_MN_CC": [
+      "A_MN_CC",
+      "manganese_cacl2_ug_per_kg",
+      "mn_cacl2",
+      {
+        "match": "chemistry__manganese (mg/kg)",
+        "conversion": "mg_per_kg_to_ug_per_kg",
+        "source_unit": "mg/kg",
+        "note": "Converts mg/kg to ug/kg. Analytical method may still differ from the OBIC CaCl2 extraction column."
+      }
+    ],
+    "A_N_PMN": [
+      "A_N_PMN",
+      "potentially_mineralizable_n_mg_per_kg",
+      "pmn"
+    ],
+    "A_N_RT": [
+      "A_N_RT",
+      "organic_n_mg_per_kg",
+      "organic_n",
+      "n_rt",
+      {
+        "match": "chemistry__total nitrogen (%)",
+        "conversion": "percent_to_mg_per_kg",
+        "source_unit": "%",
+        "note": "Converts nitrogen percentage to mg/kg."
+      }
+    ],
+    "A_P_AL": [
+      "A_P_AL",
+      "p_al_mg_p2o5_per_100g",
+      "p_al",
+      "chemistry__phosphate as p2o5 (mg/100g)"
+    ],
+    "A_PH_CC": [
+      "A_PH_CC",
+      "ph_cacl2",
+      "ph",
+      "soil_ph",
+      "chemistry__ph cacl2"
+    ],
+    "A_P_CC": [
+      "A_P_CC",
+      "p_cacl2_mg_p_per_l",
+      "p_cacl2"
+    ],
+    "A_P_WA": [
+      "A_P_WA",
+      "p_water_mg_p2o5_per_l",
+      "p_water"
+    ],
+    "A_P_BCS": [
+      "A_P_BCS"
+    ],
+    "A_RD_BCS": [
+      "A_RD_BCS"
+    ],
+    "A_RT_BCS": [
+      "A_RT_BCS"
+    ],
+    "A_SAND_MI": [
+      "A_SAND_MI",
+      "sand_pct",
+      "sand",
+      "physics__sand (%)"
+    ],
+    "A_SC_BCS": [
+      "A_SC_BCS"
+    ],
+    "A_SILT_MI": [
+      "A_SILT_MI",
+      "silt_pct",
+      "silt",
+      "loam",
+      "physics__silt (%)"
+    ],
+    "A_SOM_LOI": [
+      "A_SOM_LOI",
+      "organic_matter_pct",
+      "organic_matter",
+      "organic_matter_content",
+      "som",
+      "om",
+      "chemistry__soil organic matter (%)"
+    ],
+    "A_SS_BCS": [
+      "A_SS_BCS"
+    ],
+    "A_S_RT": [
+      "A_S_RT",
+      {
+        "match": "chemistry__sulphur (mg/100 g)",
+        "conversion": "mg_per_100g_to_mg_per_kg",
+        "source_unit": "mg/100 g",
+        "note": "Converts mg/100g to mg/kg."
+      }
+    ],
+    "A_ZN_CC": [
+      "A_ZN_CC",
+      "zinc_cacl2_ug_per_kg",
+      "zn_cacl2",
+      {
+        "match": "chemistry__zinc (mg/kg)",
+        "conversion": "mg_per_kg_to_ug_per_kg",
+        "source_unit": "mg/kg",
+        "note": "Converts mg/kg to ug/kg. Analytical method may still differ from the OBIC CaCl2 extraction column."
+      }
+    ],
+    "B_AER_CBS": [
+      "B_AER_CBS"
+    ],
+    "B_COMPACTION": [
+      "B_COMPACTION"
+    ],
+    "B_DRAIN": [
+      "B_DRAIN"
+    ],
+    "B_FERT_NORM_FR": [
+      "B_FERT_NORM_FR"
+    ],
+    "B_GWL_CLASS": [
+      "B_GWL_CLASS"
+    ],
+    "B_GWL_GHG": [
+      "B_GWL_GHG",
+      "ghg_cm",
+      "ghg_mediaan"
+    ],
+    "B_GWL_GLG": [
+      "B_GWL_GLG",
+      "glg_cm",
+      "glg_mediaan"
+    ],
+    "B_HELP_WENR": [
+      "B_HELP_WENR"
+    ],
+    "B_LU": [
+      "B_LU"
+    ],
+    "B_LU_BRP": [
+      "B_LU_BRP",
+      "crop_code",
+      "brp_crop_code",
+      "crop",
+      "crop_name",
+      "crop_name_en",
+      "crop code"
+    ],
+    "B_SC_WENR": [
+      "B_SC_WENR",
+      "compaction_risk"
+    ],
+    "B_SOILTYPE_AGR": [
+      "soil_code",
+      "soil_type",
+      "soil_type_name",
+      "soiltype",
+      "soil",
+      "Bodemkaart50000_v2025__soilcode",
+      "nl_soildata__smu"
+    ],
+    "B_Z_CRIT": [
+      "B_Z_CRIT",
+      "zcrit_cm"
+    ]
+  }
+  

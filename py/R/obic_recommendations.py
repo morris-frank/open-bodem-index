@@ -8,12 +8,81 @@ from math import isfinite, log
 from .data import RecommendationRuleRecord, crop_record, load_recom_obic, load_recom_obic_bkp, soil_record
 from .types import AgriculturalSoilTypeCode, BrpCropCode
 
-
 _GROUP_COLUMNS = ("M_S_C", "M_S_P", "M_S_B")
 _GROUP_LABELS = {
     "M_S_C": "chemical",
     "M_S_P": "physical",
     "M_S_B": "biological",
+}
+_RECOMMENDATION_BASE_ALIASES = {
+    "id": "ID",
+    "field_id": "ID",
+    "parcel_id": "ID",
+    "crop_code": "B_LU_BRP",
+    "brp_crop_code": "B_LU_BRP",
+    "soil_code": "B_SOILTYPE_AGR",
+    "soil_type_code": "B_SOILTYPE_AGR",
+    "agricultural_soil_type_code": "B_SOILTYPE_AGR",
+}
+_RECOMMENDATION_INDICATOR_ALIASES = {
+    "nitrogen_score": "I_C_N",
+    "nitrogen_indicator": "I_C_N",
+    "phosphate_score": "I_C_P",
+    "phosphate_indicator": "I_C_P",
+    "phosphorus_score": "I_C_P",
+    "phosphorus_indicator": "I_C_P",
+    "potassium_score": "I_C_K",
+    "potassium_indicator": "I_C_K",
+    "magnesium_score": "I_C_MG",
+    "magnesium_indicator": "I_C_MG",
+    "sulfur_score": "I_C_S",
+    "sulfur_indicator": "I_C_S",
+    "ph_score": "I_C_PH",
+    "ph_indicator": "I_C_PH",
+    "cec_score": "I_C_CEC",
+    "cec_indicator": "I_C_CEC",
+    "copper_score": "I_C_CU",
+    "copper_indicator": "I_C_CU",
+    "zinc_score": "I_C_ZN",
+    "zinc_indicator": "I_C_ZN",
+    "crumbleability_score": "I_P_CR",
+    "crumbleability_indicator": "I_P_CR",
+    "sealing_score": "I_P_SE",
+    "sealing_indicator": "I_P_SE",
+    "drought_stress_score": "I_P_DS",
+    "drought_stress_indicator": "I_P_DS",
+    "drought_waterstress_score": "I_P_DS",
+    "dry_waterstress_score": "I_P_DS",
+    "wetness_stress_score": "I_P_WS",
+    "wetness_stress_indicator": "I_P_WS",
+    "wet_waterstress_score": "I_P_WS",
+    "waterlogging_stress_score": "I_P_WS",
+    "wind_erodibility_score": "I_P_DU",
+    "wind_erodibility_indicator": "I_P_DU",
+    "compaction_score": "I_P_CO",
+    "compaction_indicator": "I_P_CO",
+    "subsoil_compaction_score": "I_P_CO",
+    "waterretention_score": "I_P_WRI",
+    "waterretention_indicator": "I_P_WRI",
+    "water_retention_score": "I_P_WRI",
+    "water_retention_indicator": "I_P_WRI",
+    "aggregate_stability_score": "I_P_CEC",
+    "aggregate_stability_indicator": "I_P_CEC",
+    "workability_score": "I_P_WO",
+    "workability_indicator": "I_P_WO",
+    "bcs_score": "I_P_BC",
+    "bcs_indicator": "I_P_BC",
+    "bodemconditiescore_score": "I_P_BC",
+    "resistance_score": "I_B_DI",
+    "resistance_indicator": "I_B_DI",
+    "pmn_score": "I_B_SF",
+    "pmn_indicator": "I_B_SF",
+    "soil_biodiversity_score": "I_B_SB",
+    "soil_biodiversity_indicator": "I_B_SB",
+    "nematode_score": "I_B_NEM",
+    "nematode_indicator": "I_B_NEM",
+    "surface_water_n_retention_score": "I_E_SW_NRET",
+    "surface_water_n_retention_indicator": "I_E_SW_NRET",
 }
 
 
@@ -29,6 +98,30 @@ class _ParcelContext:
     used_indicators: tuple[str, ...]
     skipped_indicators: tuple[str, ...]
     data_status: str
+
+
+def adapt_field_scores_for_recommendations(
+    field_scores: Mapping[str, object] | Sequence[Mapping[str, object]],
+) -> dict[str, object] | list[dict[str, object]]:
+    is_single_row = isinstance(field_scores, Mapping)
+    rows = _coerce_rows(field_scores)
+    adapted_rows: list[dict[str, object]] = []
+    for row in rows:
+        adapted: dict[str, object] = {}
+        for key in ("ID", "B_LU_BRP", "B_SOILTYPE_AGR"):
+            if key in row:
+                adapted[key] = row[key]
+        for key, value in row.items():
+            if isinstance(key, str) and (key.startswith(("I_C_", "I_P_", "I_B_", "I_E_"))):
+                adapted[key] = value
+        for source_key, target_key in _RECOMMENDATION_BASE_ALIASES.items():
+            if target_key not in adapted and source_key in row:
+                adapted[target_key] = row[source_key]
+        for source_key, target_key in _RECOMMENDATION_INDICATOR_ALIASES.items():
+            if target_key not in adapted and source_key in row:
+                adapted[target_key] = row[source_key]
+        adapted_rows.append(adapted)
+    return adapted_rows[0] if is_single_row else adapted_rows
 
 
 def _coerce_rows(dt_score: Mapping[str, object] | Sequence[Mapping[str, object]]) -> list[dict[str, object]]:
@@ -91,8 +184,7 @@ def _prepare_rule_index(
         supported_indicators.add(rule.indicator)
     frozen_rules_by_key = {key: tuple(value) for key, value in rules_by_key.items()}
     frozen_measures_by_context = {
-        key: tuple(sorted(value.values(), key=lambda rule: (rule.order, rule.measure_number)))
-        for key, value in measures_by_context.items()
+        key: tuple(sorted(value.values(), key=lambda rule: (rule.order, rule.measure_number))) for key, value in measures_by_context.items()
     }
     return frozen_rules_by_key, frozen_measures_by_context, frozenset(supported_indicators)
 
@@ -402,4 +494,4 @@ def obic_recommendations_bkp(
     return output
 
 
-__all__ = ["obic_evalmeasure", "obic_recommendations", "obic_recommendations_bkp"]
+__all__ = ["adapt_field_scores_for_recommendations", "obic_evalmeasure", "obic_recommendations", "obic_recommendations_bkp"]

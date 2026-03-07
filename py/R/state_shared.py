@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from math import exp, log
+from math import exp, log, log1p
 from re import IGNORECASE, search
 from typing import NoReturn
 
 from .types import (
     AlphaPerCm,
+    BulkDensityGPerCm3,
     ClayPct,
     GenericScore,
     GrowthRate,
@@ -21,7 +22,6 @@ from .types import (
     ShapeParameter,
     SiltPct,
     WaterContentFraction,
-    BulkDensityGPerCm3,
 )
 
 
@@ -90,9 +90,15 @@ def pf_curve(
     assert theta_r <= theta_s
     assert alpha_per_cm > 0.0
     assert n_shape > 1.0
-    return WaterContentFraction(
-        theta_r + (theta_s - theta_r) / (1.0 + abs(alpha_per_cm * pressure_head_cm) ** n_shape) ** (1.0 - 1.0 / n_shape)
-    )
+    scaled_head = abs(alpha_per_cm * pressure_head_cm)
+    if scaled_head == 0.0:
+        return WaterContentFraction(theta_s)
+    exponent = n_shape * log(scaled_head)
+    m_shape = 1.0 - 1.0 / n_shape
+    if exponent >= 700.0:
+        return WaterContentFraction(theta_r)
+    denominator_log = m_shape * log1p(exp(exponent))
+    return WaterContentFraction(theta_r + (theta_s - theta_r) * exp(-denominator_log))
 
 
 def ptf_wosten_2001(
@@ -159,16 +165,19 @@ def ptf_wosten_2001(
             + 1.014 * log(loam_pct)
         )
         l_shape = (2.0 * logistic_term - 2.0) / (1.0 + logistic_term)
-        n_shape = exp(
-            -1.057
-            + 0.1003 * organic_matter_pct
-            + 1.119 * bulk_density
-            + 0.000764 * loam_pct**2
-            - 0.1397 / organic_matter_pct
-            - 57.2 / sand_median_um
-            - 0.557 * log(organic_matter_pct)
-            - 0.02997 * bulk_density * loam_pct
-        ) + 1.0
+        n_shape = (
+            exp(
+                -1.057
+                + 0.1003 * organic_matter_pct
+                + 1.119 * bulk_density
+                + 0.000764 * loam_pct**2
+                - 0.1397 / organic_matter_pct
+                - 57.2 / sand_median_um
+                - 0.557 * log(organic_matter_pct)
+                - 0.02997 * bulk_density * loam_pct
+            )
+            + 1.0
+        )
     else:
         bulk_density = 1.0 / (0.6117 + 0.003601 * clay_pct + 0.002172 * organic_matter_pct**2 + 0.01715 * log(organic_matter_pct))
         theta_s = 0.6311 + 0.003383 * clay_pct - 0.09699 * bulk_density**2 - 0.00204 * bulk_density * clay_pct
@@ -193,7 +202,16 @@ def ptf_wosten_2001(
         l_shape = ((exp(0.102 + 0.0222 * clay_pct - 0.043 * bulk_density * clay_pct) - 1.0) * 10.0) / (
             1.0 + exp(0.102 + 0.0222 * clay_pct - 0.043 * bulk_density * clay_pct)
         )
-        n_shape = exp(-0.235 + 0.972 / bulk_density - 0.7743 * log(clay_pct) - 0.3154 * log(organic_matter_pct) + 0.0678 * bulk_density * organic_matter_pct) + 1.0
+        n_shape = (
+            exp(
+                -0.235
+                + 0.972 / bulk_density
+                - 0.7743 * log(clay_pct)
+                - 0.3154 * log(organic_matter_pct)
+                + 0.0678 * bulk_density * organic_matter_pct
+            )
+            + 1.0
+        )
     return HydraulicParameters(
         bulk_density_g_per_cm3=BulkDensityGPerCm3(bulk_density),
         theta_r=WaterContentFraction(0.01),

@@ -5,8 +5,18 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from .types import AgriculturalSoilTypeCode, BrpCropCode, MonthNumber, NutrientSoilGroupCode, WorkabilitySoilGroupCode
-from .types import CropCategoryCode, CropNitrogenGroupCode, CropPhosphorusCode, CropWaterStressCode, SeasonYieldLossCode
+from .types import (
+    AgriculturalSoilTypeCode,
+    BrpCropCode,
+    CropCategoryCode,
+    CropNitrogenGroupCode,
+    CropPhosphorusCode,
+    CropWaterStressCode,
+    MonthNumber,
+    NutrientSoilGroupCode,
+    SeasonYieldLossCode,
+    WorkabilitySoilGroupCode,
+)
 
 
 @dataclass(frozen=True)
@@ -98,6 +108,16 @@ class RecommendationRuleRecord:
     applicability: float | None
 
 
+@dataclass(frozen=True)
+class ColumnDescriptionRecord:
+    column: str
+    column_type: str
+    description_nl: str
+    description_en: str
+    unit: str
+    method: str
+
+
 def _data_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "data"
 
@@ -112,6 +132,28 @@ def _as_int(value: str) -> int:
 
 def _as_optional_float(value: str) -> float | None:
     return None if value == "" else float(value)
+
+
+@cache
+def load_column_descriptions_obic() -> dict[str, ColumnDescriptionRecord]:
+    records: dict[str, ColumnDescriptionRecord] = {}
+    with (_data_dir() / "column_description.obic.csv").open() as handle:
+        for row in DictReader(handle):
+            column = row["column"]
+            records[column] = ColumnDescriptionRecord(
+                column=column,
+                column_type=row["type"],
+                description_nl=row["description_nl"],
+                description_en=row["description_en"],
+                unit=row["unit"],
+                method=row["method"],
+            )
+    return records
+
+
+@cache
+def load_measurement_column_descriptions() -> dict[str, ColumnDescriptionRecord]:
+    return {column: record for column, record in load_column_descriptions_obic().items() if record.column_type == "measurement"}
 
 
 @cache
@@ -286,5 +328,7 @@ def crop_record(crop_code: BrpCropCode) -> CropRecord:
 def soil_record(soil_code: AgriculturalSoilTypeCode) -> SoilRecord:
     soil_code = AgriculturalSoilTypeCode(soil_code)
     records = load_soils_obic()
+    if not soil_code in records:
+        print(soil_code)
     assert soil_code in records, "Unknown OBIC agricultural soil type code."
     return records[soil_code]
