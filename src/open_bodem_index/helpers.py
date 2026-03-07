@@ -345,7 +345,7 @@ def find_crop_code_by_english_name(crop_name_en: str, minimum_score: float = 0.6
 
 
 def _helpers_root() -> Path:
-    return Path(__file__).resolve().parents[1]
+    return Path(__file__).resolve().parent
 
 
 def default_property_alias_config_path() -> Path:
@@ -789,6 +789,10 @@ def _computed_output_path(geojson_path: Path) -> Path:
     return _report_path(geojson_path, "obi", ".geojson")
 
 
+def _recommendation_output_path(geojson_path: Path) -> Path:
+    return _report_path(geojson_path, "obi.recommendations", ".geojson")
+
+
 def run_geojson_obic_pipeline(
     geojson_path: str | Path,
     alias_config_path: str | Path | None = None,
@@ -822,28 +826,41 @@ def run_geojson_obic_pipeline(
             break
 
     computed_feature_collection = deepcopy(feature_collection)
+    recommendation_feature_collection = deepcopy(feature_collection)
     computed_property_names: set[str] = set()
+    recommendation_property_names: set[str] = set()
     total_numeric_values = 0
     conflict_count = 0
-    for computed_feature in computed_feature_collection["features"]:
+    for computed_feature, recommendation_feature in zip(
+        computed_feature_collection["features"],
+        recommendation_feature_collection["features"],
+        strict=True,
+    ):
         properties = computed_feature.get("properties", {})
         assert isinstance(properties, dict)
         canonical_values, conflicts = _canonicalize_feature_properties(properties, match_result["matched_properties"])
         conflict_count += sum(len(items) for items in conflicts.values())
         computed_values = _run_scalar_functions(canonical_values)
         recommendation_values = _build_recommendation_properties(canonical_values)
+        recommendation_properties = recommendation_feature.get("properties", {})
+        assert isinstance(recommendation_properties, dict)
         for key, value in computed_values.items():
             properties[key] = value
             computed_property_names.add(key)
             total_numeric_values += 1
         if "ID" in canonical_values:
             computed_feature["properties"]["ID"] = canonical_values["ID"]
+            recommendation_properties["ID"] = canonical_values["ID"]
         if "B_LU_BRP" in canonical_values:
             computed_feature["properties"]["B_LU_BRP"] = canonical_values["B_LU_BRP"]
+            recommendation_properties["B_LU_BRP"] = canonical_values["B_LU_BRP"]
         if "B_SOILTYPE_AGR" in canonical_values:
             computed_feature["properties"]["B_SOILTYPE_AGR"] = canonical_values["B_SOILTYPE_AGR"]
+            recommendation_properties["B_SOILTYPE_AGR"] = canonical_values["B_SOILTYPE_AGR"]
         for key, value in recommendation_values.items():
             computed_feature["properties"][key] = value
+            recommendation_properties[key] = value
+            recommendation_property_names.add(key)
 
     if append_properties:
         _save_feature_collection(input_path, computed_feature_collection)
@@ -851,6 +868,9 @@ def run_geojson_obic_pipeline(
     else:
         computed_output_path = _computed_output_path(input_path)
         _save_feature_collection(computed_output_path, computed_feature_collection)
+
+    recommendation_output_path = _recommendation_output_path(input_path)
+    _save_feature_collection(recommendation_output_path, recommendation_feature_collection)
 
     return {
         "status": "completed",
@@ -861,9 +881,11 @@ def run_geojson_obic_pipeline(
         "matched_property_count": len(match_result["matched_properties"]),
         "unmatched_property_count": len(match_result["unmatched_properties"]),
         "computed_output_path": str(computed_output_path),
+        "recommendation_output_path": str(recommendation_output_path),
         "append_properties": append_properties,
         "computed_numeric_value_count": total_numeric_values,
         "computed_properties": sorted(computed_property_names),
+        "recommendation_properties": sorted(recommendation_property_names),
         "matching_conflict_count": conflict_count,
     }
 

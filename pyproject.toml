@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-bodem-index"
+version = "0.1.0"
+description = "Installable Python package for the Open Bodem Index calculator port."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+open-bodem-index-geojson = "open_bodem_index.helpers:main"
+
+[project.urls]
+Repository = "https://github.com/Soilytix/Open-Bodem-Index"
+OriginalImplementation = "https://github.com/Soilytix/Open-Bodem-Index"
+
+[tool.setuptools]
+include-package-data = true
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+open_bodem_index = ["py.typed", "geojson_property_aliases.json", "data/*"]

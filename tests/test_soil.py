@@ -6,49 +6,49 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from R.bulk_density import calc_bulk_density  # noqa: E402
-from R.cec import calc_aggregate_stability, calc_cec, ind_aggregate_stability, ind_cec  # noqa: E402
-from R.crop_classification import calc_cropclass  # noqa: E402
-from R.crop_rotation import calc_rotation_fraction  # noqa: E402
-from R.crumbleability import calc_crumbleability, ind_crumbleability  # noqa: E402
-from R.evaluate import cf_ind_importance, evaluate_logistic, evaluate_parabolic  # noqa: E402
-from R.grass_age import calc_grass_age  # noqa: E402
-from R.groundwater_recharge import calc_permeability, ind_gw_recharge, ind_permeability  # noqa: E402
-from R.helpers import (
+from open_bodem_index.bulk_density import calc_bulk_density  # noqa: E402
+from open_bodem_index.cec import calc_aggregate_stability, calc_cec, ind_aggregate_stability, ind_cec  # noqa: E402
+from open_bodem_index.crop_classification import calc_cropclass  # noqa: E402
+from open_bodem_index.crop_rotation import calc_rotation_fraction  # noqa: E402
+from open_bodem_index.crumbleability import calc_crumbleability, ind_crumbleability  # noqa: E402
+from open_bodem_index.evaluate import cf_ind_importance, evaluate_logistic, evaluate_parabolic  # noqa: E402
+from open_bodem_index.grass_age import calc_grass_age  # noqa: E402
+from open_bodem_index.groundwater_recharge import calc_permeability, ind_gw_recharge, ind_permeability  # noqa: E402
+from open_bodem_index.helpers import (
     _canonicalize_feature_properties,  # noqa: E402
     find_crop_code_by_english_name,
     load_property_aliases,
     match_geojson_properties,
     run_geojson_obic_pipeline,
 )
-from R.magnesium import calc_magnesium_availability, ind_magnesium  # noqa: E402
-from R.makkink import calc_makkink  # noqa: E402
-from R.metals import calc_copper_availability, calc_zinc_availability, ind_copper, ind_zinc  # noqa: E402
-from R.nematode import ind_nematodes  # noqa: E402
-from R.nitrogen import calc_nlv, ind_nitrogen  # noqa: E402
-from R.obic_recommendations import (  # noqa: E402
+from open_bodem_index.magnesium import calc_magnesium_availability, ind_magnesium  # noqa: E402
+from open_bodem_index.makkink import calc_makkink  # noqa: E402
+from open_bodem_index.metals import calc_copper_availability, calc_zinc_availability, ind_copper, ind_zinc  # noqa: E402
+from open_bodem_index.nematode import ind_nematodes  # noqa: E402
+from open_bodem_index.nitrogen import calc_nlv, ind_nitrogen  # noqa: E402
+from open_bodem_index.obic_recommendations import (  # noqa: E402
     adapt_field_scores_for_recommendations,
     obic_evalmeasure,
     obic_recommendations,
     obic_recommendations_bkp,
 )
-from R.organic_carbon import calc_organic_carbon  # noqa: E402
-from R.ph import calc_ph_delta, ind_ph  # noqa: E402
-from R.phosphate_availability import calc_phosphate_availability, ind_phosphate_availability  # noqa: E402
-from R.pmn import calc_pmn, ind_pmn  # noqa: E402
-from R.potassium import calc_potassium_availability, ind_potassium  # noqa: E402
-from R.precipitation_surplus import calc_psp, ind_psp  # noqa: E402
-from R.resistance import ind_resistance  # noqa: E402
-from R.root_depth import calc_root_depth  # noqa: E402
-from R.sealing import calc_sealing_risk, ind_sealing  # noqa: E402
-from R.sombalance import calc_sombalance  # noqa: E402
-from R.types import AgriculturalSoilTypeCode, NutrientCode, RotationCropGroup, WaterRetentionKind  # noqa: E402
-from R.wateravailability import calc_waterstressindex, ind_waterstressindex  # noqa: E402
-from R.waterretention import calc_waterretention, ind_waterretention, pF_curve, ptf_wosten_2001  # noqa: E402
-from R.winderodibility import calc_winderodibility, ind_winderodibility  # noqa: E402
-from R.workability import calc_workability, ind_workability  # noqa: E402
+from open_bodem_index.organic_carbon import calc_organic_carbon  # noqa: E402
+from open_bodem_index.ph import calc_ph_delta, ind_ph  # noqa: E402
+from open_bodem_index.phosphate_availability import calc_phosphate_availability, ind_phosphate_availability  # noqa: E402
+from open_bodem_index.pmn import calc_pmn, ind_pmn  # noqa: E402
+from open_bodem_index.potassium import calc_potassium_availability, ind_potassium  # noqa: E402
+from open_bodem_index.precipitation_surplus import calc_psp, ind_psp  # noqa: E402
+from open_bodem_index.resistance import ind_resistance  # noqa: E402
+from open_bodem_index.root_depth import calc_root_depth  # noqa: E402
+from open_bodem_index.sealing import calc_sealing_risk, ind_sealing  # noqa: E402
+from open_bodem_index.sombalance import calc_sombalance  # noqa: E402
+from open_bodem_index.types import AgriculturalSoilTypeCode, NutrientCode, RotationCropGroup, WaterRetentionKind  # noqa: E402
+from open_bodem_index.wateravailability import calc_waterstressindex, ind_waterstressindex  # noqa: E402
+from open_bodem_index.waterretention import calc_waterretention, ind_waterretention, pF_curve, ptf_wosten_2001  # noqa: E402
+from open_bodem_index.winderodibility import calc_winderodibility, ind_winderodibility  # noqa: E402
+from open_bodem_index.workability import calc_workability, ind_workability  # noqa: E402
 
 
 class SoilFunctionTests(unittest.TestCase):

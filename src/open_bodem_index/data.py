@@ -119,7 +119,7 @@ class ColumnDescriptionRecord:
 
 
 def _data_dir() -> Path:
-    return Path(__file__).resolve().parents[2] / "data"
+    return Path(__file__).resolve().parent / "data"
 
 
 def _as_float(value: str) -> float:

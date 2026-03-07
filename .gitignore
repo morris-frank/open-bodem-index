@@ -13,3 +13,6 @@ dev/*brp19.Rdata
 dev/brp*.rds
 __pycache__/
 .DS_Store
+build/
+dist/
+*.egg-info/
