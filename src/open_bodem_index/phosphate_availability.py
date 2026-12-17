@@ -24,7 +24,7 @@ def calc_phosphate_availability(
         assert p_water_mg_p2o5_per_l is not None
         assert 1.0 <= p_water_mg_p2o5_per_l <= 250.0
     if crop_group is CropPhosphorusCode.GRASS:
-        value = log(p_cacl2_mg_p_per_l) * (-0.0114 * p_al_mg_p2o5_per_100g + 2.5) + 0.0251 * p_cacl2_mg_p_per_l + 2.0
+        value = log(p_cacl2_mg_p_per_l) * (-0.0114 * p_al_mg_p2o5_per_100g + 2.5) + 0.0251 * p_al_mg_p2o5_per_100g + 2.0
         return PhosphateIndex(max(0.0, value))
     if crop_group is CropPhosphorusCode.MAIZE:
         return PhosphateIndex(p_cacl2_mg_p_per_l + 0.05 * (p_al_mg_p2o5_per_100g / p_cacl2_mg_p_per_l))

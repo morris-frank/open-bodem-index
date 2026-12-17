@@ -6,7 +6,7 @@ Python implementation of https://github.com/nmi-agro/Open-Bodem-Index-Calculator
 
 Original documentation: https://nmi-agro.github.io/Open-Bodem-Index-Calculator/index.html
 
-Synced with upstream OBIC 4.3.0 (2026-07-02, commit `949e46b`).
+Synced with upstream OBIC 4.4.2 (2026-11-03, commit `af1cf11`).
 
 ---
 

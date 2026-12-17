@@ -14,8 +14,8 @@ dependencies = []
 open-bodem-index-geojson = "open_bodem_index.helpers:main"
 
 [project.urls]
-Repository = "https://github.com/Soilytix/Open-Bodem-Index"
-OriginalImplementation = "https://github.com/Soilytix/Open-Bodem-Index"
+Repository = "https://github.com/morris-frank/open-bodem-index"
+Upstream = "https://github.com/nmi-agro/Open-Bodem-Index-Calculator"
 
 [tool.setuptools]
 include-package-data = true

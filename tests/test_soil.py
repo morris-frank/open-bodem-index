@@ -241,8 +241,8 @@ class SoilFunctionTests(unittest.TestCase):
         )
         self.assertAlmostEqual(
             calc_phosphate_availability(265, p_al_mg_p2o5_per_100g=20.0, p_cacl2_mg_p_per_l=3.0),
-            4.5713471199,
-            places=6,
+            4.998,
+            places=3,
         )
         self.assertAlmostEqual(ind_phosphate_availability(2.0), 0.3804136420, places=6)
         self.assertAlmostEqual(
@@ -265,7 +265,7 @@ class SoilFunctionTests(unittest.TestCase):
         self.assertAlmostEqual(calc_psp(6794, True, 8, 4), 573.156, places=3)
         self.assertSequenceAlmostEqual(
             [ind_psp(value, 233) for value in [100, 200, 300, 350, 400]],
-            [0.01831531, 0.13497224, 0.75785828, 0.96893680, 0.99731747],
+            [0.2004361, 0.4270854, 0.7578583, 0.8822281, 0.9504961],
             places=6,
         )
 

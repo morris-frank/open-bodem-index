@@ -31,7 +31,7 @@ def calc_psp(
 
 def ind_psp(precipitation_surplus_mm: PrecipitationSurplusMm, crop_code: BrpCropCode) -> GenericScore:
     crop_record(crop_code)
-    return GenericScore(evaluate_logistic(precipitation_surplus_mm, GrowthRate(0.05), Midpoint(300.0), ShapeParameter(2.5)))
+    return GenericScore(evaluate_logistic(precipitation_surplus_mm, GrowthRate(0.02), Midpoint(300.0), ShapeParameter(2.5)))
 
 
 __all__ = ["calc_psp", "ind_psp"]
