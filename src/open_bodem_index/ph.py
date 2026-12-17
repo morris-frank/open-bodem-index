@@ -2,10 +2,20 @@ from __future__ import annotations
 
 from .data import crop_record, load_tbl_ph_delta, soil_record
 from .state_shared import evaluate_logistic
-from .types import AgriculturalSoilTypeCode, BrpCropCode, ClayPct, CropPlanFraction, GenericScore, OrganicMatterPct, PhCaCl2
+from .types import (
+    AgriculturalSoilTypeCode,
+    BrpCropCode,
+    ClayPct,
+    CropPlanFraction,
+    GenericScore,
+    OrganicMatterPct,
+    PhCaCl2,
+)
 
 
-def _find_ph_optimum(table_name: str, clay_pct: float, organic_matter_pct: float, potato_fraction: float, sugarbeet_fraction: float) -> float:
+def _find_ph_optimum(
+    table_name: str, clay_pct: float, organic_matter_pct: float, potato_fraction: float, sugarbeet_fraction: float
+) -> float:
     for row in load_tbl_ph_delta():
         if row.table != table_name:
             continue

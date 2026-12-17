@@ -12,7 +12,6 @@ from .types import (
     CropNitrogenGroupCode,
     CropPhosphorusCode,
     CropWaterStressCode,
-    MonthNumber,
     NutrientSoilGroupCode,
     SeasonYieldLossCode,
     WorkabilitySoilGroupCode,
@@ -153,7 +152,11 @@ def load_column_descriptions_obic() -> dict[str, ColumnDescriptionRecord]:
 
 @cache
 def load_measurement_column_descriptions() -> dict[str, ColumnDescriptionRecord]:
-    return {column: record for column, record in load_column_descriptions_obic().items() if record.column_type == "measurement"}
+    return {
+        column: record
+        for column, record in load_column_descriptions_obic().items()
+        if record.column_type == "measurement"
+    }
 
 
 @cache
@@ -328,7 +331,7 @@ def crop_record(crop_code: BrpCropCode) -> CropRecord:
 def soil_record(soil_code: AgriculturalSoilTypeCode) -> SoilRecord:
     soil_code = AgriculturalSoilTypeCode(soil_code)
     records = load_soils_obic()
-    if not soil_code in records:
+    if soil_code not in records:
         print(soil_code)
     assert soil_code in records, "Unknown OBIC agricultural soil type code."
     return records[soil_code]

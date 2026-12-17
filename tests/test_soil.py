@@ -36,7 +36,10 @@ from open_bodem_index.obic_recommendations import (  # noqa: E402
 )
 from open_bodem_index.organic_carbon import calc_organic_carbon  # noqa: E402
 from open_bodem_index.ph import calc_ph_delta, ind_ph  # noqa: E402
-from open_bodem_index.phosphate_availability import calc_phosphate_availability, ind_phosphate_availability  # noqa: E402
+from open_bodem_index.phosphate_availability import (  # noqa: E402
+    calc_phosphate_availability,
+    ind_phosphate_availability,
+)
 from open_bodem_index.pmn import calc_pmn, ind_pmn  # noqa: E402
 from open_bodem_index.potassium import calc_potassium_availability, ind_potassium  # noqa: E402
 from open_bodem_index.precipitation_surplus import calc_psp, ind_psp  # noqa: E402
@@ -44,9 +47,19 @@ from open_bodem_index.resistance import ind_resistance  # noqa: E402
 from open_bodem_index.root_depth import calc_root_depth  # noqa: E402
 from open_bodem_index.sealing import calc_sealing_risk, ind_sealing  # noqa: E402
 from open_bodem_index.sombalance import calc_sombalance  # noqa: E402
-from open_bodem_index.types import AgriculturalSoilTypeCode, NutrientCode, RotationCropGroup, WaterRetentionKind  # noqa: E402
+from open_bodem_index.types import (  # noqa: E402
+    AgriculturalSoilTypeCode,
+    NutrientCode,
+    RotationCropGroup,
+    WaterRetentionKind,
+)
 from open_bodem_index.wateravailability import calc_waterstressindex, ind_waterstressindex  # noqa: E402
-from open_bodem_index.waterretention import calc_waterretention, ind_waterretention, pF_curve, ptf_wosten_2001  # noqa: E402
+from open_bodem_index.waterretention import (  # noqa: E402
+    calc_waterretention,
+    ind_waterretention,
+    pF_curve,
+    ptf_wosten_2001,
+)
 from open_bodem_index.winderodibility import calc_winderodibility, ind_winderodibility  # noqa: E402
 from open_bodem_index.workability import calc_workability, ind_workability  # noqa: E402
 
@@ -54,7 +67,7 @@ from open_bodem_index.workability import calc_workability, ind_workability  # no
 class SoilFunctionTests(unittest.TestCase):
     def assertSequenceAlmostEqual(self, left: list[float], right: list[float], places: int = 7) -> None:
         self.assertEqual(len(left), len(right))
-        for actual, expected in zip(left, right):
+        for actual, expected in zip(left, right, strict=False):
             self.assertAlmostEqual(actual, expected, places=places)
 
     def test_evaluate_helpers(self) -> None:
@@ -90,8 +103,12 @@ class SoilFunctionTests(unittest.TestCase):
             59.0008258024,
             places=6,
         )
-        self.assertAlmostEqual(calc_waterretention(25.0, 60.0, 15.0, 6.0, output=WaterRetentionKind.KSAT), 92.66, places=2)
-        self.assertAlmostEqual(ind_waterretention(62.17101, output=WaterRetentionKind.PLANT_AVAILABLE_WATER), 0.8085646985, places=6)
+        self.assertAlmostEqual(
+            calc_waterretention(25.0, 60.0, 15.0, 6.0, output=WaterRetentionKind.KSAT), 92.66, places=2
+        )
+        self.assertAlmostEqual(
+            ind_waterretention(62.17101, output=WaterRetentionKind.PLANT_AVAILABLE_WATER), 0.8085646985, places=6
+        )
         self.assertAlmostEqual(ind_waterretention(7.9, output=WaterRetentionKind.KSAT), 0.1760538474, places=6)
         self.assertAlmostEqual(calc_permeability(5.0, 20.0, 50.0, 3.0), 8023.31, places=2)
         self.assertAlmostEqual(ind_permeability(80.0), 0.8048572227, places=6)
@@ -246,18 +263,26 @@ class SoilFunctionTests(unittest.TestCase):
         )
         self.assertAlmostEqual(ind_phosphate_availability(2.0), 0.3804136420, places=6)
         self.assertAlmostEqual(
-            calc_ph_delta(265, AgriculturalSoilTypeCode.RIVER_CLAY, 5.0, 20.0, 6.0, 0.0, 0.3, 0.2, 0.0, 0.1, 0.4), 0.3, places=6
+            calc_ph_delta(265, AgriculturalSoilTypeCode.RIVER_CLAY, 5.0, 20.0, 6.0, 0.0, 0.3, 0.2, 0.0, 0.1, 0.4),
+            0.3,
+            places=6,
         )
         self.assertAlmostEqual(ind_ph(0.2), 0.9550805632, places=6)
 
     def test_precipitation_surplus(self) -> None:
         self.assertSequenceAlmostEqual(
-            [calc_psp(code, green) for code, green in zip([233, 256, 266, 259, 2014], [False, False, False, False, False])],
+            [
+                calc_psp(code, green)
+                for code, green in zip([233, 256, 266, 259, 2014], [False, False, False, False, False], strict=False)
+            ],
             [417.695, 413.397, 209.475, 375.464, 430.452],
             places=3,
         )
         self.assertSequenceAlmostEqual(
-            [calc_psp(code, green) for code, green in zip([233, 256, 266, 259, 2014], [True, True, True, True, True])],
+            [
+                calc_psp(code, green)
+                for code, green in zip([233, 256, 266, 259, 2014], [True, True, True, True, True], strict=False)
+            ],
             [400.749, 374.510, 209.475, 336.577, 391.565],
             places=3,
         )
@@ -271,11 +296,15 @@ class SoilFunctionTests(unittest.TestCase):
 
     def test_potassium_magnesium_metals(self) -> None:
         self.assertAlmostEqual(
-            calc_potassium_availability(3732, AgriculturalSoilTypeCode.COVER_SAND, 7.9, 1.7, 5.6, 122, 1.6, 95), 10.13, places=1
+            calc_potassium_availability(3732, AgriculturalSoilTypeCode.COVER_SAND, 7.9, 1.7, 5.6, 122, 1.6, 95),
+            10.13,
+            places=1,
         )
         self.assertAlmostEqual(ind_potassium(10.13, 3732, AgriculturalSoilTypeCode.COVER_SAND, 7.9), 0.61, places=2)
         self.assertAlmostEqual(
-            calc_magnesium_availability(265, AgriculturalSoilTypeCode.SEA_CLAY, 4.2, 26.0, 7.04, 191, 2.9, 146, 107), 77.49, places=2
+            calc_magnesium_availability(265, AgriculturalSoilTypeCode.SEA_CLAY, 4.2, 26.0, 7.04, 191, 2.9, 146, 107),
+            77.49,
+            places=2,
         )
         self.assertAlmostEqual(ind_magnesium(80.0, 265, AgriculturalSoilTypeCode.SEA_CLAY), 0.6791786992, places=6)
         self.assertSequenceAlmostEqual(
@@ -286,12 +315,16 @@ class SoilFunctionTests(unittest.TestCase):
             [1.97, 6.34, 7.93, 9.06, 9.96, 10.71, 11.38],
             places=2,
         )
-        self.assertAlmostEqual(calc_zinc_availability(3732, AgriculturalSoilTypeCode.SEA_CLAY, 4.5, 100.0), 8.04, places=2)
+        self.assertAlmostEqual(
+            calc_zinc_availability(3732, AgriculturalSoilTypeCode.SEA_CLAY, 4.5, 100.0), 8.04, places=2
+        )
         self.assertAlmostEqual(ind_copper(1.97, 265), 0.17, places=2)
         self.assertAlmostEqual(ind_zinc(29.97), 0.50957991, places=6)
 
     def test_nitrogen_pmn_and_som(self) -> None:
-        self.assertAlmostEqual(calc_nlv(265, AgriculturalSoilTypeCode.RIVER_CLAY, 5000, 4.0, 86000.0, 1300.0, 2.0), 204.22254, places=4)
+        self.assertAlmostEqual(
+            calc_nlv(265, AgriculturalSoilTypeCode.RIVER_CLAY, 5000, 4.0, 86000.0, 1300.0, 2.0), 204.22254, places=4
+        )
         self.assertSequenceAlmostEqual(
             [ind_nitrogen(value, 265) for value in [-30, 20, 70, 120, 170, 220]],
             [0.0, 0.2653061, 0.75, 0.9795918, 1.0, 1.0],
@@ -416,7 +449,9 @@ class SoilFunctionTests(unittest.TestCase):
         self.assertIn("field_id", [entry.match for entry in aliases["ID"]])
         total_n_alias = next(entry for entry in aliases["A_N_RT"] if entry.match == "chemistry__total nitrogen (%)")
         self.assertEqual(total_n_alias.conversion, "percent_to_mg_per_kg")
-        total_ic_alias = next(entry for entry in aliases["A_CACO3_IF"] if entry.match == "chemistry__total inorganic carbon (%)")
+        total_ic_alias = next(
+            entry for entry in aliases["A_CACO3_IF"] if entry.match == "chemistry__total inorganic carbon (%)"
+        )
         self.assertEqual(total_ic_alias.conversion, "percent_inorganic_carbon_to_percent_caco3")
 
     def test_alias_conversions_apply_to_canonical_obic_values(self) -> None:

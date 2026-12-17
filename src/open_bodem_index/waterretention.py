@@ -1,6 +1,12 @@
 from __future__ import annotations
 
-from .state_shared import evaluate_logistic, normalize_mineral_fractions, pf_curve, ptf_wosten_2001, raise_not_implemented
+from .state_shared import (
+    evaluate_logistic,
+    normalize_mineral_fractions,
+    pf_curve,
+    ptf_wosten_2001,
+    raise_not_implemented,
+)
 from .types import ClayPct, GenericScore, HydraulicParameters, OrganicMatterPct, SandPct, SiltPct, WaterRetentionKind
 
 
@@ -37,7 +43,9 @@ def calc_waterretention(
     return round(params.ksat_cm_per_day, 2)
 
 
-def ind_waterretention(value: float, output: WaterRetentionKind = WaterRetentionKind.PLANT_AVAILABLE_WATER) -> GenericScore:
+def ind_waterretention(
+    value: float, output: WaterRetentionKind = WaterRetentionKind.PLANT_AVAILABLE_WATER
+) -> GenericScore:
     assert 0.0 <= value <= 1000.0
     assert isinstance(output, WaterRetentionKind)
     if output is WaterRetentionKind.PLANT_AVAILABLE_WATER:

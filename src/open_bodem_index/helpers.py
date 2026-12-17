@@ -16,7 +16,12 @@ from pathlib import Path
 from typing import Any
 
 from .data import CropNameRecord, load_crop_names, load_measurement_column_descriptions
-from .obic_recommendations import adapt_field_scores_for_recommendations, obic_evalmeasure, obic_recommendations, obic_recommendations_bkp
+from .obic_recommendations import (
+    adapt_field_scores_for_recommendations,
+    obic_evalmeasure,
+    obic_recommendations,
+    obic_recommendations_bkp,
+)
 from .types import AgriculturalSoilTypeCode, BrpCropCode
 
 
@@ -55,7 +60,14 @@ _EXTRA_PROPERTY_ALIASES: dict[str, list[object]] = {
     "A_CLAY_MI": ["clay_pct", "clay", "lutum", "physics__clay (%)"],
     "A_SAND_MI": ["sand_pct", "sand", "physics__sand (%)"],
     "A_SILT_MI": ["silt_pct", "silt", "loam", "physics__silt (%)"],
-    "A_SOM_LOI": ["organic_matter_pct", "organic_matter", "organic_matter_content", "som", "om", "chemistry__soil organic matter (%)"],
+    "A_SOM_LOI": [
+        "organic_matter_pct",
+        "organic_matter",
+        "organic_matter_content",
+        "som",
+        "om",
+        "chemistry__soil organic matter (%)",
+    ],
     "A_CN_FR": ["carbon_nitrogen_ratio", "cn_ratio", "chemistry__c/n ratio"],
     "A_PH_CC": ["ph_cacl2", "ph", "soil_ph", "chemistry__ph cacl2"],
     "A_CEC_CO": ["cation_exchange_capacity_mmolc_per_kg", "cec"],
@@ -250,7 +262,9 @@ _SCALAR_FUNCTION_SPECS: tuple[FunctionRunSpec, ...] = (
     FunctionRunSpec("sealing", "ind_sealing", "sealing_score"),
     FunctionRunSpec("resistance", "ind_resistance", "resistance_score"),
     FunctionRunSpec("waterretention", "calc_waterretention", "waterretention_value"),
-    FunctionRunSpec("waterretention", "ind_waterretention", "waterretention_score", {"value": ("waterretention_value",)}),
+    FunctionRunSpec(
+        "waterretention", "ind_waterretention", "waterretention_score", {"value": ("waterretention_value",)}
+    ),
     FunctionRunSpec("groundwater_recharge", "calc_permeability", "permeability_cm_per_day"),
     FunctionRunSpec("groundwater_recharge", "ind_permeability", "permeability_score"),
     FunctionRunSpec("precipitation_surplus", "calc_psp", "precipitation_surplus_mm"),
@@ -404,7 +418,9 @@ def _normalize_alias_spec(value: object) -> PropertyAliasSpec:
     match = str(value.get("match", "")).strip()
     assert match, "Alias objects must define a non-empty 'match' value."
     conversion = str(value.get("conversion", "identity"))
-    assert conversion in _CONVERSION_FACTORS or conversion == "multiply", f"Unsupported alias conversion '{conversion}'."
+    assert conversion in _CONVERSION_FACTORS or conversion == "multiply", (
+        f"Unsupported alias conversion '{conversion}'."
+    )
     factor_value = value.get("factor")
     factor = None if factor_value in {None, ""} else float(factor_value)
     if conversion == "multiply":
@@ -470,7 +486,9 @@ def load_property_aliases(path: Path | None = None) -> dict[str, list[PropertyAl
     aliases: dict[str, list[PropertyAliasSpec]] = {}
     for variable_name, matches in payload.items():
         assert isinstance(variable_name, str) and variable_name.strip(), "Alias config keys must be non-empty strings."
-        assert variable_name in known_variables, f"Alias config key '{variable_name}' is not a supported measured input variable."
+        assert variable_name in known_variables, (
+            f"Alias config key '{variable_name}' is not a supported measured input variable."
+        )
         assert isinstance(matches, list), "Alias config values must be lists."
         aliases[variable_name] = [_normalize_alias_spec(match) for match in matches]
     return aliases
@@ -490,9 +508,9 @@ def _build_alias_index(alias_config: dict[str, list[PropertyAliasSpec]]) -> dict
         for alias in aliases:
             normalized_alias = _normalize_lookup_text(alias.match)
             existing = alias_index.get(normalized_alias)
-            assert (
-                existing is None or existing[0] == variable_name
-            ), f"Alias '{alias.match}' is ambiguous between '{existing[0] if existing else None}' and '{variable_name}'."
+            assert existing is None or existing[0] == variable_name, (
+                f"Alias '{alias.match}' is ambiguous between '{existing[0] if existing else None}' and '{variable_name}'."
+            )
             alias_index[normalized_alias] = (variable_name, alias)
     return alias_index
 
@@ -507,12 +525,16 @@ def _suggest_variables(property_name: str, limit: int = 5) -> list[str]:
     return [variable_name for score, variable_name in scored[:limit] if score > 0.25]
 
 
-def match_geojson_properties(feature_collection: dict[str, object], alias_config: dict[str, list[PropertyAliasSpec]]) -> dict[str, object]:
+def match_geojson_properties(
+    feature_collection: dict[str, object], alias_config: dict[str, list[PropertyAliasSpec]]
+) -> dict[str, object]:
     features = feature_collection.get("features")
     assert isinstance(features, list), "GeoJSON FeatureCollection must contain a features list."
     property_counts: Counter[str] = Counter()
     for feature in features:
-        assert isinstance(feature, dict) and feature.get("type") == "Feature", "GeoJSON features must be Feature objects."
+        assert isinstance(feature, dict) and feature.get("type") == "Feature", (
+            "GeoJSON features must be Feature objects."
+        )
         properties = feature.get("properties", {})
         assert isinstance(properties, dict), "GeoJSON feature properties must be objects."
         property_counts.update(str(key) for key in properties)
@@ -526,7 +548,9 @@ def match_geojson_properties(feature_collection: dict[str, object], alias_config
                 {
                     "property": property_name,
                     "count": count,
-                    "suggested_variables": [_variable_metadata(variable_name) for variable_name in _suggest_variables(property_name)],
+                    "suggested_variables": [
+                        _variable_metadata(variable_name) for variable_name in _suggest_variables(property_name)
+                    ],
                 }
             )
             continue
@@ -761,7 +785,9 @@ def _save_feature_collection(path: Path, payload: dict[str, object]) -> None:
     _write_json(path, payload)
 
 
-def _wait_for_user_signal(alias_config_path: Path, unmatched_path: Path, unmatched_properties: list[dict[str, object]]) -> str:
+def _wait_for_user_signal(
+    alias_config_path: Path, unmatched_path: Path, unmatched_properties: list[dict[str, object]]
+) -> str:
     print(
         f"Unmatched properties were written to {unmatched_path}. "
         f"Update {alias_config_path} and press Enter to retry, type 'done' to continue, or 'quit' to stop."

@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Installs the toolchain from mise.toml/mise.lock; the postinstall hook does the frozen sync.
+      - uses: jdx/mise-action@v2
+        with:
+          cache: true
+      - run: mise run check

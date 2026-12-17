@@ -184,7 +184,8 @@ def _prepare_rule_index(
         supported_indicators.add(rule.indicator)
     frozen_rules_by_key = {key: tuple(value) for key, value in rules_by_key.items()}
     frozen_measures_by_context = {
-        key: tuple(sorted(value.values(), key=lambda rule: (rule.order, rule.measure_number))) for key, value in measures_by_context.items()
+        key: tuple(sorted(value.values(), key=lambda rule: (rule.order, rule.measure_number)))
+        for key, value in measures_by_context.items()
     }
     return frozen_rules_by_key, frozen_measures_by_context, frozenset(supported_indicators)
 
@@ -210,7 +211,7 @@ def _normalize_contexts(
         if crop_value is None or soil_value is None:
             message = "Both B_LU_BRP and B_SOILTYPE_AGR are required for recommendations."
             if strict:
-                raise AssertionError(message)
+                raise AssertionError(message) from None
             issues.append({"ID": parcel_id, "status": "invalid_input", "message": message})
             continue
         try:
@@ -219,7 +220,7 @@ def _normalize_contexts(
         except (TypeError, ValueError, AssertionError):
             message = "Unknown Dutch BRP crop code."
             if strict:
-                raise AssertionError(message)
+                raise AssertionError(message) from None
             issues.append({"ID": parcel_id, "status": "invalid_crop_code", "message": message})
             continue
         try:
@@ -228,14 +229,14 @@ def _normalize_contexts(
         except (ValueError, AssertionError):
             message = "Unknown OBIC agricultural soil type code."
             if strict:
-                raise AssertionError(message)
+                raise AssertionError(message) from None
             issues.append({"ID": parcel_id, "status": "invalid_soil_code", "message": message})
             continue
         context_key = (crop.measure, soil.soiltype_m.value)
         if context_key not in measures_by_context:
             message = "No recommendation rules available for this crop measure sector and soil group."
             if strict:
-                raise AssertionError(message)
+                raise AssertionError(message) from None
             issues.append({"ID": parcel_id, "status": "no_rule_context", "message": message})
             continue
         scores: dict[str, float] = {}
@@ -255,7 +256,7 @@ def _normalize_contexts(
                 score = float(value)
             except (TypeError, ValueError):
                 if strict:
-                    raise AssertionError(f"Indicator {key} must be numeric.")
+                    raise AssertionError(f"Indicator {key} must be numeric.") from None
                 skipped_indicators.append(key)
                 continue
             if not isfinite(score):
@@ -337,7 +338,9 @@ def _evaluate_measure_rules(
                     continue
                 for rule in matching_rules:
                     threshold = 1.0 if rule.threshold is not None and 0.0 <= score <= rule.threshold else 0.0
-                    score_m = cf * (rule.applicability or 0.0) * (max(0.0, rule.effect) * threshold + min(0.0, rule.effect))
+                    score_m = (
+                        cf * (rule.applicability or 0.0) * (max(0.0, rule.effect) * threshold + min(0.0, rule.effect))
+                    )
                     measure_row = measure_rows[rule.measure_number]
                     measure_row[f"FS_{group}"] = float(measure_row[f"FS_{group}"]) + rule.priority * score_m
                     measure_row[f"TH_{group}"] = float(measure_row[f"TH_{group}"]) + threshold
@@ -374,7 +377,9 @@ def obic_evalmeasure(
         return evaluated
     compact_rows: list[dict[str, object]] = []
     for row in evaluated:
-        compact_rows.append({key: value for key, value in row.items() if not key.startswith("M_") or key in {"MISSING_GROUPS"}})
+        compact_rows.append(
+            {key: value for key, value in row.items() if not key.startswith("M_") or key in {"MISSING_GROUPS"}}
+        )
     return compact_rows
 
 
@@ -430,7 +435,9 @@ def obic_recommendations_bkp(
     grouped_rows: dict[int | str, list[dict[str, object]]] = defaultdict(list)
     order: list[int | str] = []
     for row in evaluated:
-        row["FS_M_S_T"] = float(row.get("FS_M_S_C", 0.0)) + float(row.get("FS_M_S_P", 0.0)) + float(row.get("FS_M_S_B", 0.0))
+        row["FS_M_S_T"] = (
+            float(row.get("FS_M_S_C", 0.0)) + float(row.get("FS_M_S_P", 0.0)) + float(row.get("FS_M_S_B", 0.0))
+        )
         parcel_id = row["ID"]
         if parcel_id not in grouped_rows:
             order.append(parcel_id)
@@ -494,4 +501,9 @@ def obic_recommendations_bkp(
     return output
 
 
-__all__ = ["adapt_field_scores_for_recommendations", "obic_evalmeasure", "obic_recommendations", "obic_recommendations_bkp"]
+__all__ = [
+    "adapt_field_scores_for_recommendations",
+    "obic_evalmeasure",
+    "obic_recommendations",
+    "obic_recommendations_bkp",
+]

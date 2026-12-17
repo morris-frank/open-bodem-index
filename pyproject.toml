@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "open-bodem-index"
 version = "0.1.0"
-description = "Installable Python package for the Open Bodem Index calculator port."
+description = "Python port of the Open Bodem Index soil health calculator."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
@@ -26,3 +26,21 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 open_bodem_index = ["py.typed", "geojson_property_aliases.json", "data/*"]
+
+[tool.uv]
+required-version = ">=0.13,<0.14" # the uv minor that made the lock
+# Dependency cooldown: never resolve a release younger than this (supply-chain margin).
+exclude-newer = "2 weeks ago"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# S = bandit rules, so no separate SAST tool.
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = [
+  "S101", # asserts are the input contract, mirroring upstream's checkmate guards
+  "E501", # the formatter owns line length; long formulas and data tables stay on one line
+  "B008", # defaults are NewType wrappers around immutable scalars
+]

@@ -4,7 +4,15 @@ from math import log
 
 from .data import crop_record
 from .state_shared import evaluate_logistic
-from .types import BrpCropCode, CropPhosphorusCode, GenericScore, PAlMgP2O5Per100G, PCaCl2MgPPerL, PWaterMgP2O5PerL, PhosphateIndex
+from .types import (
+    BrpCropCode,
+    CropPhosphorusCode,
+    GenericScore,
+    PAlMgP2O5Per100G,
+    PCaCl2MgPPerL,
+    PhosphateIndex,
+    PWaterMgP2O5PerL,
+)
 
 
 def calc_phosphate_availability(

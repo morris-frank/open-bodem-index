@@ -55,7 +55,11 @@ def calc_potassium_availability(
     elif "zeeklei" in soil_name:
         b = 1.513 if clay_pct <= 5.0 else 0.60226 + 1.27576 / (1.0 + 0.09891 * clay_pct)
     elif "loess" in soil_name:
-        b = 1.513 if clay_pct <= 11.0 else 1.75 - 0.04 * 2.0 * clay_pct + 0.00068 * (2.0 * clay_pct) ** 2 - 0.0000041 * (2.0 * clay_pct) ** 3
+        b = (
+            1.513
+            if clay_pct <= 11.0
+            else 1.75 - 0.04 * 2.0 * clay_pct + 0.00068 * (2.0 * clay_pct) ** 2 - 0.0000041 * (2.0 * clay_pct) ** 3
+        )
     else:
         b = 1.513
     ph_kcl = min(7.0, (ph_cacl2 - 0.5262) / 0.9288)

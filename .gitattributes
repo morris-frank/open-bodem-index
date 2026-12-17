@@ -1,0 +1,5 @@
+# Normalize to LF regardless of OS: keeps scripts runnable, kills diff noise.
+* text=auto eol=lf
+# Lockfiles are generated; collapse them in diffs.
+uv.lock linguist-generated=true
+mise.lock linguist-generated=true

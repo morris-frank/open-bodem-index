@@ -2,7 +2,14 @@ from __future__ import annotations
 
 from .data import crop_record, soil_record
 from .state_shared import evaluate_logistic
-from .types import AgriculturalSoilTypeCode, BrpCropCode, CropCategoryCode, GenericScore, NutrientSoilGroupCode, PotentiallyMineralizableNitrogenMgPerKg
+from .types import (
+    AgriculturalSoilTypeCode,
+    BrpCropCode,
+    CropCategoryCode,
+    GenericScore,
+    NutrientSoilGroupCode,
+    PotentiallyMineralizableNitrogenMgPerKg,
+)
 
 
 def calc_pmn(
@@ -14,11 +21,20 @@ def calc_pmn(
     crop_category = crop_record(crop_code).category
     soiltype_n = soil_record(soil_code).soiltype_n
     cf = 1.0
-    if crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND} and soiltype_n is NutrientSoilGroupCode.CLAY:
+    if (
+        crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND}
+        and soiltype_n is NutrientSoilGroupCode.CLAY
+    ):
         cf = 137.0 / 120.0
-    elif crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND} and soiltype_n is NutrientSoilGroupCode.PEAT:
+    elif (
+        crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND}
+        and soiltype_n is NutrientSoilGroupCode.PEAT
+    ):
         cf = 1.0
-    elif crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND} and soiltype_n is NutrientSoilGroupCode.SAND:
+    elif (
+        crop_category in {CropCategoryCode.MAIZE, CropCategoryCode.GRASSLAND}
+        and soiltype_n is NutrientSoilGroupCode.SAND
+    ):
         cf = 84.0 / 89.0
     elif crop_category is CropCategoryCode.ARABLE and soiltype_n is NutrientSoilGroupCode.SAND:
         cf = 37.0 / 45.0

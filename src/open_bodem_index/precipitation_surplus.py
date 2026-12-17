@@ -19,11 +19,19 @@ def calc_psp(
     total = 0.0
     for month in range(1, 13):
         mcf = makkink[month]
-        if green_manure and mcf < 0.6 and green_start_month > green_terminate_month and (
-            month >= green_start_month or month <= green_terminate_month
+        if (
+            green_manure
+            and mcf < 0.6
+            and green_start_month > green_terminate_month
+            and (month >= green_start_month or month <= green_terminate_month)
         ):
             mcf = 0.6
-        if green_manure and mcf < 0.6 and green_start_month <= green_terminate_month and green_start_month <= month < green_terminate_month:
+        if (
+            green_manure
+            and mcf < 0.6
+            and green_start_month <= green_terminate_month
+            and green_start_month <= month < green_terminate_month
+        ):
             mcf = 0.6
         total += weather[month].precipitation_mean - weather[month].et_mean * mcf
     return PrecipitationSurplusMm(total)
@@ -31,7 +39,9 @@ def calc_psp(
 
 def ind_psp(precipitation_surplus_mm: PrecipitationSurplusMm, crop_code: BrpCropCode) -> GenericScore:
     crop_record(crop_code)
-    return GenericScore(evaluate_logistic(precipitation_surplus_mm, GrowthRate(0.02), Midpoint(300.0), ShapeParameter(2.5)))
+    return GenericScore(
+        evaluate_logistic(precipitation_surplus_mm, GrowthRate(0.02), Midpoint(300.0), ShapeParameter(2.5))
+    )
 
 
 __all__ = ["calc_psp", "ind_psp"]

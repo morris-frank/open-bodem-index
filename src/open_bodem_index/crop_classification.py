@@ -22,16 +22,24 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
         if matches_pattern(crop_name, sms):
             value = "mais"
         if matches_pattern(
-            crop_name, r"andijv|augurk|bleeksel|raap|paksoi|pastin|peterselie|selderij|^sla|snijbiet|spinaz|venkel|kroten|chinese kool"
+            crop_name,
+            r"andijv|augurk|bleeksel|raap|paksoi|pastin|peterselie|selderij|^sla|snijbiet|spinaz|venkel|kroten|chinese kool",
         ):
             value = "class0"
-        if matches_pattern(crop_name, r"aardappel|augurk|boon|erwt|bonen|knofl|koolrabi|knolselderij|peul|rammenas|spruitkool|uien|zaaiui"):
+        if matches_pattern(
+            crop_name,
+            r"aardappel|augurk|boon|erwt|bonen|knofl|koolrabi|knolselderij|peul|rammenas|spruitkool|uien|zaaiui",
+        ):
             value = "class1"
         if matches_pattern(
-            crop_name, r"suikerbiet|bieten, suiker|bieten, voeder|voederbiet|zaadbiet|vlas|karwij|raapsteel|radicchio|radijs"
+            crop_name,
+            r"suikerbiet|bieten, suiker|bieten, voeder|voederbiet|zaadbiet|vlas|karwij|raapsteel|radicchio|radijs",
         ):
             value = "class2"
-        if matches_pattern(crop_name, r"bloembol|gladiool|krokus|amaryl|narcis|tulp|lelie|gerst|klaver|wikke|luzerne|cichorei|pastinaak"):
+        if matches_pattern(
+            crop_name,
+            r"bloembol|gladiool|krokus|amaryl|narcis|tulp|lelie|gerst|klaver|wikke|luzerne|cichorei|pastinaak",
+        ):
             value = "class3"
         if matches_pattern(
             crop_name,
@@ -75,7 +83,8 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
             ):
                 value = "class1"
             if matches_pattern(
-                crop_name, r"aardappelen, poot|aardappelen, zetme|aardappelen, bestr|bloemkool|erwt|boon|bonen|luzerne|witlof|spruitkool"
+                crop_name,
+                r"aardappelen, poot|aardappelen, zetme|aardappelen, bestr|bloemkool|erwt|boon|bonen|luzerne|witlof|spruitkool",
             ):
                 value = "class2"
             if matches_pattern(
@@ -85,7 +94,8 @@ def calc_cropclass(crop_code: BrpCropCode, soil_code: AgriculturalSoilTypeCode, 
                 value = "class3"
         if soiltype_n is NutrientSoilGroupCode.CLAY:
             if matches_pattern(
-                crop_name, r"witte kool|rodekool|aardappelen, consumptie|^ui|uien|peen|prei|knolsel|augurk|schorsen|aardbei"
+                crop_name,
+                r"witte kool|rodekool|aardappelen, consumptie|^ui|uien|peen|prei|knolsel|augurk|schorsen|aardbei",
             ):
                 value = "class1"
             if matches_pattern(crop_name, r"bieten, suiker|rode bieten|^vlas|vezelvlas|karwij|asperge"):

@@ -1,18 +1,15 @@
-.Rproj.user
-.Rhistory
-.RData
-.Ruserdata
-.Renviron
-.Rproj
-inst/doc
-doc
-Meta
-dev/*.tif
-dev/*.gpkg
-dev/*brp19.Rdata
-dev/brp*.rds
+# Python
 __pycache__/
-.DS_Store
+.venv/
 build/
 dist/
 *.egg-info/
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+.mise/
+# OS
+.DS_Store
+# Secrets (none are read today; kept so a local .env never gets committed)
+.env
+.env.local

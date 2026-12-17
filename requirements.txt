@@ -1,2 +1,0 @@
-# No third-party runtime dependencies.
-# Tested with Python 3.12.

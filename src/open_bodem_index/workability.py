@@ -74,7 +74,9 @@ def calc_workability(
             return 1
         if required_depth >= glg_cm:
             return 228
-        return round(138.0 - (asin((-required_depth - 0.5 * (-ghg_cm - glg_cm)) / (0.5 * (-ghg_cm + glg_cm))) / 0.0172024))
+        return round(
+            138.0 - (asin((-required_depth - 0.5 * (-ghg_cm - glg_cm)) / (0.5 * (-ghg_cm + glg_cm))) / 0.0172024)
+        )
 
     req_spring_day = required_depth_day(rd_spring)
     req_fall_day = required_depth_day(rd_fall)

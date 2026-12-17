@@ -1,0 +1,32 @@
+# mise is the single source of truth for the toolchain; exact versions in mise.lock.
+min_version = "2026.12.5"
+
+[settings]
+lockfile = true
+
+[tools]
+uv = "0.13"
+ruff = "0.15"
+gitleaks = "8"
+prek = "latest"        # pre-1.0
+osv-scanner = "latest" # tracks the vulnerability feed format
+
+[env]
+UV_PROJECT_ENVIRONMENT = ".venv" # keep the venv at the repo root
+
+[hooks]
+# `mise install` is the cold start: tools, then the frozen sync and the git hooks.
+postinstall = ["uv sync --frozen", "prek install", "prek install -t pre-push"]
+
+[tasks.build]
+description = "Build sdist and wheel into dist/"
+run = "uv build"
+
+[tasks.check]
+description = "Everything CI runs"
+run = [
+  "prek run --all-files",
+  "uv run --frozen python -m unittest discover -s tests",
+  "gitleaks dir . --redact --verbose",
+  "osv-scanner scan source --lockfile uv.lock",
+]

@@ -31,19 +31,21 @@ def raise_not_implemented(reason: str) -> NoReturn:
 
 def interp_clamped(x: float, xp: tuple[float, ...], fp: tuple[float, ...]) -> float:
     assert len(xp) == len(fp) and len(xp) >= 2
-    assert all(left < right for left, right in zip(xp, xp[1:]))
+    assert all(left < right for left, right in zip(xp, xp[1:], strict=False))
     if x <= xp[0]:
         return fp[0]
     if x >= xp[-1]:
         return fp[-1]
-    for left_x, right_x, left_y, right_y in zip(xp, xp[1:], fp, fp[1:]):
+    for left_x, right_x, left_y, right_y in zip(xp, xp[1:], fp, fp[1:], strict=False):
         if left_x <= x <= right_x:
             fraction = (x - left_x) / (right_x - left_x)
             return left_y + fraction * (right_y - left_y)
     raise AssertionError("Interpolation failed.")
 
 
-def normalize_mineral_fractions(clay_pct: ClayPct, sand_pct: SandPct, silt_pct: SiltPct) -> tuple[ClayPct, SandPct, SiltPct]:
+def normalize_mineral_fractions(
+    clay_pct: ClayPct, sand_pct: SandPct, silt_pct: SiltPct
+) -> tuple[ClayPct, SandPct, SiltPct]:
     mineral_total = clay_pct + sand_pct + silt_pct
     assert mineral_total > 0.0, "Texture fractions must sum to more than zero."
     return (
@@ -62,7 +64,9 @@ def evaluate_logistic(
 ) -> float:
     assert shape > 0.0, "shape must be positive."
     lower_asymptote, upper_asymptote = (0.0, 1.0) if increasing else (1.0, 0.0)
-    return lower_asymptote + ((upper_asymptote - lower_asymptote) / (1.0 + exp(-growth_rate * (value - midpoint))) ** (1.0 / shape))
+    return lower_asymptote + (
+        (upper_asymptote - lower_asymptote) / (1.0 + exp(-growth_rate * (value - midpoint))) ** (1.0 / shape)
+    )
 
 
 def evaluate_parabolic(value: float, plateau_start: float) -> float:
@@ -179,7 +183,9 @@ def ptf_wosten_2001(
             + 1.0
         )
     else:
-        bulk_density = 1.0 / (0.6117 + 0.003601 * clay_pct + 0.002172 * organic_matter_pct**2 + 0.01715 * log(organic_matter_pct))
+        bulk_density = 1.0 / (
+            0.6117 + 0.003601 * clay_pct + 0.002172 * organic_matter_pct**2 + 0.01715 * log(organic_matter_pct)
+        )
         theta_s = 0.6311 + 0.003383 * clay_pct - 0.09699 * bulk_density**2 - 0.00204 * bulk_density * clay_pct
         ksat = exp(
             -42.6

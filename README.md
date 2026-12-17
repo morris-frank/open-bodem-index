@@ -1,47 +1,83 @@
-# Open Bodem Index Python Package
+<img src="icons/icon.png" align="left" width="128" hspace="16" alt="open-bodem-index icon">
 
-Python implementation of https://github.com/nmi-agro/Open-Bodem-Index-Calculator
+<h3>open-bodem-index</h3>
 
-> Ros G, Verweij S, Janssen S, de Haan J, Fujita Y (2022). “An Open Soil Health Assessment Framework Facilitating Sustainable Soil Management.” Environmental Science & Technology. doi:10.1021/acs.est.2c04516.
+<p>
+  <sub>SOIL HEALTH SCORES FROM PYTHON</sub>
+  <br>
+  <strong>A dependency-free Python port of the Open Bodem Index, the Dutch soil health assessment framework.</strong>
+  <br>
+  <br>
+  <a href="https://github.com/morris-frank/open-bodem-index/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/morris-frank/open-bodem-index/ci.yml?style=flat-square&amp;label=CI&amp;labelColor=16211B&amp;color=1AB172" alt="CI">
+  </a>
+  <img src="https://img.shields.io/badge/upstream-OBIC%204.4.2-8EDE3D?style=flat-square&amp;labelColor=16211B" alt="Synced with upstream OBIC 4.4.2">
+  <a href="pyproject.toml">
+    <img src="https://img.shields.io/badge/python-3.12%2B-1AB172?style=flat-square&amp;labelColor=16211B" alt="Python 3.12 or newer">
+  </a>
+  <img src="https://img.shields.io/badge/dependencies-none-8EDE3D?style=flat-square&amp;labelColor=16211B" alt="No runtime dependencies">
+</p>
 
-Original documentation: https://nmi-agro.github.io/Open-Bodem-Index-Calculator/index.html
+<br clear="left">
 
-Synced with upstream OBIC 4.4.2 (2026-11-03, commit `af1cf11`).
+- [What it does](#what-it-does)
+- [Install](#install)
+- [Usage](#usage)
+- [Upstream](#upstream)
+- [Development](#development)
 
----
+## What it does
 
-Install locally:
+Ports the indicator functions of [nmi-agro/Open-Bodem-Index-Calculator](https://github.com/nmi-agro/Open-Bodem-Index-Calculator)
+(R) to plain Python, one scalar call per field, with the upstream reference tables bundled.
+
+- **Scalar indicators and helpers**: phosphate, potassium, pH, nitrogen, crumbleability,
+  workability, water retention, compaction and the rest, each a `calc_*` / `ind_*` pair as upstream.
+- **Typed inputs**: crop, soil and rotation codes are enums; units sit in the parameter names.
+- **Bundled data**: the OBIC CSV/JSON tables live in `src/open_bodem_index/data`.
+- **GeoJSON helper**: fuzzy-matches field properties to OBIC inputs and computes every derived
+  variable the available inputs allow.
+
+It does not port the aggregate workflows (`obic_field`, `obic_field_dt`, `obic_farm`), or modules
+that need location-specific Dutch datasets or management history (groundwater recharge,
+management); those raise `NotImplementedError`.
+
+## Install
 
 ```bash
-pip install -e .
+pip install git+https://github.com/morris-frank/open-bodem-index
 ```
 
-Example:
+## Usage
 
 ```python
 from open_bodem_index.phosphate_availability import calc_phosphate_availability
 
-value = calc_phosphate_availability(256, p_water_mg_p2o5_per_l=28.0)
-print(value)
+calc_phosphate_availability(256, p_water_mg_p2o5_per_l=28.0)
 ```
-
-### GeoJSON helper
 
 ```bash
 open-bodem-index-geojson path/to/fields.geojson
 ```
 
-Loads the locations from a geoJSON file, and automatically tries to to fuzzy-match existing attributes and computes all derived variables, given the available inputs.
+## Upstream
 
----
+Synced with OBIC 4.4.2 (2026-11-03, commit `af1cf11`). Method and original documentation:
+[nmi-agro.github.io/Open-Bodem-Index-Calculator](https://nmi-agro.github.io/Open-Bodem-Index-Calculator/index.html),
+and `docs/obic_calculation_flow.md` for the indicator graph.
 
-What is included:
+> Ros G, Verweij S, Janssen S, de Haan J, Fujita Y (2022). "An Open Soil Health Assessment
+> Framework Facilitating Sustainable Soil Management." Environmental Science & Technology.
+> doi:10.1021/acs.est.2c04516.
 
-- Scalar indicator and helper modules mirrored from the existing Open Bodem Index Python port.
-- Bundled CSV and JSON reference data in `src/open_bodem_index/data`.
-- Regression coverage in `tests/test_soil.py`.
+## Development
 
-What is still intentionally incomplete:
+Needs mise. Everything else comes from `mise.toml`.
 
-- Aggregate workflows such as `obic_field`, `obic_field_dt`, and `obic_farm`.
-- Modules that still depend on location-specific Dutch datasets or management-history inputs.
+```bash
+git clone https://github.com/morris-frank/open-bodem-index && cd open-bodem-index
+mise install      # tools, frozen uv sync, git hooks
+mise run check    # ruff, tests, gitleaks, osv-scanner: everything CI runs
+```
+
+`AGENTS.md` is the working agreement.

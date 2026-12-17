@@ -51,7 +51,7 @@ def calc_magnesium_availability(
         slib_pct = clay_pct / 0.61
     else:
         slib_pct = clay_pct / 0.55
-    correction_factor = 2.08 if organic_matter_pct <= 3.0 else 5.703 * organic_matter_pct ** -0.7996
+    correction_factor = 2.08 if organic_matter_pct <= 3.0 else 5.703 * organic_matter_pct**-0.7996
     potassium_cohex_mg_per_kg = cec_mmolc_per_kg * potassium_occupancy_pct * 0.01 * 39.098
     kg1 = (1.56 * potassium_cacl2_mg_per_kg - 17.0 + 0.29 * cec_mmolc_per_kg) * correction_factor * 0.12046
     kg2 = potassium_cohex_mg_per_kg * correction_factor * 0.12046
@@ -59,7 +59,9 @@ def calc_magnesium_availability(
     if "veen" in soil_name:
         mg_pred = max(3.3284 + 0.001058 * magnesium_nacl - 0.02059 * kg - 0.01163 * clay_pct - 0.2691 * ph_kcl, 0.0)
     else:
-        mg_pred = max(2.6688 + 0.001563 * magnesium_nacl - 0.01738 * kg - 0.04175 * organic_matter_pct - 0.015128 * slib_pct, 0.0)
+        mg_pred = max(
+            2.6688 + 0.001563 * magnesium_nacl - 0.01738 * kg - 0.04175 * organic_matter_pct - 0.015128 * slib_pct, 0.0
+        )
     return min(100.0 * (mg_pred / 2.0), 100.0)
 
 

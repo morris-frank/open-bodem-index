@@ -16,7 +16,7 @@ def convert_rda_folder(folder: str) -> None:
         result = pyreadr.read_r(rda_path)
 
         if not result:
-            print(f"  No objects found")
+            print("  No objects found")
             continue
 
         for obj_name, obj in result.items():

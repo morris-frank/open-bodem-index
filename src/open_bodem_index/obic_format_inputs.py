@@ -3,7 +3,6 @@ from __future__ import annotations
 from .state_shared import raise_not_implemented
 from .types import CompactionRiskText
 
-
 _COMPACTION_MAP = {
     "1": "Zeer beperkt",
     "2": "Beperkt",

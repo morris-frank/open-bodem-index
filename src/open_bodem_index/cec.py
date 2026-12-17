@@ -13,7 +13,9 @@ from .types import (
 )
 
 
-def calc_cec(cation_exchange_capacity_mmolc_per_kg: CationExchangeCapacityMmolcPerKg) -> CationExchangeCapacityMmolcPerKg:
+def calc_cec(
+    cation_exchange_capacity_mmolc_per_kg: CationExchangeCapacityMmolcPerKg,
+) -> CationExchangeCapacityMmolcPerKg:
     assert 0.0 <= cation_exchange_capacity_mmolc_per_kg <= 1000.0
     return cation_exchange_capacity_mmolc_per_kg
 
@@ -30,11 +32,14 @@ def calc_aggregate_stability(
     assert 0.0 <= calcium_occupancy_pct <= 400.0
     assert 0.0 <= magnesium_occupancy_pct <= 50.0
     calcium_target = 80.0 if is_sandy_soil else 85.0
-    distance = sqrt(
-        (calcium_occupancy_pct - calcium_target) ** 2
-        + (magnesium_occupancy_pct - 8.0) ** 2
-        + (potassium_occupancy_pct - 3.5) ** 2
-    ) / 125.0
+    distance = (
+        sqrt(
+            (calcium_occupancy_pct - calcium_target) ** 2
+            + (magnesium_occupancy_pct - 8.0) ** 2
+            + (potassium_occupancy_pct - 3.5) ** 2
+        )
+        / 125.0
+    )
     if organic_matter_pct > 25.0:
         return 0.0
     return min(1.0, distance)
