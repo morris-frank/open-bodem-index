@@ -1,4 +1,4 @@
-<img src="icons/icon.png" align="left" width="128" hspace="16" alt="open-bodem-index icon">
+<img src="https://raw.githubusercontent.com/morris-frank/open-bodem-index/main/icons/icon.png" align="left" width="128" hspace="16" alt="open-bodem-index icon">
 
 <h3>open-bodem-index</h3>
 
@@ -45,7 +45,7 @@ management); those raise `NotImplementedError`.
 ## Install
 
 ```bash
-pip install git+https://github.com/morris-frank/open-bodem-index
+pip install open-bodem-index
 ```
 
 ## Usage
@@ -62,7 +62,7 @@ open-bodem-index-geojson path/to/fields.geojson
 
 ## Upstream
 
-Synced with OBIC 4.4.2 (2026-11-03, commit `af1cf11`). Method and original documentation:
+Synced with OBIC 4.4.2 (2026-11-03, commit `af1cf11`); the package version matches the upstream release. Method and original documentation:
 [nmi-agro.github.io/Open-Bodem-Index-Calculator](https://nmi-agro.github.io/Open-Bodem-Index-Calculator/index.html),
 and `docs/obic_calculation_flow.md` for the indicator graph.
 
